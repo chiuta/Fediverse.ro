@@ -18,7 +18,7 @@ No hay un dueño único, ni publicidad que dicte lo que ves, ni una empresa que 
 
 ## Actualización diaria
 
-Los datos (data.json) los regenera a diario un GitHub Action (.github/workflows/daily.yml). Si tienen más de 48 horas, la página los obtiene en directo de la red al visitarla.
+Los datos (data.json) los regenera cada 6 horas un GitHub Action (.github/workflows/daily.yml). Si tienen más de 24 horas, la página los obtiene en directo de la red al visitarla.
 
 ## Licencia
 

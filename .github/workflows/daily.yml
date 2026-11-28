@@ -1,15 +1,22 @@
-name: Actualizare zilnică / Daily update
+name: Actualizare automată / Automatic update
 
 on:
   schedule:
-    - cron: '17 4 * * *'   # 04:17 UTC, in fiecare zi
+    - cron: '17 */6 * * *'      # la fiecare 6 ore / every 6 hours (UTC)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - feed.mjs
+      - scripts/**
+      - .github/workflows/daily.yml
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
-  group: daily-update
+  group: auto-update
   cancel-in-progress: false
 
 jobs:
@@ -24,13 +31,24 @@ jobs:
       - name: Colectează instanțele și conținutul
         run: node scripts/update.mjs
       - name: Commit data.json
+        id: commit
         run: |
           git config user.name "Alexio"
           git config user.email "alexio@trom.tf"
           git add data.json
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nicio schimbare."
           else
-            git commit -m "Actualizare zilnică data.json ($(date -u +%F))"
-            git push
+            git commit -m "Actualizare automată data.json ($(date -u +%FT%H:%MZ))"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 5
+            done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Redeclanșează publicarea GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "/repos/${{ github.repository }}/pages/builds" || echo "Pages build trigger skipped"

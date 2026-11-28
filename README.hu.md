@@ -18,7 +18,7 @@ Nincs egyetlen tulajdonos, nincs reklám, amely megszabná, mit látsz, és ninc
 
 ## Napi frissítés
 
-Az adatokat (data.json) naponta újragenerálja egy GitHub Action (.github/workflows/daily.yml). Ha 48 óránál régebbiek, az oldal látogatáskor élőben kéri le őket a hálózatból.
+Az adatokat (data.json) 6 óránként újragenerálja egy GitHub Action (.github/workflows/daily.yml). Ha 24 óránál régebbiek, az oldal látogatáskor élőben kéri le őket a hálózatból.
 
 ## Licenc
 

@@ -18,7 +18,7 @@ Nessun proprietario unico, nessuna pubblicità che decide cosa vedi, nessuna azi
 
 ## Aggiornamento quotidiano
 
-I dati (data.json) vengono rigenerati ogni giorno da un GitHub Action (.github/workflows/daily.yml). Se hanno più di 48 ore, la pagina li recupera in diretta dalla rete alla visita.
+I dati (data.json) vengono rigenerati ogni 6 ore da un GitHub Action (.github/workflows/daily.yml). Se hanno più di 24 ore, la pagina li recupera in diretta dalla rete alla visita.
 
 ## Licenza
 

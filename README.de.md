@@ -18,7 +18,7 @@ Es gibt keinen einzigen Eigentümer, keine Werbung, die vorgibt, was du siehst, 
 
 ## Tägliche Aktualisierung
 
-Die Daten (data.json) werden täglich von einer GitHub Action (.github/workflows/daily.yml) neu erzeugt. Sind sie älter als 48 Stunden, holt die Seite sie beim Besuch live aus dem Netz.
+Die Daten (data.json) werden alle 6 Stunden von einer GitHub Action (.github/workflows/daily.yml) neu erzeugt. Sind sie älter als 24 Stunden, holt die Seite sie beim Besuch live aus dem Netz.
 
 ## Lizenz
 

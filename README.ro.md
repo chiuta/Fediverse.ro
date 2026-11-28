@@ -18,7 +18,7 @@ Nu există un proprietar unic, nicio reclamă care îți dictează ce vezi și n
 
 ## Actualizare zilnică
 
-Datele (data.json) sunt regenerate zilnic de un GitHub Action (.github/workflows/daily.yml). Dacă sunt mai vechi de 48 de ore, pagina le reia direct din rețea la vizită.
+Datele (data.json) sunt regenerate la fiecare 6 ore de un GitHub Action (.github/workflows/daily.yml). Dacă sunt mai vechi de 24 de ore, pagina le reia direct din rețea la vizită.
 
 ## Licență
 

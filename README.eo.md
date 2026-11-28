@@ -1,0 +1,27 @@
+[Română](README.ro.md) · [English](README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · **Esperanto** · [Latina](README.la.md)
+
+# Fediverse.ro
+
+**la socia reto, kiun neniu posedas**
+
+Liberaj sociaj retoj, kiuj interparolas: elektu servilon, restu kontakta kun ĉiuj, sen unu posedanto.
+
+## Kio estas la Fediverse?
+
+La Fediverse (federacio + universo) estas aro de sendependaj serviloj, kiuj interparolas per malfermita protokolo, ActivityPub. Ĝi funkcias kiel retpoŝto: vi havas konton ĉe unu servilo kaj povas komuniki kun homoj ĉe ajna alia.
+
+Ne ekzistas unu posedanto, neniu reklamo diktas kion vi vidas, kaj neniu firmao vendas vian atenton. Ĉiu servilo fiksas siajn regulojn, kaj vi elektas vian komunumon.
+
+## Retpaĝo
+
+- https://fediverse.ro/ — Fediverse.ro: funkciantaj rumanaj Fediverse-instancoj kaj la plej novaj kaj plej popularaj afiŝoj en la rumana, ĝisdatigataj ĉiutage.
+
+## Aŭtomata ĝisdatigo
+
+La datumoj (data.json) estas regeneritaj ĉiun 6 horojn de GitHub Action (.github/workflows/daily.yml). Se ili pli ol 24 horojn aĝas, la paĝo ŝargas ilin rekte el la reto dum vizito.
+
+## Licenco
+
+MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+
+_Versio: 1.2 · Laste ĝisdatigite: 2026-11-28_

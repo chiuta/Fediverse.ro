@@ -1,4 +1,4 @@
-[Română](README.ro.md) · [English](README.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[Română](README.ro.md) · [English](README.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 # Fediverse.ro
 
@@ -24,4 +24,4 @@ I dati (data.json) vengono rigenerati ogni 6 ore da un GitHub Action (.github/wo
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versione: 1.1 · Ultimo aggiornamento: 28/11/2026_
+_Versione: 1.2 · Ultimo aggiornamento: 28/11/2026_

@@ -1,0 +1,27 @@
+[Română](README.ro.md) · [English](README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Qırımtatarca** · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
+
+# Fediverse.ro
+
+**kimsege ait olmağan içtimaiy ağ**
+
+Bir-biri bilen añlaşqan azat içtimaiy ağlar: server saylañız, birev sahibi olmadan er kes bilen bağlı qalıñız.
+
+## Fediverse nedir?
+
+Fediverse (federatsiya + kainat) — açıq protokol ActivityPub vasıtasınen añlaşqan serbest serverler cıyındısıdır. E-poçta kibi işley: bir serverde hesabıñız ola ve diger er serverdeki insanlar bilen tillaşa bilesiñiz.
+
+Birev sahibi yoq, ne körgeniñizni belgilegen reklama yoq, dikkatiñizni satqan şirket yoq. Er server öz qaidelerini qoya, cemaatıñıznı siz saylaysıñız.
+
+## Canlı saife
+
+- https://fediverse.ro/ — Fediverse.ro: çalışqan Romen Fediverse serverleri ve Romence eñ yañı ve eñ meşur yazılar, er kün yañartıla.
+
+## Avtomatik yañartuv
+
+Malümat (data.json) er 6 saatte GitHub Action (.github/workflows/daily.yml) vasıtasınen yañıdan yapıla. 24 saattan eski olsa, saife ziyaret vaqtında malümatnı ağdan canlı ala.
+
+## Lisenziya
+
+MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+
+_Versiya: 1.2 · Soñki yañartuv: 2026-11-28_

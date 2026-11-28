@@ -14,10 +14,14 @@ There is no single owner, no advertising dictating what you see, and no company 
 
 ## Live page
 
-- https://fediverse.ro/ — A single HTML file with no cookies, analytics or tracking; open it straight in a browser.
+- https://fediverse.ro/ — Fediverse.ro: working Romanian Fediverse instances and the newest and most popular posts in Romanian, updated daily.
+
+## Daily update
+
+The data (data.json) is regenerated daily by a GitHub Action (.github/workflows/daily.yml). If it is older than 48 hours, the page fetches it live from the network on visit.
 
 ## License
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Version: 1.0 · Last updated: 2026-11-28_
+_Version: 1.1 · Last updated: 2026-11-28_

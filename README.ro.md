@@ -14,10 +14,14 @@ Nu există un proprietar unic, nicio reclamă care îți dictează ce vezi și n
 
 ## Pagina live
 
-- https://fediverse.ro/ — Un singur fișier HTML, fără cookie-uri, analitice sau urmărire; se deschide direct în browser.
+- https://fediverse.ro/ — Fediverse.ro: instanțe românești funcționale din Fediverse și cele mai noi și populare postări în română, actualizate zilnic.
+
+## Actualizare zilnică
+
+Datele (data.json) sunt regenerate zilnic de un GitHub Action (.github/workflows/daily.yml). Dacă sunt mai vechi de 48 de ore, pagina le reia direct din rețea la vizită.
 
 ## Licență
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versiune: 1.0 · Ultima actualizare: 28.11.2026_
+_Versiune: 1.1 · Ultima actualizare: 28.11.2026_

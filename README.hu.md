@@ -14,10 +14,14 @@ Nincs egyetlen tulajdonos, nincs reklám, amely megszabná, mit látsz, és ninc
 
 ## Élő oldal
 
-- https://fediverse.ro/ — Egyetlen HTML-fájl sütik, analitika és követés nélkül; közvetlenül megnyitható a böngészőben.
+- https://fediverse.ro/ — Fediverse.ro: működő román Fediverzum-példányok, valamint a legújabb és legnépszerűbb román nyelvű bejegyzések, naponta frissítve.
+
+## Napi frissítés
+
+Az adatokat (data.json) naponta újragenerálja egy GitHub Action (.github/workflows/daily.yml). Ha 48 óránál régebbiek, az oldal látogatáskor élőben kéri le őket a hálózatból.
 
 ## Licenc
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Verzió: 1.0 · Utolsó frissítés: 2026. 11. 28._
+_Verzió: 1.1 · Utolsó frissítés: 2026. 11. 28._

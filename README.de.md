@@ -14,10 +14,14 @@ Es gibt keinen einzigen Eigentümer, keine Werbung, die vorgibt, was du siehst, 
 
 ## Live-Seite
 
-- https://fediverse.ro/ — Eine einzige HTML-Datei ohne Cookies, Analyse oder Tracking; direkt im Browser zu öffnen.
+- https://fediverse.ro/ — Fediverse.ro: funktionierende rumänische Fediverse-Instanzen sowie die neuesten und beliebtesten Beiträge auf Rumänisch, täglich aktualisiert.
+
+## Tägliche Aktualisierung
+
+Die Daten (data.json) werden täglich von einer GitHub Action (.github/workflows/daily.yml) neu erzeugt. Sind sie älter als 48 Stunden, holt die Seite sie beim Besuch live aus dem Netz.
 
 ## Lizenz
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Version: 1.0 · Zuletzt aktualisiert: 28.11.2026_
+_Version: 1.1 · Zuletzt aktualisiert: 28.11.2026_

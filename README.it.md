@@ -14,10 +14,14 @@ Nessun proprietario unico, nessuna pubblicità che decide cosa vedi, nessuna azi
 
 ## Pagina online
 
-- https://fediverse.ro/ — Un unico file HTML, senza cookie, analitiche o tracciamento; si apre direttamente nel browser.
+- https://fediverse.ro/ — Fediverse.ro: istanze rumene del Fediverso funzionanti e post in romeno più recenti e popolari, aggiornati ogni giorno.
+
+## Aggiornamento quotidiano
+
+I dati (data.json) vengono rigenerati ogni giorno da un GitHub Action (.github/workflows/daily.yml). Se hanno più di 48 ore, la pagina li recupera in diretta dalla rete alla visita.
 
 ## Licenza
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versione: 1.0 · Ultimo aggiornamento: 28/11/2026_
+_Versione: 1.1 · Ultimo aggiornamento: 28/11/2026_

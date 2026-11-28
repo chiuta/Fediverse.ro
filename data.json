@@ -1,10 +1,490 @@
 {
  "schema": 1,
- "generatedAt": null,
+ "generatedAt": "2026-11-28T20:20:14.559Z",
  "lang": "ro",
- "popularDays": null,
- "instances": [],
- "newest": [],
- "popular": [],
- "errors": []
+ "popularDays": 7,
+ "instances": [
+  {
+   "host": "social.5th.ro",
+   "name": "social.5th.ro – Mastodon România [EN/RO]",
+   "software": "Mastodon",
+   "version": "4.7.4",
+   "users": 63,
+   "signup": "approval",
+   "up": true,
+   "url": "https://social.5th.ro/"
+  },
+  {
+   "host": "mstdn.ro",
+   "name": "mstdn.ro - Mastodon Romania",
+   "software": "Mastodon",
+   "version": "4.7.6+glitch",
+   "users": 35,
+   "signup": "approval",
+   "up": true,
+   "url": "https://mstdn.ro/"
+  }
+ ],
+ "newest": [
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117694886101856749",
+   "url": "https://mastodon.social/@spectatorul/117694886101856749",
+   "createdAt": "2026-11-28T15:57:20.764Z",
+   "text": "🎭 Ministerul Culturii a lansat apelul „Centrul e peste tot”: 1,5 milioane de lei pentru proiecte independente de Ziua Culturii Naționale. Termen: 10 decembrie, ora 16:00. 📅 Articol complet pe site. #Romania #Culture #Funding #NationalCultureDay\n\nhttps://spectatorul.com/2026/11/28/ministerul-culturii-centrul-e-peste-tot-apel-ziua-culturii-nationale-2027/?utm_source=mastodon&utm_medium=jetpack_social",
+   "author": {
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
+    "url": "https://mastodon.social/@spectatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117693227893716200",
+   "url": "https://mastodon.social/@spectatorul/117693227893716200",
+   "createdAt": "2026-11-28T08:55:38.000Z",
+   "text": "🏛️📜 La Bistrița, expoziția „Vă dăm, vouă, o Românie Mare” aduce documente rare despre Marea Unire, multe expuse pentru prima dată. Articol complet pe site. #GreatUnion #Romania #Archives #History\n\nhttps://spectatorul.com/2026/11/28/va-dam-voua-o-romanie-mare-expozitie-arhivele-nationale-bistrita-nasaud/?utm_source=mastodon&utm_medium=jetpack_social",
+   "author": {
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/821/455/331/229/743/original/cd893ee8e9dddfec.png",
+    "url": "https://mastodon.social/@spectatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117693072993560478",
+   "url": "https://mastodon.social/@spectatorul/117693072993560478",
+   "createdAt": "2026-11-28T08:16:14.000Z",
+   "text": "📚🇷🇴 Volumul „Nimic de negociat! 18 decembrie 2006”, publicat la 20 de ani de la condamnarea comunismului în România, a fost lansat la Universitatea din București. Articol complet pe site. #Books #Romania #History #Humanitas\n\nhttps://spectatorul.com/2026/11/28/nimic-de-negociat-18-decembrie-2006-humanitas-condamnarea-comunismului/?utm_source=mastodon&utm_medium=jetpack_social",
+   "author": {
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/821/455/331/229/743/original/cd893ee8e9dddfec.png",
+    "url": "https://mastodon.social/@spectatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117692911406137402",
+   "url": "https://mastodon.social/@spectatorul/117692911406137402",
+   "createdAt": "2026-11-28T07:35:09.000Z",
+   "text": "🎭 De Ziua Națională, artiști români cântă la Paris, Tokyo, Lisabona, Istanbul și Londra, iar filmele lui Cristian Mungiu ajung la Washington. Programul ICR, pe larg. Articol complet pe site. #Romania #RomanianCulture #Enescu #NationalDay\n\nhttps://spectatorul.com/2026/11/28/icr-ziua-nationala-artisti-romani-in-lume/?utm_source=mastodon&utm_medium=jetpack_social",
+   "author": {
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/821/455/331/229/743/original/cd893ee8e9dddfec.png",
+    "url": "https://mastodon.social/@spectatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://social.5th.ro/ap/users/115705849291640316/statuses/117687489951131065",
+   "url": "https://social.5th.ro/@stiri_democratice/117687489951131065",
+   "createdAt": "2026-11-27T08:36:24.459Z",
+   "text": "Lansarea cartii „Pecetea celor Fara de Frica” are loc pe 5 decembrie la Gaudeamus. Autoarea Arina Avram dezvaluie povesti secrete ale marilor eroi romani.\n\nhttps://stiridemocratice.ro/lansarea-pecetea-celor/",
+   "author": {
+    "name": "Stiri Democratice",
+    "acct": "stiri_democratice@social.5th.ro",
+    "avatar": "https://social.5th.ro/system/accounts/avatars/115/705/849/291/640/316/original/b982a40386058faa.png",
+    "url": "https://social.5th.ro/@stiri_democratice"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://poeziipentrusufletulmeu.com/?p=364426",
+   "url": "https://poeziipentrusufletulmeu.com/2026/11/27/iurie-brasoveanu-iubire-2/",
+   "createdAt": "2026-11-27T05:22:00.000Z",
+   "text": "IURIE BRASOVEANU -IUBIRE…\n\n  IUBIRE… Autor: Iurie Brașoveanu A vieții muză vie,Ce-n timp ai încântat,Tu ești mereu luminăȘi nimb de dor curat. Enigmă ne-nțeleasă,Frumoasă nostalgie,Tu ții coroana legiiLa orice cununie. Ai fost în veac râvnită,Prin cosmos căutată.Trăită, adorată,Apoi de mulți uitată. Tu ai gustat trădareaȘi multă umilință,Dar ai iertat întrunaTrecând prin suferință. Tu să rămâi LuminăȘi dulce amintire.Ești raza mea aprinsă,Frumoasa mea IUBIRE!       Alte […]\n\nhttps://poeziipentru",
+   "author": {
+    "name": "Poezii pentru sufletul meu",
+    "acct": "poeziipentrusufletulmeu.com@poeziipentrusufletulmeu.com",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/888/360/530/604/368/original/a23420c29383b785.png",
+    "url": "https://poeziipentrusufletulmeu.com/"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117684554495082486",
+   "url": "https://mstdn.ro/@zuzizuzi/117684554495082486",
+   "createdAt": "2026-11-26T20:09:52.955Z",
+   "text": "Cum îți dai seama dacă ai punți termice în jurul ferestrelor fără cameră termică - citeste Punțile termice din jurul ferestrelor reprezintă o problemă frecventă în locuințe, indiferent dacă este vorba despre … Read more - vezi detalii https://stiride.top/cum-iti-dai-seama-daca-ai-punti-termice-in-jurul-ferestrelor-fara-camera-termica/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117684530597628219",
+   "url": "https://mstdn.ro/@zuzizuzi/117684530597628219",
+   "createdAt": "2026-11-26T20:03:48.309Z",
+   "text": "Ce Sunt Punțile Termice? Soluții Eficiente pentru Clădiri - citeste Punțile termice reprezintă una dintre cele mai importante provocări în domeniul construcțiilor, având un impact direct … Read more - vezi detalii https://stiride.top/ce-sunt-puntile-termice-solutii-eficiente-pentru-cladiri/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117684520524877604",
+   "url": "https://mstdn.ro/@zuzizuzi/117684520524877604",
+   "createdAt": "2026-11-26T20:01:14.611Z",
+   "text": "Punti termice: unde apar si cum pot afecta eficienta unei locuinte - citeste Punțile termice reprezintă una dintre cele mai frecvente probleme întâlnite în construcția și renovarea locuințelor, având … Read more - vezi detalii https://stiride.top/punti-termice-unde-apar-si-cum-pot-afecta-eficienta-unei-locuinte/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117684327606711777",
+   "url": "https://mstdn.ro/@zuzizuzi/117684327606711777",
+   "createdAt": "2026-11-26T19:12:10.915Z",
+   "text": "Cele mai bune metode de eliminare a mucegaiului de pe rosturile de silicon și faianță din cabina de duș - citeste Mucegaiul apărut pe rosturile de silicon și faianță din cabina de duș reprezintă o problemă frecventă … Read more - vezi detalii https://stiride.top/cele-mai-bune-metode-de-eliminare-a-mucegaiului-de-pe-rosturile-de-silicon-si-faianta-din-cabina-de-dus/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117679032843444350",
+   "url": "https://mstdn.ro/@zuzizuzi/117679032843444350",
+   "createdAt": "2026-11-25T20:45:39.239Z",
+   "text": "Legătura directă dintre punțile termice ale clădirii și apariția petelor persistente de igrasie în colțurile camerelor exterioare - citeste Petele persistente de igrasie apărute în colțurile camerelor exterioare reprezintă una dintre cele mai frecvente probleme … Read more - vezi detalii http://stiride.top/legatura-directa-dintre-puntile-termice-ale-cladirii-si-aparitia-petelor-persistente-de-igrasie-in-colturile-camerelor-exterioare/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/679/032/829/815/236/small/6f1518145a9116aa.jpg",
+    "alt": "mucegai in casa pe pereti"
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117678937044003538",
+   "url": "https://mstdn.ro/@zuzizuzi/117678937044003538",
+   "createdAt": "2026-11-25T20:21:17.454Z",
+   "text": "Ce trebuie să faci imediat după o inundație în apartament pentru a preveni dezvoltarea mucegaiului sub parchet și pereți - citeste O inundație în apartament poate provoca pagube importante, chiar dacă apa acumulată la suprafață pare să … Read more - vezi detalii https://stiride.top/ce-trebuie-sa-faci-imediat-dupa-o-inundatie-in-apartament-pentru-a-preveni-dezvoltarea-mucegaiului-sub-parchet-si-pereti/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117677015960440101",
+   "url": "https://mstdn.ro/@linuxwebzine/117677015960440101",
+   "createdAt": "2026-11-25T12:12:44.045Z",
+   "text": "03 Cum să efectuezi o instalare curată (Clean Install) a Linux Mint: Ghid pas cu pas\n\nhttps://linuxforeducation.github.io/articole/2026-11-03-cum-sa-efectuezi-o-instalare-curata-clean-install-a-linux.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/677/014/806/211/848/small/937a6dfe9a901dee.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117677013020338884",
+   "url": "https://mstdn.ro/@linuxwebzine/117677013020338884",
+   "createdAt": "2026-11-25T12:11:59.183Z",
+   "text": "02 Cum să creezi un stick USB bootabil cu Linux Mint\n\nhttps://linuxforeducation.github.io/articole/2026-11-02-cum-sa-creezi-un-stick-usb-bootabil-cu-linux-mint.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/677/011/862/402/249/small/f0bce6d2d2e96278.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117677010167108476",
+   "url": "https://mstdn.ro/@linuxwebzine/117677010167108476",
+   "createdAt": "2026-11-25T12:11:15.646Z",
+   "text": "01 Cum să descarci fișierele ISO Linux Mint și să le verifici integritatea\n\nhttps://linuxforeducation.github.io/articole/2026-11-01-cum-sa-descarci-fisierele-iso-linux-mint-si-sa-le-verific.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/677/008/372/847/643/small/9e93dc34dc805006.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676880194096729",
+   "url": "https://mstdn.ro/@linuxwebzine/117676880194096729",
+   "createdAt": "2026-11-25T11:38:12.415Z",
+   "text": "Peppermint OS lansează prima sa ediție bazată pe Void Linux: Model rolling-release cu XBPS, runit, server grafic XLibre și noul Peppermint Software Center\n\nhttps://linuxforeducation.github.io/articole/2026-11-peppermint-os-lanseaza-prima-sa-editie-bazata-pe-void-linux.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/878/915/891/568/small/b081e0e5819faf84.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676877201323647",
+   "url": "https://mstdn.ro/@linuxwebzine/117676877201323647",
+   "createdAt": "2026-11-25T11:37:26.751Z",
+   "text": "Tails 7.18 a fost lansat: Actualizări pentru Tor Browser 16.0.3 (cu corecții din Firefox 161), clientul Tor 0.4.9.17 și remedierea chat-ului anonim OnionShare\n\nhttps://linuxforeducation.github.io/articole/2026-11-tails-7-18-a-fost-lansat-actualizari-pentru-tor-browser-16-0.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/875/420/883/426/small/d60daa6a16f9c262.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676866798166682",
+   "url": "https://mstdn.ro/@linuxwebzine/117676866798166682",
+   "createdAt": "2026-11-25T11:34:48.009Z",
+   "text": "System76 a lansat Pop!_OS 26.04 LTS: Kernel Linux 7.2.15, sistemul unificat de teme COSMIC Constellations, efect Frosted Glass, suport pentru tablete grafice și aplicații native noi\n\nhttps://linuxforeducation.github.io/articole/2026-11-system76-a-lansat-pop-os-26-04-lts-kernel-linux-7-2-15-siste.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/865/209/350/059/small/fc85fd77f04b92b9.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676855541764904",
+   "url": "https://mstdn.ro/@linuxwebzine/117676855541764904",
+   "createdAt": "2026-11-25T11:31:56.252Z",
+   "text": "IPFire 2.29 Core Update 206 consolidează securitatea interfeței web și adaugă suport extins pentru traduceri prin Weblate\n\nhttps://linuxforeducation.github.io/articole/2026-11-ipfire-2-29-core-update-206-consolideaza-securitatea-interfe.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/854/363/497/655/small/329a2a6c9319f7d5.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676852048387013",
+   "url": "https://mstdn.ro/@linuxwebzine/117676852048387013",
+   "createdAt": "2026-11-25T11:31:02.949Z",
+   "text": "openSUSE Agama 26 va permite instalări Linux complet automatizate, controlate prin inteligență artificială\n\nhttps://linuxforeducation.github.io/articole/2026-11-opensuse-agama-26-va-permite-instalari-linux-complet-automat.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/833/057/277/729/small/33bf4f8a2f5dd94a.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676830773079997",
+   "url": "https://mstdn.ro/@linuxwebzine/117676830773079997",
+   "createdAt": "2026-11-25T11:25:38.311Z",
+   "text": "Flatpak 1.18.6 remediază două vulnerabilități grave de securitate: escaladare la privilegii de root și evadare din sandbox\n\nhttps://linuxforeducation.github.io/articole/2026-11-flatpak-1-18-6-remediaza-doua-vulnerabilitati-grave-de-secur.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 1,
+   "boosts": 1,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/829/695/937/024/small/46cf44c881bb23e7.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676827471257891",
+   "url": "https://mstdn.ro/@linuxwebzine/117676827471257891",
+   "createdAt": "2026-11-25T11:24:47.930Z",
+   "text": "Cisco și OpenAI lansează Shirudo, o platformă open-source de securitate Linux bazată pe eBPF și inteligență artificială\n\nhttps://linuxforeducation.github.io/articole/2026-11-cisco-si-openai-lanseaza-shirudo-o-platforma-open-source-de.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 1,
+   "boosts": 1,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/826/109/758/476/small/a85fa2cfe3ebcc5e.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://social.5th.ro/ap/users/115706228494894065/statuses/117672292600454064",
+   "url": "https://social.5th.ro/@cluj/117672292600454064",
+   "createdAt": "2026-11-24T16:11:31.291Z",
+   "text": "Echipa de taekwon do a ACS Delta MMA Cluj-Napoca a obtinut locul II in clasamentul general la V Open Balkan Cup 2026, cu 22 de medalii castigate.\n\nhttps://cluj-azi.ro/vicecampioana-balcanica-taekwon-do-cluj/",
+   "author": {
+    "name": "Cluj",
+    "acct": "cluj@social.5th.ro",
+    "avatar": "https://social.5th.ro/system/accounts/avatars/115/706/228/494/894/065/original/6b7c16415f308714.png",
+    "url": "https://social.5th.ro/@cluj"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://social.5th.ro/ap/users/115706319727057741/statuses/117670126934382601",
+   "url": "https://social.5th.ro/@bucovina/117670126934382601",
+   "createdAt": "2026-11-24T07:00:45.850Z",
+   "text": "Trei locuri in care poate aparea un advertorial in Romania, ce primesti pe fiecare si cum alegi daca ai o afacere locala.\n#advertoriale #bucovina #presalocala #publicareadvertoriale\nhttps://bucovina-news.ro/unde-publici-un-advertorial/",
+   "author": {
+    "name": "Bucovina",
+    "acct": "bucovina@social.5th.ro",
+    "avatar": "https://social.5th.ro/system/accounts/avatars/115/706/319/727/057/741/original/7c99d72d9c88c2ff.png",
+    "url": "https://social.5th.ro/@bucovina"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  }
+ ],
+ "popular": [
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676830773079997",
+   "url": "https://mstdn.ro/@linuxwebzine/117676830773079997",
+   "createdAt": "2026-11-25T11:25:38.311Z",
+   "text": "Flatpak 1.18.6 remediază două vulnerabilități grave de securitate: escaladare la privilegii de root și evadare din sandbox\n\nhttps://linuxforeducation.github.io/articole/2026-11-flatpak-1-18-6-remediaza-doua-vulnerabilitati-grave-de-secur.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 1,
+   "boosts": 1,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/829/695/937/024/small/46cf44c881bb23e7.png",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676827471257891",
+   "url": "https://mstdn.ro/@linuxwebzine/117676827471257891",
+   "createdAt": "2026-11-25T11:24:47.930Z",
+   "text": "Cisco și OpenAI lansează Shirudo, o platformă open-source de securitate Linux bazată pe eBPF și inteligență artificială\n\nhttps://linuxforeducation.github.io/articole/2026-11-cisco-si-openai-lanseaza-shirudo-o-platforma-open-source-de.html",
+   "author": {
+    "name": "linuxwebzine",
+    "acct": "linuxwebzine@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
+    "url": "https://mstdn.ro/@linuxwebzine"
+   },
+   "favs": 1,
+   "boosts": 1,
+   "replies": 0,
+   "image": {
+    "url": "https://mstdn.ro/system/media_attachments/files/117/676/826/109/758/476/small/a85fa2cfe3ebcc5e.png",
+    "alt": ""
+   }
+  }
+ ],
+ "errors": [
+  "joinmastodon: 404 https://api.joinmastodon.org/v1/servers?language=ro"
+ ]
 }

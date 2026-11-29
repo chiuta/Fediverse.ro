@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generatedAt": "2026-11-29T11:28:01.341Z",
+ "generatedAt": "2026-11-29T20:39:07.748Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
@@ -25,6 +25,10 @@
   [
    "teatru",
    3
+  ],
+  [
+   "heritage",
+   2
   ],
   [
    "patrimoniu",
@@ -78,15 +82,15 @@
    "roPosts": 9
   }
  ],
- "rejected": 308,
+ "rejected": 310,
  "newest": [
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698796617200609",
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117700695374389240",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117698796617200609",
-   "createdAt": "2026-11-29T08:31:50.493Z",
+   "url": "https://mastodon.social/@spectatorul/117700695374389240",
+   "createdAt": "2026-11-29T16:34:43.253Z",
    "title": "",
-   "text": "🏺 Brățările dacice recuperate sunt din aur nativ din zona Brad, în Apuseni, arată analizele făcute în România și în străinătate. Articol complet pe site. #Dacians #Archaeology #Heritage #Romania\n\nhttps://spectatorul.com/2026/11/29/bratarile-dacice-aur-nativ-apuseni-analize/?utm_source=mastodon&utm_medium=jetpack_social",
+   "text": "🎭 Modernizarea Falezei Dunării din Galați trebuie să țină cont de cele 24 de sculpturi monumentale din metal, create în 1976, 1977 și 1991. Articol complet pe site. #Galati #Heritage #PublicArt #Romania\n\nhttps://spectatorul.com/2026/11/29/faleza-dunarii-galati-modernizare-patrimoniu-artistic-sculpturi/?utm_source=mastodon&utm_medium=jetpack_social",
    "author": {
     "name": "Spectatorul",
     "acct": "spectatorul@mastodon.social",
@@ -100,31 +104,12 @@
    "image": null
   },
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698405695484633",
+   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117699516526850479",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117698405695484633",
-   "createdAt": "2026-11-29T06:52:25.501Z",
+   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117699516526850479",
+   "createdAt": "2026-11-29T11:34:55.000Z",
    "title": "",
-   "text": "🎨 Anuala de artă de la Roman, ediția a XXII-a: 45 de artiști și 130 de lucrări la Muzeul de Artă, până pe 30 ianuarie 2027. Articol complet pe site. #art #exhibition #Romania #museum\n\nhttps://spectatorul.com/2026/11/29/anuala-de-arta-roman-45-artisti-130-lucrari/?utm_source=mastodon&utm_medium=jetpack_social",
-   "author": {
-    "name": "Spectatorul",
-    "acct": "spectatorul@mastodon.social",
-    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
-    "url": "https://mastodon.social/@spectatorul"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "host": "mastodon.social",
-   "image": null
-  },
-  {
-   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117697621797613207",
-   "platform": "Mastodon",
-   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117697621797613207",
-   "createdAt": "2026-11-29T03:33:04.000Z",
-   "title": "",
-   "text": "Ati vazut cand de iubitori de România sunt românii pe retelele sociale? Unde ati fost in pandemie,la anularea alegerilor prezidențiale si la punerea steagului in pungi care cică sunt huse? Dar cand ati pus ștampila pe Nicusor?\n🇷🇴 #romania",
+   "text": "Adevărata parada 1 decembrie 2026\nPamflet #Romania",
    "author": {
     "name": "avocatmariusvicentiucoltuc",
     "acct": "avocatmariusvicentiucoltuc@mastodon.social",
@@ -135,25 +120,28 @@
    "boosts": 0,
    "replies": 0,
    "host": "mastodon.social",
-   "image": null
+   "image": {
+    "url": "https://files.mastodon.online/cache/media_attachments/files/117/699/516/784/990/963/small/58eda03a4aa8387b.jpg",
+    "alt": "Adevărata parada 1 decembrie 2026\nPamflet #Romania"
+   }
   },
   {
-   "id": "https://social.thinkroot.xyz/objects/34970096094991360",
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698796617200609",
    "platform": "Mastodon",
-   "url": "https://social.thinkroot.xyz/@thinkroot/34970096094991360",
-   "createdAt": "2026-11-28T22:35:19.000Z",
+   "url": "https://mastodon.social/@spectatorul/117698796617200609",
+   "createdAt": "2026-11-29T08:31:50.000Z",
    "title": "",
-   "text": "Din adolescență folosesc filelist.io fostul filelist.ro - practic am crescut cu acest sit. Și este cel mai vechi sit pe care încă îl folosesc - este drept că destul de rar, dar îl folosesc. https://www.youtube.com/watch?v=TSHLlxbz8fs\n\nhttps://thinkroot.xyz/jurnal/din-adolescenta-folosesc-filelist-io-fostul-fileli\n\n#Istorie #Romania #Video #ViataDeZiCuZi",
+   "text": "🏺 Brățările dacice recuperate sunt din aur nativ din zona Brad, în Apuseni, arată analizele făcute în România și în străinătate. Articol complet pe site. #Dacians #Archaeology #Heritage #Romania\n\nhttps://spectatorul.com/2026/11/29/bratarile-dacice-aur-nativ-apuseni-analize/?utm_source=mastodon&utm_medium=jetpack_social",
    "author": {
-    "name": "thinkroot",
-    "acct": "thinkroot@social.thinkroot.xyz",
-    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/588/998/784/118/021/original/4f4d0dbc7fdaccc9.png",
-    "url": "https://social.thinkroot.xyz/@thinkroot"
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/821/455/331/229/743/original/cd893ee8e9dddfec.png",
+    "url": "https://mastodon.social/@spectatorul"
    },
    "favs": 0,
    "boosts": 0,
    "replies": 0,
-   "host": "social.thinkroot.xyz",
+   "host": "mastodon.social",
    "image": null
   },
   {
@@ -504,6 +492,7 @@
   }
  ],
  "errors": [
-  "discovery#4: fetch failed"
+  "discovery#4: fetch failed",
+  "discovery#2: fetch failed"
  ]
 }

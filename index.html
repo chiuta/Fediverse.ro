@@ -433,7 +433,7 @@ details.lang ul{max-height:70vh;overflow-y:auto;column-count:1}
     u.textContent=s;
     var p=document.getElementById("pop-sub");if(p)p.textContent=t("last_days").replace("{n}",d.popularDays||"");
   }
-  function hay(x){return [x.title,x.name,x.text,x.platform,x.community,x.author&&x.author.name,x.author&&x.author.acct,x.channel&&x.channel.name].join(" ").toLowerCase()}
+  function hay(x){return [x.title,x.name,x.text,x.platform,x.community,x.author&&x.author.name,x.author&&x.author.acct,x.channel&&x.channel.name,(x.tags||[]).map(function(g){return "#"+g}).join(" ")].join(" ").toLowerCase()}
   function flt(a){
     return (a||[]).filter(function(x){return (!st.f||x.platform===st.f)&&(!st.q||hay(x).indexOf(st.q)>=0)});
   }

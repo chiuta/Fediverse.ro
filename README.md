@@ -27,3 +27,5 @@ MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 _Version: 1.2 · Last updated: 2026-11-28_
 
 > Translations: 27 languages (8 core, 17 national-minority languages of Romania, Esperanto, Latin). The 19 newest are machine translations, not yet reviewed by native speakers; corrections are welcome as pull requests.
+
+> Language check: declared language tags and .ro domains are not trusted. Every video/post is also judged by its own text (Romanian vs. other languages and scripts); weak matches are accepted only from hosts that publish demonstrably Romanian content. Per-author limits stop single accounts from flooding the lists, and relays and non-Romanian servers are not listed.

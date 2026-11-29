@@ -28,4 +28,4 @@ _Versiune: 1.2 · Ultima actualizare: 28.11.2026_
 
 > Traduceri: 27 de limbi (8 de bază, 17 ale minorităților naționale din România, esperanto, latină). Cele 19 mai noi sunt traduceri automate, nerevizuite încă de vorbitori nativi; corecturile sunt binevenite prin pull request.
 
-> Verificarea limbii: etichetele de limbă declarate și domeniile .ro nu sunt considerate de încredere. Fiecare video/postare este judecat(ă) și după propriul text (română vs. alte limbi și scrieri); potrivirile slabe se acceptă doar de la gazde care publică demonstrabil conținut românesc. Limitele pe autor împiedică inundarea listelor de către un singur cont, iar releele și serverele neromâneşti nu sunt listate.
+> Verificarea limbii: etichetele de limbă declarate și domeniile .ro nu sunt considerate de încredere. Fiecare video/postare este judecat(ă) și după propriul text (română vs. alte limbi și scrieri); potrivirile slabe se acceptă doar de la gazde care publică demonstrabil conținut românesc. Limitele pe autor împiedică inundarea listelor de către un singur cont, iar releele și serverele neromânești nu sunt listate.

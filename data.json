@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generatedAt": "2026-11-29T11:22:40.786Z",
+ "generatedAt": "2026-11-29T11:28:01.341Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
@@ -78,7 +78,7 @@
    "roPosts": 9
   }
  ],
- "rejected": 307,
+ "rejected": 308,
  "newest": [
   {
    "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698796617200609",
@@ -503,5 +503,7 @@
    }
   }
  ],
- "errors": []
+ "errors": [
+  "discovery#4: fetch failed"
+ ]
 }

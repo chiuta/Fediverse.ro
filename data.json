@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generatedAt": "2026-11-28T20:36:35.493Z",
+ "generatedAt": "2026-11-29T07:37:19.095Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
@@ -12,11 +12,10 @@
   "Misskey": 1,
   "Gancio": 1,
   "Lemmy": 1,
-  "Friendica": 1,
-  "WordPress": 1
+  "Friendica": 1
  },
  "postCounts": {
-  "Mastodon": 93
+  "Mastodon": 95
  },
  "tags": [
   [
@@ -57,11 +56,15 @@
   ],
   [
    "romania",
-   3
+   5
   ],
   [
    "teatru",
    3
+  ],
+  [
+   "culture",
+   2
   ],
   [
    "patrimoniu",
@@ -74,10 +77,6 @@
   [
    "zilelebucurestiului",
    2
-  ],
-  [
-   "history",
-   2
   ]
  ],
  "videos": [],
@@ -88,7 +87,7 @@
    "software": "Mastodon",
    "family": "mastodon",
    "version": "4.7.4",
-   "users": 63,
+   "users": 60,
    "signup": "approval",
    "up": true,
    "url": "https://social.5th.ro/"
@@ -98,8 +97,8 @@
    "name": "social.edist.ro",
    "software": "Mastodon",
    "family": "mastodon",
-   "version": "5.0.0-alpha.3+glitch",
-   "users": 44,
+   "version": "5.0.0-rc.2+glitch",
+   "users": 46,
    "signup": "approval",
    "up": true,
    "url": "https://social.edist.ro/"
@@ -110,7 +109,7 @@
    "software": "Mastodon",
    "family": "mastodon",
    "version": "4.7.6+glitch",
-   "users": 35,
+   "users": 33,
    "signup": "approval",
    "up": true,
    "url": "https://mstdn.ro/"
@@ -268,27 +267,16 @@
    "signup": "closed",
    "up": true,
    "url": "https://pleroma.minecloud.ro/"
-  },
-  {
-   "host": "faramasina.ro",
-   "name": "faramasina.ro",
-   "software": "WordPress",
-   "family": "other",
-   "version": "7.1",
-   "users": 0,
-   "signup": "closed",
-   "up": true,
-   "url": "https://faramasina.ro/"
   }
  ],
  "newest": [
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117694886101856749",
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698405695484633",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117694886101856749",
-   "createdAt": "2026-11-28T15:57:20.764Z",
+   "url": "https://mastodon.social/@spectatorul/117698405695484633",
+   "createdAt": "2026-11-29T06:52:25.501Z",
    "title": "",
-   "text": "🎭 Ministerul Culturii a lansat apelul „Centrul e peste tot”: 1,5 milioane de lei pentru proiecte independente de Ziua Culturii Naționale. Termen: 10 decembrie, ora 16:00. 📅 Articol complet pe site. #Romania #Culture #Funding #NationalCultureDay\n\nhttps://spectatorul.com/2026/11/28/ministerul-culturii-centrul-e-peste-tot-apel-ziua-culturii-nationale-2027/?utm_source=mastodon&utm_medium=jetpack_social",
+   "text": "🎨 Anuala de artă de la Roman, ediția a XXII-a: 45 de artiști și 130 de lucrări la Muzeul de Artă, până pe 30 ianuarie 2027. Articol complet pe site. #art #exhibition #Romania #museum\n\nhttps://spectatorul.com/2026/11/29/anuala-de-arta-roman-45-artisti-130-lucrari/?utm_source=mastodon&utm_medium=jetpack_social",
    "author": {
     "name": "Spectatorul",
     "acct": "spectatorul@mastodon.social",
@@ -301,16 +289,16 @@
    "image": null
   },
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117693227893716200",
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698320427123866",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117693227893716200",
-   "createdAt": "2026-11-28T08:55:38.000Z",
+   "url": "https://mastodon.social/@spectatorul/117698320427123866",
+   "createdAt": "2026-11-29T06:30:44.412Z",
    "title": "",
-   "text": "🏛️📜 La Bistrița, expoziția „Vă dăm, vouă, o Românie Mare” aduce documente rare despre Marea Unire, multe expuse pentru prima dată. Articol complet pe site. #GreatUnion #Romania #Archives #History\n\nhttps://spectatorul.com/2026/11/28/va-dam-voua-o-romanie-mare-expozitie-arhivele-nationale-bistrita-nasaud/?utm_source=mastodon&utm_medium=jetpack_social",
+   "text": "🎭 Alba Iulia, 1 Decembrie: concert Enescu, „Alba unește România” cu Nicolae Furdui Iancu și Veta Biriș, premieră Radu Sinaci și expoziții la Muzeul Unirii 🇷🇴 Articol complet pe site. #AlbaIulia #NationalDay #Romania #Culture\n\nhttps://spectatorul.com/2026/11/29/1-decembrie-alba-iulia-program-cultural-concerte-expozitii/?utm_source=mastodon&utm_medium=jetpack_social",
    "author": {
     "name": "Spectatorul",
     "acct": "spectatorul@mastodon.social",
-    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/821/455/331/229/743/original/cd893ee8e9dddfec.png",
+    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
     "url": "https://mastodon.social/@spectatorul"
    },
    "favs": 0,
@@ -319,12 +307,48 @@
    "image": null
   },
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117693072993560478",
+   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117697621797613207",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117693072993560478",
-   "createdAt": "2026-11-28T08:16:14.000Z",
+   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117697621797613207",
+   "createdAt": "2026-11-29T03:33:04.168Z",
    "title": "",
-   "text": "📚🇷🇴 Volumul „Nimic de negociat! 18 decembrie 2006”, publicat la 20 de ani de la condamnarea comunismului în România, a fost lansat la Universitatea din București. Articol complet pe site. #Books #Romania #History #Humanitas\n\nhttps://spectatorul.com/2026/11/28/nimic-de-negociat-18-decembrie-2006-humanitas-condamnarea-comunismului/?utm_source=mastodon&utm_medium=jetpack_social",
+   "text": "Ati vazut cand de iubitori de România sunt românii pe retelele sociale? Unde ati fost in pandemie,la anularea alegerilor prezidențiale si la punerea steagului in pungi care cică sunt huse? Dar cand ati pus ștampila pe Nicusor?\n🇷🇴 #romania",
+   "author": {
+    "name": "avocatmariusvicentiucoltuc",
+    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
+    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://social.thinkroot.xyz/objects/34970096094991360",
+   "platform": "Mastodon",
+   "url": "https://social.thinkroot.xyz/@thinkroot/34970096094991360",
+   "createdAt": "2026-11-28T22:35:19.000Z",
+   "title": "",
+   "text": "Din adolescență folosesc filelist.io fostul filelist.ro - practic am crescut cu acest sit. Și este cel mai vechi sit pe care încă îl folosesc - este drept că destul de rar, dar îl folosesc. https://www.youtube.com/watch?v=TSHLlxbz8fs\n\nhttps://thinkroot.xyz/jurnal/din-adolescenta-folosesc-filelist-io-fostul-fileli\n\n#Istorie #Romania #Video #ViataDeZiCuZi",
+   "author": {
+    "name": "thinkroot",
+    "acct": "thinkroot@social.thinkroot.xyz",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/588/989/563/825/956/original/cbec46a2c1568978.png",
+    "url": "https://social.thinkroot.xyz/@thinkroot"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "image": null
+  },
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117694886101856749",
+   "platform": "Mastodon",
+   "url": "https://mastodon.social/@spectatorul/117694886101856749",
+   "createdAt": "2026-11-28T15:57:20.000Z",
+   "title": "",
+   "text": "🎭 Ministerul Culturii a lansat apelul „Centrul e peste tot”: 1,5 milioane de lei pentru proiecte independente de Ziua Culturii Naționale. Termen: 10 decembrie, ora 16:00. 📅 Articol complet pe site. #Romania #Culture #Funding #NationalCultureDay\n\nhttps://spectatorul.com/2026/11/28/ministerul-culturii-centrul-e-peste-tot-apel-ziua-culturii-nationale-2027/?utm_source=mastodon&utm_medium=jetpack_social",
    "author": {
     "name": "Spectatorul",
     "acct": "spectatorul@mastodon.social",
@@ -818,45 +842,6 @@
    "boosts": 0,
    "replies": 0,
    "image": null
-  },
-  {
-   "id": "https://poeziipentrusufletulmeu.com/?p=364367",
-   "platform": "Mastodon",
-   "url": "https://poeziipentrusufletulmeu.com/2026/11/22/iurie-brasoveanu-floarea-mea-celesta-2/",
-   "createdAt": "2026-11-22T05:21:00.000Z",
-   "title": "",
-   "text": "IURIE BRASOVEANU -FLOAREA MEA CELESTĂ\n\nFLOAREA MEA CELESTĂ   MOTTO:,,Ești dulce și  dorităO! Dragă fericire!Tu ții cuprinsă-n sufletPe sfânta mea iubire. Și știi de ce-mi ești dragă?Că în a ta răbdareTu ai ales durerea,Speranță-n așteptare.”(Iurie Braşoveanu)*FLOAREA MEA CELESTĂ Autor: Iurie Brașoveanu Celestă, scumpă floare,Atât de luminoasă,Tu ești a mea splendoare,A inimii aleasă. Din vremuri neștiute,Eu te-am găsit sub LunăȘi-n unduiri plăcuteNe-am împletit cunună. Ești din pământ […]\n\nhttps",
-   "author": {
-    "name": "Poezii pentru sufletul meu",
-    "acct": "poeziipentrusufletulmeu.com@poeziipentrusufletulmeu.com",
-    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/888/360/530/604/368/original/a23420c29383b785.png",
-    "url": "https://poeziipentrusufletulmeu.com/"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117632356548931684",
-   "platform": "Mastodon",
-   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117632356548931684",
-   "createdAt": "2026-11-17T14:55:15.632Z",
-   "title": "",
-   "text": "Din Bucureștiul Îndepărtat votaND. Nu este căldură ,nu este apa caldă,dar avem luminite! #frig #bucuresti",
-   "author": {
-    "name": "avocatmariusvicentiucoltuc",
-    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.social/avatars/original/missing.png",
-    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://files.mastodon.social/media_attachments/files/117/632/355/414/402/636/small/4572faf6144a3364.jpg",
-    "alt": "Din Bucureștiul Îndepărtat votaND. Nu este căldură ,nu este apa caldă,dar avem luminite! #frig #bucuresti"
-   }
   }
  ],
  "popular": [

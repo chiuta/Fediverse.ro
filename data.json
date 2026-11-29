@@ -1,21 +1,13 @@
 {
  "schema": 2,
- "generatedAt": "2026-11-29T07:37:19.095Z",
+ "generatedAt": "2026-11-29T11:22:40.786Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
-  "Mastodon": 7,
-  "Pleroma": 2,
-  "Aoderelay": 2,
-  "Ghost": 1,
-  "PeerTube": 1,
-  "Misskey": 1,
-  "Gancio": 1,
-  "Lemmy": 1,
-  "Friendica": 1
+  "Mastodon": 3
  },
  "postCounts": {
-  "Mastodon": 95
+  "Mastodon": 90
  },
  "tags": [
   [
@@ -27,44 +19,12 @@
    9
   ],
   [
-   "atenționatpărinții",
-   6
-  ],
-  [
-   "desenanimat",
-   6
-  ],
-  [
-   "deseneanimate",
-   6
-  ],
-  [
-   "limbăromână",
-   6
-  ],
-  [
-   "personajelgbt",
-   6
-  ],
-  [
-   "românia",
-   6
-  ],
-  [
-   "transsexualul",
-   6
-  ],
-  [
    "romania",
-   5
+   6
   ],
   [
    "teatru",
    3
-  ],
-  [
-   "culture",
-   2
   ],
   [
    "patrimoniu",
@@ -90,18 +50,8 @@
    "users": 60,
    "signup": "approval",
    "up": true,
-   "url": "https://social.5th.ro/"
-  },
-  {
-   "host": "social.edist.ro",
-   "name": "social.edist.ro",
-   "software": "Mastodon",
-   "family": "mastodon",
-   "version": "5.0.0-rc.2+glitch",
-   "users": 46,
-   "signup": "approval",
-   "up": true,
-   "url": "https://social.edist.ro/"
+   "url": "https://social.5th.ro/",
+   "roPosts": 3
   },
   {
    "host": "mstdn.ro",
@@ -112,84 +62,8 @@
    "users": 33,
    "signup": "approval",
    "up": true,
-   "url": "https://mstdn.ro/"
-  },
-  {
-   "host": "mstdn.ikebuku.ro",
-   "name": "Mastodon Ikebukuro Division",
-   "software": "Mastodon",
-   "family": "mastodon",
-   "version": "5.0.0-rc.2",
-   "users": 2,
-   "signup": "closed",
-   "up": true,
-   "url": "https://mstdn.ikebuku.ro/"
-  },
-  {
-   "host": "activitypub.ro",
-   "name": "ActivityPub.ro",
-   "software": "Pleroma",
-   "family": "mastodon",
-   "version": "2.10.2",
-   "users": 2,
-   "signup": "approval",
-   "up": true,
-   "url": "https://activitypub.ro/"
-  },
-  {
-   "host": "member.ro",
-   "name": "Mastodon",
-   "software": "Mastodon",
-   "family": "mastodon",
-   "version": "4.7.3",
-   "users": 1,
-   "signup": "closed",
-   "up": true,
-   "url": "https://member.ro/"
-  },
-  {
-   "host": "relay.mstdn.ro",
-   "name": "relay.mstdn.ro",
-   "software": "Aoderelay",
-   "family": "other",
-   "version": "v0.3.131-HEAD-87b47481",
-   "users": 1,
-   "signup": "open",
-   "up": true,
-   "url": "https://relay.mstdn.ro/"
-  },
-  {
-   "host": "newsroom.orange.ro",
-   "name": "newsroom.orange.ro",
-   "software": "Ghost",
-   "family": "other",
-   "version": "0.1.0",
-   "users": 1,
-   "signup": "closed",
-   "up": true,
-   "url": "https://newsroom.orange.ro/"
-  },
-  {
-   "host": "relay.minecloud.ro",
-   "name": "relay.minecloud.ro",
-   "software": "Aoderelay",
-   "family": "other",
-   "version": "v0.3.121-HEAD-cdac444e",
-   "users": 1,
-   "signup": "open",
-   "up": true,
-   "url": "https://relay.minecloud.ro/"
-  },
-  {
-   "host": "social.hodos.ro",
-   "name": "Mastodon",
-   "software": "Mastodon",
-   "family": "mastodon",
-   "version": "4.7.6",
-   "users": 1,
-   "signup": "closed",
-   "up": true,
-   "url": "https://social.hodos.ro/"
+   "url": "https://mstdn.ro/",
+   "roPosts": 20
   },
   {
    "host": "mastodon.proquality.ro",
@@ -200,76 +74,31 @@
    "users": 1,
    "signup": "closed",
    "up": true,
-   "url": "https://mastodon.proquality.ro/"
-  },
-  {
-   "host": "peertube.rougevertbleu.tv",
-   "name": "RougeVertBleu",
-   "software": "PeerTube",
-   "family": "peertube",
-   "version": "6.0.3",
-   "users": 1,
-   "signup": "closed",
-   "up": true,
-   "url": "https://peertube.rougevertbleu.tv/"
-  },
-  {
-   "host": "misskey.potp.ro",
-   "name": "misskey.potp.ro",
-   "software": "Misskey",
-   "family": "misskey",
-   "version": "2024.3.1",
-   "users": null,
-   "signup": "closed",
-   "up": true,
-   "url": "https://misskey.potp.ro/"
-  },
-  {
-   "host": "calendar.layerze.ro",
-   "name": "calendar.layerze.ro",
-   "software": "Gancio",
-   "family": "other",
-   "version": "1.28.2",
-   "users": null,
-   "signup": "open",
-   "up": true,
-   "url": "https://calendar.layerze.ro/"
-  },
-  {
-   "host": "lemmy.minecloud.ro",
-   "name": "Minecloud Lemmy",
-   "software": "Lemmy",
-   "family": "lemmy",
-   "version": "0.19.18",
-   "users": 0,
-   "signup": "closed",
-   "up": true,
-   "url": "https://lemmy.minecloud.ro/"
-  },
-  {
-   "host": "friendica.minecloud.ro",
-   "name": "Minecloud Social Network",
-   "software": "Friendica",
-   "family": "mastodon",
-   "version": "2026.05-1595",
-   "users": 0,
-   "signup": "closed",
-   "up": true,
-   "url": "https://friendica.minecloud.ro/"
-  },
-  {
-   "host": "pleroma.minecloud.ro",
-   "name": "Minecloud",
-   "software": "Pleroma",
-   "family": "mastodon",
-   "version": "2.10.2",
-   "users": 0,
-   "signup": "closed",
-   "up": true,
-   "url": "https://pleroma.minecloud.ro/"
+   "url": "https://mastodon.proquality.ro/",
+   "roPosts": 9
   }
  ],
+ "rejected": 307,
  "newest": [
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698796617200609",
+   "platform": "Mastodon",
+   "url": "https://mastodon.social/@spectatorul/117698796617200609",
+   "createdAt": "2026-11-29T08:31:50.493Z",
+   "title": "",
+   "text": "🏺 Brățările dacice recuperate sunt din aur nativ din zona Brad, în Apuseni, arată analizele făcute în România și în străinătate. Articol complet pe site. #Dacians #Archaeology #Heritage #Romania\n\nhttps://spectatorul.com/2026/11/29/bratarile-dacice-aur-nativ-apuseni-analize/?utm_source=mastodon&utm_medium=jetpack_social",
+   "author": {
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
+    "url": "https://mastodon.social/@spectatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mastodon.social",
+   "image": null
+  },
   {
    "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698405695484633",
    "platform": "Mastodon",
@@ -286,42 +115,26 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698320427123866",
-   "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117698320427123866",
-   "createdAt": "2026-11-29T06:30:44.412Z",
-   "title": "",
-   "text": "🎭 Alba Iulia, 1 Decembrie: concert Enescu, „Alba unește România” cu Nicolae Furdui Iancu și Veta Biriș, premieră Radu Sinaci și expoziții la Muzeul Unirii 🇷🇴 Articol complet pe site. #AlbaIulia #NationalDay #Romania #Culture\n\nhttps://spectatorul.com/2026/11/29/1-decembrie-alba-iulia-program-cultural-concerte-expozitii/?utm_source=mastodon&utm_medium=jetpack_social",
-   "author": {
-    "name": "Spectatorul",
-    "acct": "spectatorul@mastodon.social",
-    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
-    "url": "https://mastodon.social/@spectatorul"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
+   "host": "mastodon.social",
    "image": null
   },
   {
    "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117697621797613207",
    "platform": "Mastodon",
    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117697621797613207",
-   "createdAt": "2026-11-29T03:33:04.168Z",
+   "createdAt": "2026-11-29T03:33:04.000Z",
    "title": "",
    "text": "Ati vazut cand de iubitori de România sunt românii pe retelele sociale? Unde ati fost in pandemie,la anularea alegerilor prezidențiale si la punerea steagului in pungi care cică sunt huse? Dar cand ati pus ștampila pe Nicusor?\n🇷🇴 #romania",
    "author": {
     "name": "avocatmariusvicentiucoltuc",
     "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "avatar": "https://mastodon.online/avatars/original/missing.png",
     "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
    },
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "mastodon.social",
    "image": null
   },
   {
@@ -334,30 +147,13 @@
    "author": {
     "name": "thinkroot",
     "acct": "thinkroot@social.thinkroot.xyz",
-    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/588/989/563/825/956/original/cbec46a2c1568978.png",
+    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/588/998/784/118/021/original/4f4d0dbc7fdaccc9.png",
     "url": "https://social.thinkroot.xyz/@thinkroot"
    },
    "favs": 0,
    "boosts": 0,
    "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117694886101856749",
-   "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117694886101856749",
-   "createdAt": "2026-11-28T15:57:20.000Z",
-   "title": "",
-   "text": "🎭 Ministerul Culturii a lansat apelul „Centrul e peste tot”: 1,5 milioane de lei pentru proiecte independente de Ziua Culturii Naționale. Termen: 10 decembrie, ora 16:00. 📅 Articol complet pe site. #Romania #Culture #Funding #NationalCultureDay\n\nhttps://spectatorul.com/2026/11/28/ministerul-culturii-centrul-e-peste-tot-apel-ziua-culturii-nationale-2027/?utm_source=mastodon&utm_medium=jetpack_social",
-   "author": {
-    "name": "Spectatorul",
-    "acct": "spectatorul@mastodon.social",
-    "avatar": "https://files.mastodon.online/cache/accounts/avatars/116/821/455/331/229/743/original/cd893ee8e9dddfec.png",
-    "url": "https://mastodon.social/@spectatorul"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
+   "host": "social.thinkroot.xyz",
    "image": null
   },
   {
@@ -376,6 +172,7 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "social.5th.ro",
    "image": null
   },
   {
@@ -394,6 +191,7 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "poeziipentrusufletulmeu.com",
    "image": null
   },
   {
@@ -412,6 +210,7 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "mstdn.ro",
    "image": null
   },
   {
@@ -430,82 +229,30 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "mstdn.ro",
    "image": null
   },
   {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117684520524877604",
+   "id": "https://pixelfed.uno/p/underscorner/1031564326054745193",
    "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117684520524877604",
-   "createdAt": "2026-11-26T20:01:14.611Z",
+   "url": "https://pixelfed.uno/p/underscorner/1031564326054745193",
+   "createdAt": "2026-11-26T13:48:20.000Z",
    "title": "",
-   "text": "Punti termice: unde apar si cum pot afecta eficienta unei locuinte - citeste Punțile termice reprezintă una dintre cele mai frecvente probleme întâlnite în construcția și renovarea locuințelor, având … Read more - vezi detalii https://stiride.top/punti-termice-unde-apar-si-cum-pot-afecta-eficienta-unei-locuinte/",
+   "text": "Bucarest, \n\nvilla fine 800, inizi 900\n\n#bucurești #romania \n\nStrada Mihai Eminescu 144",
    "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
+    "name": "Luca Sironi (foto)",
+    "acct": "underscorner@pixelfed.uno",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/108/203/214/232/437/672/original/7adc88196277903b.jpg",
+    "url": "https://pixelfed.uno/underscorner"
    },
    "favs": 0,
-   "boosts": 0,
+   "boosts": 2,
    "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117684327606711777",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117684327606711777",
-   "createdAt": "2026-11-26T19:12:10.915Z",
-   "title": "",
-   "text": "Cele mai bune metode de eliminare a mucegaiului de pe rosturile de silicon și faianță din cabina de duș - citeste Mucegaiul apărut pe rosturile de silicon și faianță din cabina de duș reprezintă o problemă frecventă … Read more - vezi detalii https://stiride.top/cele-mai-bune-metode-de-eliminare-a-mucegaiului-de-pe-rosturile-de-silicon-si-faianta-din-cabina-de-dus/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117679032843444350",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117679032843444350",
-   "createdAt": "2026-11-25T20:45:39.239Z",
-   "title": "",
-   "text": "Legătura directă dintre punțile termice ale clădirii și apariția petelor persistente de igrasie în colțurile camerelor exterioare - citeste Petele persistente de igrasie apărute în colțurile camerelor exterioare reprezintă una dintre cele mai frecvente probleme … Read more - vezi detalii http://stiride.top/legatura-directa-dintre-puntile-termice-ale-cladirii-si-aparitia-petelor-persistente-de-igrasie-in-colturile-camerelor-exterioare/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
+   "host": "pixelfed.uno",
    "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/679/032/829/815/236/small/6f1518145a9116aa.jpg",
-    "alt": "mucegai in casa pe pereti"
+    "url": "https://files.mastodon.social/cache/media_attachments/files/117/683/054/893/273/639/small/00674bf4e885c1c4.jpg",
+    "alt": ""
    }
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117678937044003538",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117678937044003538",
-   "createdAt": "2026-11-25T20:21:17.454Z",
-   "title": "",
-   "text": "Ce trebuie să faci imediat după o inundație în apartament pentru a preveni dezvoltarea mucegaiului sub parchet și pereți - citeste O inundație în apartament poate provoca pagube importante, chiar dacă apa acumulată la suprafață pare să … Read more - vezi detalii https://stiride.top/ce-trebuie-sa-faci-imediat-dupa-o-inundatie-in-apartament-pentru-a-preveni-dezvoltarea-mucegaiului-sub-parchet-si-pereti/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": null
   },
   {
    "id": "https://mstdn.ro/users/linuxwebzine/statuses/117677015960440101",
@@ -523,6 +270,7 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "mstdn.ro",
    "image": {
     "url": "https://mstdn.ro/system/media_attachments/files/117/677/014/806/211/848/small/937a6dfe9a901dee.png",
     "alt": ""
@@ -544,176 +292,9 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "mstdn.ro",
    "image": {
     "url": "https://mstdn.ro/system/media_attachments/files/117/677/011/862/402/249/small/f0bce6d2d2e96278.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117677010167108476",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117677010167108476",
-   "createdAt": "2026-11-25T12:11:15.646Z",
-   "title": "",
-   "text": "01 Cum să descarci fișierele ISO Linux Mint și să le verifici integritatea\n\nhttps://linuxforeducation.github.io/articole/2026-11-01-cum-sa-descarci-fisierele-iso-linux-mint-si-sa-le-verific.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/677/008/372/847/643/small/9e93dc34dc805006.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676880194096729",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676880194096729",
-   "createdAt": "2026-11-25T11:38:12.415Z",
-   "title": "",
-   "text": "Peppermint OS lansează prima sa ediție bazată pe Void Linux: Model rolling-release cu XBPS, runit, server grafic XLibre și noul Peppermint Software Center\n\nhttps://linuxforeducation.github.io/articole/2026-11-peppermint-os-lanseaza-prima-sa-editie-bazata-pe-void-linux.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/878/915/891/568/small/b081e0e5819faf84.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676877201323647",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676877201323647",
-   "createdAt": "2026-11-25T11:37:26.751Z",
-   "title": "",
-   "text": "Tails 7.18 a fost lansat: Actualizări pentru Tor Browser 16.0.3 (cu corecții din Firefox 161), clientul Tor 0.4.9.17 și remedierea chat-ului anonim OnionShare\n\nhttps://linuxforeducation.github.io/articole/2026-11-tails-7-18-a-fost-lansat-actualizari-pentru-tor-browser-16-0.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/875/420/883/426/small/d60daa6a16f9c262.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676866798166682",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676866798166682",
-   "createdAt": "2026-11-25T11:34:48.009Z",
-   "title": "",
-   "text": "System76 a lansat Pop!_OS 26.04 LTS: Kernel Linux 7.2.15, sistemul unificat de teme COSMIC Constellations, efect Frosted Glass, suport pentru tablete grafice și aplicații native noi\n\nhttps://linuxforeducation.github.io/articole/2026-11-system76-a-lansat-pop-os-26-04-lts-kernel-linux-7-2-15-siste.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/865/209/350/059/small/fc85fd77f04b92b9.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676855541764904",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676855541764904",
-   "createdAt": "2026-11-25T11:31:56.252Z",
-   "title": "",
-   "text": "IPFire 2.29 Core Update 206 consolidează securitatea interfeței web și adaugă suport extins pentru traduceri prin Weblate\n\nhttps://linuxforeducation.github.io/articole/2026-11-ipfire-2-29-core-update-206-consolideaza-securitatea-interfe.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/854/363/497/655/small/329a2a6c9319f7d5.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676852048387013",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676852048387013",
-   "createdAt": "2026-11-25T11:31:02.949Z",
-   "title": "",
-   "text": "openSUSE Agama 26 va permite instalări Linux complet automatizate, controlate prin inteligență artificială\n\nhttps://linuxforeducation.github.io/articole/2026-11-opensuse-agama-26-va-permite-instalari-linux-complet-automat.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/833/057/277/729/small/33bf4f8a2f5dd94a.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676830773079997",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676830773079997",
-   "createdAt": "2026-11-25T11:25:38.311Z",
-   "title": "",
-   "text": "Flatpak 1.18.6 remediază două vulnerabilități grave de securitate: escaladare la privilegii de root și evadare din sandbox\n\nhttps://linuxforeducation.github.io/articole/2026-11-flatpak-1-18-6-remediaza-doua-vulnerabilitati-grave-de-secur.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 1,
-   "boosts": 1,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/829/695/937/024/small/46cf44c881bb23e7.png",
-    "alt": ""
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676827471257891",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@linuxwebzine/117676827471257891",
-   "createdAt": "2026-11-25T11:24:47.930Z",
-   "title": "",
-   "text": "Cisco și OpenAI lansează Shirudo, o platformă open-source de securitate Linux bazată pe eBPF și inteligență artificială\n\nhttps://linuxforeducation.github.io/articole/2026-11-cisco-si-openai-lanseaza-shirudo-o-platforma-open-source-de.html",
-   "author": {
-    "name": "linuxwebzine",
-    "acct": "linuxwebzine@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/110/856/221/081/804/323/original/47506f22e338867a.jpg",
-    "url": "https://mstdn.ro/@linuxwebzine"
-   },
-   "favs": 1,
-   "boosts": 1,
-   "replies": 0,
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/676/826/109/758/476/small/a85fa2cfe3ebcc5e.png",
     "alt": ""
    }
   },
@@ -733,6 +314,7 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "social.5th.ro",
    "image": null
   },
   {
@@ -751,78 +333,7 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117667837974779935",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117667837974779935",
-   "createdAt": "2026-11-23T21:18:39.098Z",
-   "title": "",
-   "text": "Importanța ventilației mecanice cu recuperare de căldură în eliminarea definitivă a condensului și a mucegaiului din casele moderne - citeste Condensul și mucegaiul reprezintă două dintre cele mai frecvente probleme întâlnite în locuințele moderne, în special … Read more - vezi detalii https://stiride.top/importanta-ventilatiei-mecanice-cu-recuperare-de-caldura-in-eliminarea-definitiva-a-condensului-si-a-mucegaiului-din-casele-moderne/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117667756039391455",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117667756039391455",
-   "createdAt": "2026-11-23T20:57:48.864Z",
-   "title": "",
-   "text": "Cum să scapi de mirosul neplăcut de mucegai și umezeală din dulapurile de haine, cămări și spații neaerisite - citeste Mirosul neplăcut de mucegai și umezeală din dulapurile de haine, cămări sau alte spații neaerisite reprezintă … Read more - vezi detalii https://stiride.top/cum-sa-scapi-de-mirosul-neplacut-de-mucegai-si-umezeala-din-dulapurile-de-haine-camari-si-spatii-neaerisite/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117667694333252980",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117667694333252980",
-   "createdAt": "2026-11-23T20:42:07.302Z",
-   "title": "",
-   "text": "De ce nu este recomandat să folosești clorul pentru a curăța mucegaiul de pe pereții poroși din rigips - citeste Mucegaiul reprezintă o problemă frecventă în locuințe, în special în încăperile în care există umiditate ridicată, … Read more - vezi detalii https://stiride.top/de-ce-nu-este-recomandat-sa-folosesti-clorul-pentru-a-curata-mucegaiul-de-pe-peretii-porosi-din-rigips/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117667089948306334",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117667089948306334",
-   "createdAt": "2026-11-23T18:08:25.121Z",
-   "title": "",
-   "text": "Soluții chimice versus remedii ecologice pentru îndepărtarea mucegaiului din locuință: avantaje, dezavantaje și măsuri de siguranță necesare - citeste Mucegaiul reprezintă una dintre cele mai frecvente probleme întâlnite în locuințe, în special în încăperile cu … Read more - vezi detalii https://stiride.top/solutii-chimice-versus-remedii-ecologice-pentru-indepartarea-mucegaiului-din-locuinta-avantaje-dezavantaje-si-masuri-de-siguranta-necesare/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
+   "host": "social.5th.ro",
    "image": null
   },
   {
@@ -841,10 +352,112 @@
    "favs": 0,
    "boosts": 0,
    "replies": 0,
+   "host": "mastodon.social",
+   "image": null
+  },
+  {
+   "id": "https://poeziipentrusufletulmeu.com/?p=364367",
+   "platform": "Mastodon",
+   "url": "https://poeziipentrusufletulmeu.com/2026/11/22/iurie-brasoveanu-floarea-mea-celesta-2/",
+   "createdAt": "2026-11-22T05:21:00.000Z",
+   "title": "",
+   "text": "IURIE BRASOVEANU -FLOAREA MEA CELESTĂ\n\nFLOAREA MEA CELESTĂ   MOTTO:,,Ești dulce și  dorităO! Dragă fericire!Tu ții cuprinsă-n sufletPe sfânta mea iubire. Și știi de ce-mi ești dragă?Că în a ta răbdareTu ai ales durerea,Speranță-n așteptare.”(Iurie Braşoveanu)*FLOAREA MEA CELESTĂ Autor: Iurie Brașoveanu Celestă, scumpă floare,Atât de luminoasă,Tu ești a mea splendoare,A inimii aleasă. Din vremuri neștiute,Eu te-am găsit sub LunăȘi-n unduiri plăcuteNe-am împletit cunună. Ești din pământ […]\n\nhttps",
+   "author": {
+    "name": "Poezii pentru sufletul meu",
+    "acct": "poeziipentrusufletulmeu.com@poeziipentrusufletulmeu.com",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/116/888/360/530/604/368/original/a23420c29383b785.png",
+    "url": "https://poeziipentrusufletulmeu.com/"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "poeziipentrusufletulmeu.com",
+   "image": null
+  },
+  {
+   "id": "https://mastodon.social/users/aparatorul/statuses/117132184540251943",
+   "platform": "Mastodon",
+   "url": "https://mastodon.social/@aparatorul/117132184540251943",
+   "createdAt": "2026-08-21T06:54:56.346Z",
+   "title": "",
+   "text": "România. Atenție părinți! Țineți copiii departe de televizor căci urmează desene animate cu personaje transsexuale, in limba română În România vor fi difuzate în perioada următoare desene animate cu personaje LGBT 👉 https://c.aparatorul.md/2x72n 👈 #atenționatpărinții #desenanimat #deseneanimate #LimbăRomână #personajeLGBT #România #transsexualul\nhttps://c.aparatorul.md/2x72n",
+   "author": {
+    "name": "aparatorul",
+    "acct": "aparatorul@mastodon.social",
+    "avatar": "https://files.mastodon.social/accounts/avatars/110/123/751/729/887/880/original/b74334e3e51661e7.jpg",
+    "url": "https://mastodon.social/@aparatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mastodon.social",
+   "image": {
+    "url": "https://files.mastodon.social/media_attachments/files/117/132/184/505/299/697/small/66f1876d9bd3d257.jpg",
+    "alt": ""
+   }
+  },
+  {
+   "id": "https://mastodon.proquality.ro/users/razvan/statuses/113448357742136055",
+   "platform": "Mastodon",
+   "url": "https://mastodon.proquality.ro/@razvan/113448357742136055",
+   "createdAt": "2024-11-08T16:49:20.348Z",
+   "title": "",
+   "text": "Biziday, o aplicatie de toata jena .... si nu a mea!\nAm aflat chiar azi ca Biziday, populara aplicatie de stiri \"verificate\", m-a banat ( nu le mai pot raspunde) fiinca, probabil, i-am corectat dpdv gramatical de mai multe ori! Halal sa le fie!",
+   "author": {
+    "name": "Răzvan :verified: :flash:",
+    "acct": "razvan@mastodon.proquality.ro",
+    "avatar": "https://mastodon.proquality.ro/system/accounts/avatars/109/627/346/676/169/371/original/c9d3c14f60ae7904.jpg",
+    "url": "https://mastodon.proquality.ro/@razvan"
+   },
+   "favs": 1,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mastodon.proquality.ro",
+   "image": null
+  },
+  {
+   "id": "https://mastodon.proquality.ro/users/razvan/statuses/111088036635085991",
+   "platform": "Mastodon",
+   "url": "https://mastodon.proquality.ro/@razvan/111088036635085991",
+   "createdAt": "2023-09-18T20:28:38.414Z",
+   "title": "",
+   "text": "https://mastodon.world/@G4Media/111088017132507190\n\nUn mare idiot!! ... Parcă pe noi ne interesează ce crede sau nu crede. Și dacă statul român pierde, cine plătește? El??",
+   "author": {
+    "name": "Răzvan :verified: :flash:",
+    "acct": "razvan@mastodon.proquality.ro",
+    "avatar": "https://mastodon.proquality.ro/system/accounts/avatars/109/627/346/676/169/371/original/c9d3c14f60ae7904.jpg",
+    "url": "https://mastodon.proquality.ro/@razvan"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mastodon.proquality.ro",
    "image": null
   }
  ],
  "popular": [
+  {
+   "id": "https://pixelfed.uno/p/underscorner/1031564326054745193",
+   "platform": "Mastodon",
+   "url": "https://pixelfed.uno/p/underscorner/1031564326054745193",
+   "createdAt": "2026-11-26T13:48:20.000Z",
+   "title": "",
+   "text": "Bucarest, \n\nvilla fine 800, inizi 900\n\n#bucurești #romania \n\nStrada Mihai Eminescu 144",
+   "author": {
+    "name": "Luca Sironi (foto)",
+    "acct": "underscorner@pixelfed.uno",
+    "avatar": "https://files.mastodon.social/cache/accounts/avatars/108/203/214/232/437/672/original/7adc88196277903b.jpg",
+    "url": "https://pixelfed.uno/underscorner"
+   },
+   "favs": 0,
+   "boosts": 2,
+   "replies": 0,
+   "host": "pixelfed.uno",
+   "image": {
+    "url": "https://files.mastodon.social/cache/media_attachments/files/117/683/054/893/273/639/small/00674bf4e885c1c4.jpg",
+    "alt": ""
+   }
+  },
   {
    "id": "https://mstdn.ro/users/linuxwebzine/statuses/117676830773079997",
    "platform": "Mastodon",
@@ -861,6 +474,7 @@
    "favs": 1,
    "boosts": 1,
    "replies": 0,
+   "host": "mstdn.ro",
    "image": {
     "url": "https://mstdn.ro/system/media_attachments/files/117/676/829/695/937/024/small/46cf44c881bb23e7.png",
     "alt": ""
@@ -882,13 +496,12 @@
    "favs": 1,
    "boosts": 1,
    "replies": 0,
+   "host": "mstdn.ro",
    "image": {
     "url": "https://mstdn.ro/system/media_attachments/files/117/676/826/109/758/476/small/a85fa2cfe3ebcc5e.png",
     "alt": ""
    }
   }
  ],
- "errors": [
-  "joinmastodon: 404 https://api.joinmastodon.org/v1/servers?language=ro"
- ]
+ "errors": []
 }

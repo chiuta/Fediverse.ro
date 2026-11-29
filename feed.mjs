@@ -327,12 +327,14 @@ export async function collect(opts = {}) {
   // 1) discover candidate hosts: seeds, joinmastodon, .ro hosts in peer lists, PeerTube directory
   const cand = new Set(CONFIG.seeds), viaDir = new Set();
   const add = (h, dir) => { h = cleanHost(h); if (h && !cand.has(h)) { cand.add(h); if (dir) viaDir.add(h); } };
+  (opts.prevHosts || []).forEach((h) => add(h));
+  const T = (name, fn) => async () => { try { return await fn(); } catch (e) { errors.push(name + ': ' + e.message); } };
   const found = await pool([
     async () => { for (const p of ['/servers?language=ro', '/v1/servers?language=ro']) { try { arr(await getJSON(CONFIG.joinMastodon + p, 15000)).forEach((s) => add(s.domain)); return; } catch (e) { errors.push('joinmastodon: ' + e.message); } } },
     ...CONFIG.peerSources.map((h) => async () => { arr(await getJSON(`https://${h}/api/v1/instance/peers`, 25000)).slice(0, CONFIG.maxPeers).filter((x) => typeof x === 'string' && x.toLowerCase().endsWith('.ro')).forEach(add); }),
     ...CONFIG.lemmyPeerSources.map((h) => async () => { const j = await getJSON(`https://${h}/api/v3/federated_instances`, 20000); arr(j.federated_instances?.linked).forEach((i) => { if (String(i.domain).toLowerCase().endsWith('.ro')) add(i.domain); }); }),
     async () => { const j = await getJSON(CONFIG.peerTubeDirectory, 20000); arr(j.data).forEach((i) => add(i.host, true)); },
-  ], 5, (f) => f());
+  ].map((fn, k) => T('discovery#' + k, fn)), 5, (f) => f());
   void found;
 
   const list = [...cand].slice(0, CONFIG.maxInstances);
@@ -361,7 +363,7 @@ export async function collect(opts = {}) {
   all.length = 0; all.push(...uniq);
 
   const shown = instances.filter((i) => !/relay/i.test(i.software) && !/relay/.test(i.host.split('.')[0]) && (
-    CONFIG.seeds.includes(i.host) || (verified.get(i.host) || 0) >= (viaDir.has(i.host) && !i.host.endsWith('.ro') ? 2 : 1)
+    CONFIG.seeds.includes(i.host) || (verified.get(i.host) || 0) >= (viaDir.has(i.host) && !i.host.endsWith('.ro') ? 3 : 1)
     || (i.host.endsWith('.ro') && !viaDir.has(i.host) && (i.users | 0) > 0)));
   for (const i of shown) i.roPosts = verified.get(i.host) || 0;
 

@@ -3,7 +3,10 @@ import { writeFile, readFile } from 'node:fs/promises';
 import { collect } from '../feed.mjs';
 
 const file = new URL('../data.json', import.meta.url);
-const data = await collect();
+let prev = null;
+try { prev = JSON.parse(await readFile(file, 'utf8')); } catch {}
+// previously working hosts are re-checked every run, so a flaky directory/peer-list fetch cannot make instances disappear
+const data = await collect({ prevHosts: (prev?.instances || []).map((i) => i.host) });
 // Never replace good data with an empty result (e.g. a temporary outage of the whole network).
 if (!data.newest.length && !data.instances.length) {
   console.error('Nothing collected; keeping the previous data.json.', data.errors);

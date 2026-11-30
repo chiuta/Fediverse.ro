@@ -1,13 +1,16 @@
 {
- "schema": 2,
- "generatedAt": "2026-11-30T08:35:07.464Z",
+ "schema": 3,
+ "generatedAt": "2026-11-30T11:34:28.966Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
-  "Mastodon": 3
+  "Mastodon": 8,
+  "Gancio": 1,
+  "Pleroma": 1,
+  "Misskey": 1
  },
  "postCounts": {
-  "Mastodon": 89
+  "Mastodon": 79
  },
  "tags": [
   [
@@ -25,6 +28,18 @@
   [
    "teatru",
    3
+  ],
+  [
+   "patrimoniu",
+   2
+  ],
+  [
+   "film",
+   2
+  ],
+  [
+   "zilelebucurestiului",
+   2
   ],
   [
    "primusroman",
@@ -45,33 +60,45 @@
   [
    "unitate",
    2
-  ],
-  [
-   "patrimoniu",
-   2
-  ],
-  [
-   "film",
-   2
-  ],
-  [
-   "zilelebucurestiului",
-   2
   ]
  ],
  "videos": [],
  "instances": [
+  {
+   "host": "mastodon.social",
+   "name": "Mastodon.social",
+   "software": "Mastodon",
+   "family": "mastodon",
+   "version": "5.0.0-rc.2+pr-41953-abe1fc8",
+   "users": 269883,
+   "signup": "open",
+   "up": true,
+   "url": "https://mastodon.social/",
+   "roPosts": 33
+  },
   {
    "host": "social.5th.ro",
    "name": "social.5th.ro – Mastodon România [EN/RO]",
    "software": "Mastodon",
    "family": "mastodon",
    "version": "4.7.4",
-   "users": 59,
+   "users": 60,
    "signup": "approval",
    "up": true,
    "url": "https://social.5th.ro/",
    "roPosts": 3
+  },
+  {
+   "host": "social.edist.ro",
+   "name": "social.edist.ro",
+   "software": "Mastodon",
+   "family": "mastodon",
+   "version": "5.0.0-rc.2+glitch",
+   "users": 46,
+   "signup": "approval",
+   "up": true,
+   "url": "https://social.edist.ro/",
+   "roPosts": 0
   },
   {
    "host": "mstdn.ro",
@@ -83,7 +110,43 @@
    "signup": "approval",
    "up": true,
    "url": "https://mstdn.ro/",
-   "roPosts": 20
+   "roPosts": 19
+  },
+  {
+   "host": "calendar.layerze.ro",
+   "name": "calendar.layerze.ro",
+   "software": "Gancio",
+   "family": "other",
+   "version": "1.28.2",
+   "users": 19,
+   "signup": "open",
+   "up": true,
+   "url": "https://calendar.layerze.ro/",
+   "roPosts": 0
+  },
+  {
+   "host": "mstdn.ikebuku.ro",
+   "name": "Mastodon Ikebukuro Division",
+   "software": "Mastodon",
+   "family": "mastodon",
+   "version": "5.0.0-rc.2",
+   "users": 2,
+   "signup": "closed",
+   "up": true,
+   "url": "https://mstdn.ikebuku.ro/",
+   "roPosts": 0
+  },
+  {
+   "host": "activitypub.ro",
+   "name": "ActivityPub.ro",
+   "software": "Pleroma",
+   "family": "mastodon",
+   "version": "2.10.2",
+   "users": 2,
+   "signup": "approval",
+   "up": true,
+   "url": "https://activitypub.ro/",
+   "roPosts": 0
   },
   {
    "host": "mastodon.proquality.ro",
@@ -95,22 +158,659 @@
    "signup": "closed",
    "up": true,
    "url": "https://mastodon.proquality.ro/",
-   "roPosts": 9
+   "roPosts": 0
+  },
+  {
+   "host": "member.ro",
+   "name": "Mastodon",
+   "software": "Mastodon",
+   "family": "mastodon",
+   "version": "4.7.3",
+   "users": 1,
+   "signup": "closed",
+   "up": true,
+   "url": "https://member.ro/",
+   "roPosts": 0
+  },
+  {
+   "host": "social.hodos.ro",
+   "name": "Mastodon",
+   "software": "Mastodon",
+   "family": "mastodon",
+   "version": "4.7.6",
+   "users": 1,
+   "signup": "closed",
+   "up": true,
+   "url": "https://social.hodos.ro/",
+   "roPosts": 0
+  },
+  {
+   "host": "misskey.potp.ro",
+   "name": "misskey.potp.ro",
+   "software": "Misskey",
+   "family": "misskey",
+   "version": "2024.3.1",
+   "users": 1,
+   "signup": "closed",
+   "up": true,
+   "url": "https://misskey.potp.ro/",
+   "roPosts": 0
   }
  ],
- "rejected": 308,
+ "knownHosts": {
+  "social.5th.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.proquality.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.edist.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.ikebuku.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "activitypub.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Pleroma"
+  },
+  "member.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.hodos.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "misskey.potp.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Misskey"
+  },
+  "calendar.layerze.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Gancio"
+  },
+  "lemmy.minecloud.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Lemmy"
+  },
+  "friendica.minecloud.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Friendica"
+  },
+  "pleroma.minecloud.ro": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Pleroma"
+  },
+  "mastodon.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "infosec.exchange": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.jp": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "hachyderm.io": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "piaille.fr": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.vivaldi.net": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.world": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "troet.cafe": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.uno": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.gamedev.place": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mathstodon.xyz": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.nl": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.tchncs.de": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "occm.cc": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "norden.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "kolektiva.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "o3o.ca": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "tech.lgbt": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "defcon.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.party": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodonapp.uk": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "universeodon.com": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "organica.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.ca": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "epsilon.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sueden.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "tkz.one": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "masto.es": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.scot": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sfba.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "pouet.chapril.org": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "nrw.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.sdf.org": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "det.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "hessen.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ohai.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.ie": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodontech.de": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ruhr.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "livellosegreto.it": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.nu": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ieji.de": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mast.lat": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "indieweb.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "cyberplace.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "muenchen.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "fediscience.org": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.cologne": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.au": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.anoxinon.de": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ioc.exchange": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodont.cat": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "nerdculture.de": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "toot.wales": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ruby.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sunny.garden": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "metalhead.club": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "flipboard.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "m.otter.homes": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "dresden.network": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mindly.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "uri.life": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.ml": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "phpc.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.plus": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodontti.fi": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.de": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "c7.io": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "masto.nu": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "furry.engineer": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "freiburg.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "noc.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.com.pl": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "bark.lgbt": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "bonn.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "tooting.ch": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.me.uk": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "blorbo.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mementomori.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "gaygeek.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mapstodon.space": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "fairy.id": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "toot.io": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "rollenspiel.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "discuss.systems": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "rheinneckar.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.sciences.re": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon-belgium.be": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ursal.zone": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "wien.rocks": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "rivals.space": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "cupoftea.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "masto.pt": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sakurajima.moe": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "snabelen.no": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "wehavecookies.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "tilde.zone": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "woof.tech": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "retro.pizza": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.roadfm.fr": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "shelter.moe": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "en.osm.town": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "glasgow.social": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.berlin": {
+   "lastSeen": "2026-11-30T11:34:28.966Z",
+   "fails": 0,
+   "software": "Mastodon"
+  }
+ },
+ "discovery": {
+  "candidates": 120,
+  "checked": 120,
+  "up": 118,
+  "failed": 2,
+  "sourcesOk": 12,
+  "sources": 14,
+  "posts": 3169
+ },
+ "rejected": 3085,
  "newest": [
   {
    "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704092185409160",
    "platform": "Mastodon",
    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704092185409160",
-   "createdAt": "2026-11-30T06:58:34.453Z",
+   "createdAt": "2026-11-30T06:58:34.000Z",
    "title": "",
-   "text": "RE: https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760\n\n🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #Tra",
+   "text": "RE: https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760\n\n🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #Traditie",
    "author": {
     "name": "avocatmariusvicentiucoltuc",
     "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "avatar": "https://mastodon.online/avatars/original/missing.png",
     "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
    },
    "favs": 0,
@@ -123,22 +823,22 @@
    "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704091388639760",
    "platform": "Mastodon",
    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760",
-   "createdAt": "2026-11-30T06:58:22.299Z",
+   "createdAt": "2026-11-30T06:58:22.000Z",
    "title": "",
    "text": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #TraditieRomaneasca",
    "author": {
     "name": "avocatmariusvicentiucoltuc",
     "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "avatar": "https://mastodon.online/avatars/original/missing.png",
     "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
    },
-   "favs": 1,
-   "boosts": 1,
+   "favs": 0,
+   "boosts": 0,
    "replies": 1,
    "host": "mastodon.social",
    "image": {
-    "url": "https://files.mastodon.social/media_attachments/files/117/704/090/817/269/201/small/475744737bd36f0f.png",
-    "alt": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația ofic"
+    "url": "https://files.mastodon.online/cache/media_attachments/files/117/704/091/563/720/781/small/4367eb356c6105d6.png",
+    "alt": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială"
    }
   },
   {
@@ -399,69 +1099,9 @@
     "url": "https://files.mastodon.social/media_attachments/files/117/132/184/505/299/697/small/66f1876d9bd3d257.jpg",
     "alt": ""
    }
-  },
-  {
-   "id": "https://mastodon.proquality.ro/users/razvan/statuses/113448357742136055",
-   "platform": "Mastodon",
-   "url": "https://mastodon.proquality.ro/@razvan/113448357742136055",
-   "createdAt": "2024-11-08T16:49:20.348Z",
-   "title": "",
-   "text": "Biziday, o aplicatie de toata jena .... si nu a mea!\nAm aflat chiar azi ca Biziday, populara aplicatie de stiri \"verificate\", m-a banat ( nu le mai pot raspunde) fiinca, probabil, i-am corectat dpdv gramatical de mai multe ori! Halal sa le fie!",
-   "author": {
-    "name": "Răzvan :verified: :flash:",
-    "acct": "razvan@mastodon.proquality.ro",
-    "avatar": "https://mastodon.proquality.ro/system/accounts/avatars/109/627/346/676/169/371/original/c9d3c14f60ae7904.jpg",
-    "url": "https://mastodon.proquality.ro/@razvan"
-   },
-   "favs": 1,
-   "boosts": 0,
-   "replies": 0,
-   "host": "mastodon.proquality.ro",
-   "image": null
-  },
-  {
-   "id": "https://mastodon.proquality.ro/users/razvan/statuses/111088036635085991",
-   "platform": "Mastodon",
-   "url": "https://mastodon.proquality.ro/@razvan/111088036635085991",
-   "createdAt": "2023-09-18T20:28:38.414Z",
-   "title": "",
-   "text": "https://mastodon.world/@G4Media/111088017132507190\n\nUn mare idiot!! ... Parcă pe noi ne interesează ce crede sau nu crede. Și dacă statul român pierde, cine plătește? El??",
-   "author": {
-    "name": "Răzvan :verified: :flash:",
-    "acct": "razvan@mastodon.proquality.ro",
-    "avatar": "https://mastodon.proquality.ro/system/accounts/avatars/109/627/346/676/169/371/original/c9d3c14f60ae7904.jpg",
-    "url": "https://mastodon.proquality.ro/@razvan"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "host": "mastodon.proquality.ro",
-   "image": null
   }
  ],
  "popular": [
-  {
-   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704091388639760",
-   "platform": "Mastodon",
-   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760",
-   "createdAt": "2026-11-30T06:58:22.299Z",
-   "title": "",
-   "text": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #TraditieRomaneasca",
-   "author": {
-    "name": "avocatmariusvicentiucoltuc",
-    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.social/avatars/original/missing.png",
-    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
-   },
-   "favs": 1,
-   "boosts": 1,
-   "replies": 1,
-   "host": "mastodon.social",
-   "image": {
-    "url": "https://files.mastodon.social/media_attachments/files/117/704/090/817/269/201/small/475744737bd36f0f.png",
-    "alt": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația ofic"
-   }
-  },
   {
    "id": "https://pixelfed.uno/p/underscorner/1031564326054745193",
    "platform": "Mastodon",
@@ -527,9 +1167,35 @@
     "url": "https://mstdn.ro/system/media_attachments/files/117/676/826/109/758/476/small/a85fa2cfe3ebcc5e.png",
     "alt": ""
    }
+  },
+  {
+   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704091388639760",
+   "platform": "Mastodon",
+   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760",
+   "createdAt": "2026-11-30T06:58:22.000Z",
+   "title": "",
+   "text": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #TraditieRomaneasca",
+   "author": {
+    "name": "avocatmariusvicentiucoltuc",
+    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
+    "avatar": "https://mastodon.online/avatars/original/missing.png",
+    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 1,
+   "host": "mastodon.social",
+   "image": {
+    "url": "https://files.mastodon.online/cache/media_attachments/files/117/704/091/563/720/781/small/4367eb356c6105d6.png",
+    "alt": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială"
+   }
   }
  ],
  "errors": [
-  "discovery#4: fetch failed"
+  "joinmastodon/v1/servers?language=ro: 404 https://api.joinmastodon.org/v1/servers?language=ro",
+  "discovery misskey misskey.io: 400 https://misskey.io/api/federation/instances",
+  "discovery lemmy peers feddit.ro: fetch failed",
+  "check feddit.ro: fetch failed",
+  "check peertube.ro: 404 https://peertube.ro/nodeinfo/2.0.json"
  ]
 }

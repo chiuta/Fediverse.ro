@@ -14,14 +14,16 @@ Nema jednog vlasnika, nema oglasa koji diktiraju što vidite, niti tvrtke koja p
 
 ## Stranica uživo
 
-- https://fediverse.ro/ — Fediverse.ro: funkcionalne rumunjske instance Fediversea te najnovije i najpopularnije objave na rumunjskom, ažurirano svaki dan.
+- https://fediverse.ro/ — Fediverse.ro: funkcionalni rumunjski poslužitelji Fediversea te najnovije i najpopularnije objave na rumunjskom s više platformi, osvježavaju se svakih 6 sati.
 
 ## Automatsko ažuriranje
 
-Podaci (data.json) obnavljaju se svakih 6 sati putem GitHub Actiona (.github/workflows/daily.yml). Ako su stariji od 24 sata, stranica ih pri posjetu dohvaća uživo s mreže.
+Podatke (data.json) otprilike svakih 6 sati iznova gradi GitHub Action (.github/workflows/daily.yml). Svako se video ili objava provjerava i prema vlastitom tekstu, pa se sadržaj koji nije na rumunjskom odbacuje, što god govorila jezična oznaka ili domena. Ako su podaci stariji od 24 sata, stranica ih pri posjetu dohvaća uživo iz mreže.
 
 ## Licenca
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Verzija: 1.2 · Zadnje ažuriranje: 2026-11-28_
+_Verzija: 1.3 · Zadnje ažuriranje: 2026-11-30_
+
+> Ovaj je prijevod strojni i još ga nije pregledao izvorni govornik. Ispravci su dobrodošli putem pull requesta.

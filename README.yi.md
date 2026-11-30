@@ -1,5 +1,7 @@
 [Română](README.ro.md) · [English](README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · **ייִדיש** · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Romani](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
+<div dir="rtl">
+
 # Fediverse.ro
 
 **דער סאָציאַלער נעץ וואָס געהערט קיינעם נישט**
@@ -14,14 +16,18 @@
 
 ## לעבעדיקע זײַט
 
-- https://fediverse.ro/ — Fediverse.ro: אַרבעטנדיקע ראָמענישע Fediverse־סערווערס און די נײַסטע און פּאָפּולערסטע פּאָסטן אויף ראָמעניש, טעגלעך אַפּדעיטיד.
+- https://fediverse.ro/ — Fediverse.ro: אַרבעטנדיקע ראָמענישע Fediverse־סערווערס און די נײַסטע און פּאָפּולערסטע פּאָסטן אויף ראָמעניש, דערנײַערט יעדע 6 שעה.
 
 ## אויטאָמאַטישער אַפּדעיט
 
-די דאַטן (data.json) ווערן יעדע 6 שעה ווידער געשאַפֿן דורך אַ GitHub Action (.github/workflows/daily.yml). אויב זיי זענען עלטער פֿון 24 שעה, לאָדט די זײַט זיי לעבעדיק פֿון נעץ בעת דעם באַזוך.
+די דאַטן (data.json) ווערן בערך יעדע 6 שעה נײַ געבויט דורך אַ GitHub Action‏ (.github/workflows/daily.yml). יעדעס ווידעאָ אָדער פּאָסט ווערט אויך געפּרוּווט לויט זײַן אײגענעם טעקסט, אַזוי אַז אינהאַלט וואָס איז נישט אויף ראָמעניש ווערט אַרויסגעוואָרפֿן, אָן אַכטונג אויף דער שפּראַך־צעטל אָדער דאָמען. אויב די דאַטן זענען עלטער פֿון 24 שעה, לאָדט די זײַט זיי לעבעדיק פֿון נעץ ביַים באַזוך.
 
 ## דערלויבעניש
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_ווערסיע: 1.2 · לעצטער אַפּדעיט: 2026-11-28_
+_ווערסיע: 1.3 · לעצטער אַפּדעיט: 2026-11-30_
+
+> די איבערזעצונג איז מאַשינעלע און איז נאָך נישט איבערגעקוקט געוואָרן פֿון אַ געבוירענעם רעדנער. פֿאַרבעסערונגען זענען ווילקומען דורך pull request.
+
+</div>

@@ -14,14 +14,16 @@ Nullus est unus dominus, nullae commendationes dictant quid videas, nulla societ
 
 ## Pagina viva
 
-- https://fediverse.ro/ — Fediverse.ro: instantiae Fediversi Romanicae operantes et recentissima celeberrimaque nuntia Romanice, cotidie renovata.
+- https://fediverse.ro/ — Fediverse.ro: servientes Fediversi Romanici operantes et nuntia Romanice recentissima maximeque popularia ex pluribus suggestibus, omnibus sex horis renovata.
 
 ## Renovatio automatica
 
-Data (data.json) singulis 6 horis a GitHub Action (.github/workflows/daily.yml) regenerantur. Si plus quam 24 horas vetera sunt, pagina ea in visitatione directe ex rete accipit.
+Data (data.json) circiter omnibus sex horis a GitHub Action (.github/workflows/daily.yml) denuo aedificantur. Quaeque pellicula vel nuntium etiam ex suo textu examinatur, itaque contentum non Romanice scriptum reicitur, quidquid index linguae vel dominium dicit. Si data plus quam 24 horas vetera sunt, pagina ea in visitatione vivo ex rete capit.
 
 ## Licentia
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versio: 1.2 · Ultima renovatio: 2026-11-28_
+_Versio: 1.3 · Ultima renovatio: 2026-11-30_
+
+> Haec translatio machinalis est nec adhuc a locutore nativo examinata. Correctiones per pull request grate accipiuntur.

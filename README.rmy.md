@@ -14,14 +14,16 @@ Naj jekh raj, naj reklama save phenel so dikhes, naj firma save bikinel o gindo 
 
 ## Zhivi pajina
 
-- https://fediverse.ro/ — Fediverse.ro: rumunikane Fediverse instance save keren buti thaj e najneve thaj maj kamle postyi ande rumunikani chib, neveskerde sakoi dive.
+- https://fediverse.ro/ — Fediverse.ro: rumunikane Fediverse servera save keren buti thaj najneve thaj najpopulare postyi ande rumunikani chib, nevikerde sa o 6 ghantye.
 
 ## Automatiko neveskeripe
 
-O data (data.json) kerel pe palpale sako 6 ori katar jekh GitHub Action (.github/workflows/daily.yml). Te si maj phurano sar 24 ori, i pajina lel les dirikt katar o mrezha kana ave calo.
+E data (data.json) keren pe nevo ka sa o 6 ghantye le GitHub Action (.github/workflows/daily.yml). Sakova video vaj posti dikhlo si thaj pala peski tekst, vaj so naj ande rumunikani chib tradel pe avri, so te phenel e chibyaki semna vaj e domena. Te si e data phurederi sar 24 ghantye, e fakya len zivo andar e mrezha kana avel calde.
 
 ## Licenca
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versiya: 1.2 · Palutno neveskeripe: 2026-11-28_
+_Versiya: 1.3 · Palutno neveskeripe: 2026-11-30_
+
+> Kado prevodo si kerdo katar e mashina thaj ek naj dikhlo katar jekh manush save vorbil la chibaha. E ispravke si kamle prekal pull request.

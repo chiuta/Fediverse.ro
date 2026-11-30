@@ -14,14 +14,16 @@ Tek bir sahip yok, ne göreceğinizi dayatan reklamlar yok, dikkatinizi satan ş
 
 ## Canlı sayfa
 
-- https://fediverse.ro/ — Fediverse.ro: çalışan Rumen Fediverse sunucuları ve Rumence en yeni ve en popüler gönderiler, her gün güncellenir.
+- https://fediverse.ro/ — Fediverse.ro: çalışan Rumen Fediverse sunucuları ile birden çok platformdan Rumence en yeni ve en popüler gönderiler, 6 saatte bir yenilenir.
 
 ## Otomatik güncelleme
 
-Veriler (data.json) her 6 saatte bir GitHub Action (.github/workflows/daily.yml) ile yeniden oluşturulur. 24 saatten eskiyse sayfa, ziyaret sırasında verileri ağdan canlı alır.
+Veriler (data.json) yaklaşık 6 saatte bir bir GitHub Action (.github/workflows/daily.yml) tarafından yeniden oluşturulur. Her video veya gönderi ayrıca kendi metnine göre de denetlenir; dil etiketi ya da alan adı ne derse desin Rumence olmayan içerik elenir. Veriler 24 saatten eskiyse sayfa ziyaret sırasında verileri doğrudan ağdan alır.
 
 ## Lisans
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Sürüm: 1.2 · Son güncelleme: 2026-11-28_
+_Sürüm: 1.3 · Son güncelleme: 2026-11-30_
+
+> Bu çeviri makine çevirisidir ve henüz anadili konuşan biri tarafından gözden geçirilmemiştir. Düzeltmeler pull request ile memnuniyetle karşılanır.

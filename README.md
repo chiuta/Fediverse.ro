@@ -14,18 +14,14 @@ There is no single owner, no advertising dictating what you see, and no company 
 
 ## Live page
 
-- https://fediverse.ro/ — Fediverse.ro: working Romanian Fediverse instances and the newest and most popular posts in Romanian, updated daily.
+- https://fediverse.ro/ — Fediverse.ro: working Romanian Fediverse servers and the newest and most popular Romanian-language posts across platforms, refreshed every 6 hours.
 
-## Daily update
+## Automatic update
 
-The data (data.json) is regenerated every 6 hours by a GitHub Action (.github/workflows/daily.yml). If it is older than 24 hours, the page fetches it live from the network on visit.
+The data (data.json) is rebuilt about every 6 hours by a GitHub Action (.github/workflows/daily.yml). Every video or post is also checked by its own text, so non-Romanian content is dropped whatever its language tag or domain says. If the data is older than 24 hours, the page fetches it live on visit.
 
 ## License
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Version: 1.2 · Last updated: 2026-11-28_
-
-> Translations: 27 languages (8 core, 17 national-minority languages of Romania, Esperanto, Latin). The 19 newest are machine translations, not yet reviewed by native speakers; corrections are welcome as pull requests.
-
-> Language check: declared language tags and .ro domains are not trusted. Every video/post is also judged by its own text (Romanian vs. other languages and scripts); weak matches are accepted only from hosts that publish demonstrably Romanian content. Per-author limits stop single accounts from flooding the lists, and relays and non-Romanian servers are not listed.
+_Version: 1.3 · Last updated: 2026-11-30_

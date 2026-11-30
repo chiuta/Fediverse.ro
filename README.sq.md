@@ -14,14 +14,16 @@ Nuk ka një pronar të vetëm, nuk ka reklama që diktojnë çfarë sheh, as kom
 
 ## Faqja live
 
-- https://fediverse.ro/ — Fediverse.ro: instanca rumune funksionale të Fediverse dhe postimet më të reja e më të popullarizuara në rumanisht, të përditësuara çdo ditë.
+- https://fediverse.ro/ — Fediverse.ro: serverë rumunë funksionalë të Fediverse dhe postimet më të reja e më të popullarizuara në rumanisht nga disa platforma, rifreskohen çdo 6 orë.
 
 ## Përditësim automatik
 
-Të dhënat (data.json) rigjenerohen çdo 6 orë nga një GitHub Action (.github/workflows/daily.yml). Nëse janë më të vjetra se 24 orë, faqja i merr drejtpërdrejt nga rrjeti kur e vizitosh.
+Të dhënat (data.json) rindërtohen afërsisht çdo 6 orë nga një GitHub Action (.github/workflows/daily.yml). Çdo video ose postim kontrollohet edhe sipas tekstit të vet, ndaj përmbajtja që nuk është në rumanisht hidhet poshtë, çfarëdo që thotë etiketa e gjuhës ose domeni. Nëse të dhënat janë më të vjetra se 24 orë, faqja i merr drejtpërdrejt nga rrjeti gjatë vizitës.
 
 ## Licenca
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versioni: 1.2 · Përditësuar së fundi: 2026-11-28_
+_Versioni: 1.3 · Përditësuar së fundi: 2026-11-30_
+
+> Ky përkthim është automatik dhe ende nuk është shqyrtuar nga një folës amtar. Korrigjimet mirëpriten përmes pull request.

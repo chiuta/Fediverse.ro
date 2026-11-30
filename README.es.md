@@ -14,14 +14,14 @@ No hay un dueño único, ni publicidad que dicte lo que ves, ni una empresa que 
 
 ## Página en línea
 
-- https://fediverse.ro/ — Fediverse.ro: instancias rumanas del Fediverso en funcionamiento y las publicaciones en rumano más recientes y populares, actualizadas a diario.
+- https://fediverse.ro/ — Fediverse.ro: servidores rumanos del Fediverso en funcionamiento y publicaciones en rumano más recientes y populares, actualizadas cada 6 horas.
 
-## Actualización diaria
+## Actualización automática
 
-Los datos (data.json) los regenera cada 6 horas un GitHub Action (.github/workflows/daily.yml). Si tienen más de 24 horas, la página los obtiene en directo de la red al visitarla.
+Los datos (data.json) se regeneran aproximadamente cada 6 horas mediante un GitHub Action (.github/workflows/daily.yml). Cada vídeo o publicación se comprueba también por su propio texto, así que el contenido que no está en rumano se descarta, diga lo que diga su etiqueta de idioma o su dominio. Si los datos tienen más de 24 horas, la página los obtiene en directo al visitarla.
 
 ## Licencia
 
 MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
-_Versión: 1.2 · Última actualización: 28/11/2026_
+_Versión: 1.3 · Última actualización: 2026-11-30_

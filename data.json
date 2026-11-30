@@ -1,13 +1,13 @@
 {
  "schema": 2,
- "generatedAt": "2026-11-29T20:39:07.748Z",
+ "generatedAt": "2026-11-30T08:35:07.464Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
   "Mastodon": 3
  },
  "postCounts": {
-  "Mastodon": 90
+  "Mastodon": 89
  },
  "tags": [
   [
@@ -20,14 +20,30 @@
   ],
   [
    "romania",
-   6
+   5
   ],
   [
    "teatru",
    3
   ],
   [
-   "heritage",
+   "primusroman",
+   2
+  ],
+  [
+   "ziuanationalaaromaniei",
+   2
+  ],
+  [
+   "1decembrie2026",
+   2
+  ],
+  [
+   "avocatmariusvicentiucoltuc",
+   2
+  ],
+  [
+   "unitate",
    2
   ],
   [
@@ -51,7 +67,7 @@
    "software": "Mastodon",
    "family": "mastodon",
    "version": "4.7.4",
-   "users": 60,
+   "users": 59,
    "signup": "approval",
    "up": true,
    "url": "https://social.5th.ro/",
@@ -63,7 +79,7 @@
    "software": "Mastodon",
    "family": "mastodon",
    "version": "4.7.6+glitch",
-   "users": 33,
+   "users": 34,
    "signup": "approval",
    "up": true,
    "url": "https://mstdn.ro/",
@@ -82,20 +98,20 @@
    "roPosts": 9
   }
  ],
- "rejected": 310,
+ "rejected": 308,
  "newest": [
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117700695374389240",
+   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704092185409160",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117700695374389240",
-   "createdAt": "2026-11-29T16:34:43.253Z",
+   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704092185409160",
+   "createdAt": "2026-11-30T06:58:34.453Z",
    "title": "",
-   "text": "🎭 Modernizarea Falezei Dunării din Galați trebuie să țină cont de cele 24 de sculpturi monumentale din metal, create în 1976, 1977 și 1991. Articol complet pe site. #Galati #Heritage #PublicArt #Romania\n\nhttps://spectatorul.com/2026/11/29/faleza-dunarii-galati-modernizare-patrimoniu-artistic-sculpturi/?utm_source=mastodon&utm_medium=jetpack_social",
+   "text": "RE: https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760\n\n🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #Tra",
    "author": {
-    "name": "Spectatorul",
-    "acct": "spectatorul@mastodon.social",
-    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
-    "url": "https://mastodon.social/@spectatorul"
+    "name": "avocatmariusvicentiucoltuc",
+    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
+    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
    },
    "favs": 0,
    "boosts": 0,
@@ -104,34 +120,34 @@
    "image": null
   },
   {
-   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117699516526850479",
+   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704091388639760",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117699516526850479",
-   "createdAt": "2026-11-29T11:34:55.000Z",
+   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760",
+   "createdAt": "2026-11-30T06:58:22.299Z",
    "title": "",
-   "text": "Adevărata parada 1 decembrie 2026\nPamflet #Romania",
+   "text": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #TraditieRomaneasca",
    "author": {
     "name": "avocatmariusvicentiucoltuc",
     "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.online/avatars/original/missing.png",
+    "avatar": "https://mastodon.social/avatars/original/missing.png",
     "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
    },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
+   "favs": 1,
+   "boosts": 1,
+   "replies": 1,
    "host": "mastodon.social",
    "image": {
-    "url": "https://files.mastodon.online/cache/media_attachments/files/117/699/516/784/990/963/small/58eda03a4aa8387b.jpg",
-    "alt": "Adevărata parada 1 decembrie 2026\nPamflet #Romania"
+    "url": "https://files.mastodon.social/media_attachments/files/117/704/090/817/269/201/small/475744737bd36f0f.png",
+    "alt": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația ofic"
    }
   },
   {
-   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117698796617200609",
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117700695374389240",
    "platform": "Mastodon",
-   "url": "https://mastodon.social/@spectatorul/117698796617200609",
-   "createdAt": "2026-11-29T08:31:50.000Z",
+   "url": "https://mastodon.social/@spectatorul/117700695374389240",
+   "createdAt": "2026-11-29T16:34:43.000Z",
    "title": "",
-   "text": "🏺 Brățările dacice recuperate sunt din aur nativ din zona Brad, în Apuseni, arată analizele făcute în România și în străinătate. Articol complet pe site. #Dacians #Archaeology #Heritage #Romania\n\nhttps://spectatorul.com/2026/11/29/bratarile-dacice-aur-nativ-apuseni-analize/?utm_source=mastodon&utm_medium=jetpack_social",
+   "text": "🎭 Modernizarea Falezei Dunării din Galați trebuie să țină cont de cele 24 de sculpturi monumentale din metal, create în 1976, 1977 și 1991. Articol complet pe site. #Galati #Heritage #PublicArt #Romania\n\nhttps://spectatorul.com/2026/11/29/faleza-dunarii-galati-modernizare-patrimoniu-artistic-sculpturi/?utm_source=mastodon&utm_medium=jetpack_social",
    "author": {
     "name": "Spectatorul",
     "acct": "spectatorul@mastodon.social",
@@ -325,25 +341,6 @@
    "image": null
   },
   {
-   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117659683371469988",
-   "platform": "Mastodon",
-   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117659683371469988",
-   "createdAt": "2026-11-22T10:44:49.730Z",
-   "title": "",
-   "text": "Am fost prin trei mall-uri din București cu hanoracul „Suspend Nicușor Dan” ✊📢. Reacția oamenilor? „De acord!” 👏🔥 Doar două persoane au strigat pro-Nicușor. Vocea străzii se face auzită! 🗣️🚨 #Bucuresti #Protest",
-   "author": {
-    "name": "avocatmariusvicentiucoltuc",
-    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
-    "avatar": "https://mastodon.social/avatars/original/missing.png",
-    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "host": "mastodon.social",
-   "image": null
-  },
-  {
    "id": "https://poeziipentrusufletulmeu.com/?p=364367",
    "platform": "Mastodon",
    "url": "https://poeziipentrusufletulmeu.com/2026/11/22/iurie-brasoveanu-floarea-mea-celesta-2/",
@@ -360,6 +357,25 @@
    "boosts": 0,
    "replies": 0,
    "host": "poeziipentrusufletulmeu.com",
+   "image": null
+  },
+  {
+   "id": "https://mastodon.social/ap/users/116821239527838574/statuses/117308552629644692",
+   "platform": "Mastodon",
+   "url": "https://mastodon.social/@spectatorul/117308552629644692",
+   "createdAt": "2026-09-21T10:27:39.805Z",
+   "title": "",
+   "text": "💜 Lavanda Fest revine în Parcul IOR între 25 și 27 septembrie, cu peste 50 de producători și artizani din toată țara, muzică live și ateliere gratuite pentru copii. Articol complet pe site. #LavandaFest #ParculIOR #Bucuresti\n\nhttps://spectatorul.com/2026/09/21/lavanda-fest-2026-parcul-ior/?utm_source=mastodon&utm_medium=jetpack_social",
+   "author": {
+    "name": "Spectatorul",
+    "acct": "spectatorul@mastodon.social",
+    "avatar": "https://files.mastodon.social/accounts/avatars/116/821/239/527/838/574/original/c7a4d3da0c9c41fe.png",
+    "url": "https://mastodon.social/@spectatorul"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mastodon.social",
    "image": null
   },
   {
@@ -424,6 +440,28 @@
   }
  ],
  "popular": [
+  {
+   "id": "https://mastodon.social/ap/users/117240376187778313/statuses/117704091388639760",
+   "platform": "Mastodon",
+   "url": "https://mastodon.social/@avocatmariusvicentiucoltuc/117704091388639760",
+   "createdAt": "2026-11-30T06:58:22.299Z",
+   "title": "",
+   "text": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația oficială a Avocatului Marius Vicențiu Coltuc. ✨\nUn moment dedicat unității, tradiției și valorilor autentice românești! 🤝⚖️\n#PrimusRoman #ZiuaNationalaARomaniei #1Decembrie2026 #AvocatMariusVicentiuColtuc #Romania #Unitate #TraditieRomaneasca",
+   "author": {
+    "name": "avocatmariusvicentiucoltuc",
+    "acct": "avocatmariusvicentiucoltuc@mastodon.social",
+    "avatar": "https://mastodon.social/avatars/original/missing.png",
+    "url": "https://mastodon.social/@avocatmariusvicentiucoltuc"
+   },
+   "favs": 1,
+   "boosts": 1,
+   "replies": 1,
+   "host": "mastodon.social",
+   "image": {
+    "url": "https://files.mastodon.social/media_attachments/files/117/704/090/817/269/201/small/475744737bd36f0f.png",
+    "alt": "🇷🇴 Primus Român, invitat special de Ziua Națională a României 2026! 🇷🇴\nPe 1 Decembrie 2026, Primus Român participă ca invitat de onoare la festivitățile dedicate Zilei Naționale, la invitația ofic"
+   }
+  },
   {
    "id": "https://pixelfed.uno/p/underscorner/1031564326054745193",
    "platform": "Mastodon",
@@ -492,7 +530,6 @@
   }
  ],
  "errors": [
-  "discovery#4: fetch failed",
-  "discovery#2: fetch failed"
+  "discovery#4: fetch failed"
  ]
 }

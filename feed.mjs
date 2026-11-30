@@ -285,7 +285,7 @@ export const CONFIG = {
   lang: 'ro',
   joinMastodon: 'https://api.joinmastodon.org',
   // Romanian instances that are always listed while they answer.
-  seeds: ['mstdn.ro', 'social.5th.ro', 'feddit.ro', 'peertube.ro'],
+  seeds: ['mstdn.ro', 'social.5th.ro', 'feddit.ro'],
   // Hosts seen in earlier runs: only candidates (checked every run, listed under the normal rules).
   bootstrap: ['social.edist.ro', 'mstdn.ikebuku.ro', 'activitypub.ro', 'member.ro', 'social.hodos.ro', 'mastodon.proquality.ro', 'misskey.potp.ro', 'calendar.layerze.ro', 'lemmy.minecloud.ro', 'friendica.minecloud.ro', 'pleroma.minecloud.ro'],
   // Servers whose public peer lists we scan for Romanian (.ro) hosts running ANY Fediverse software.
@@ -637,7 +637,9 @@ export async function collect(opts = {}) {
   const seenT = new Set();
   const uniq = ok.filter((p) => { const k = dupKey(p); if (!k || seenT.has(k)) return false; seenT.add(k); return true; });
 
-  const shown = instances.filter((i) => !/relay/i.test(i.software) && !/^relay/.test(i.host) && (
+  // global servers we only read tag timelines/peer lists from are not Romanian instances, whatever they host
+  const GLOBAL = new Set([...CONFIG.tagHosts, ...CONFIG.peerSources]);
+  const shown = instances.filter((i) => !/relay/i.test(i.software) && !/^relay/.test(i.host) && (i.host.endsWith('.ro') || !GLOBAL.has(i.host) || CONFIG.seeds.includes(i.host)) && (
     i.stale || CONFIG.seeds.includes(i.host) || (verified.get(i.host) || 0) >= (viaDir.has(i.host) && !i.host.endsWith('.ro') ? 3 : 1)
     || (i.host.endsWith('.ro') && !viaDir.has(i.host) && num(i.users, 1e9) > 0)));
   for (const i of shown) { if (!i.stale) i.roPosts = verified.get(i.host) || 0; }

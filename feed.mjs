@@ -3,29 +3,111 @@
 // ---- shared helpers (no dependencies; Node >= 24 and modern browsers) ----
 const IS_NODE = typeof window === 'undefined';
 
-export async function getJSON(url, timeout = 12000) {
+// Network policy (exported so tests can tune it): bounded body size, bounded retries, global deadline.
+export const NET = { retries: 2, backoffMs: 700, maxBytes: 4_000_000, maxRedirects: 3, deadline: 0, now: () => Date.now() };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// A host we are willing to contact: a public-looking DNS name (no IP literals, ports, userinfo, localhost/internal suffixes).
+export function isPublicHost(h) {
+  h = String(h || '').trim().toLowerCase().replace(/\.$/, '');
+  if (!h || h.length > 253 || !h.includes('.')) return false;
+  if (!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/.test(h)) return false;
+  const tld = h.slice(h.lastIndexOf('.') + 1);
+  if (!/^([a-z]{2,63}|xn--[a-z0-9-]{1,59})$/.test(tld)) return false;   // numeric TLD ⇒ IPv4 literal
+  if (/(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|test|invalid|example|onion)$/.test(h)) return false;
+  return true;
+}
+export function cleanHost(h) { h = String(h || '').trim().toLowerCase().replace(/\.$/, ''); return isPublicHost(h) ? h : ''; }
+export function hostOf(u) { try { return new URL(u).host.toLowerCase(); } catch { return ''; } }
+
+// http(s) URL without credentials, with a public host, of sane length
+export function safeUrl(u, httpsOnly = false) {
+  try {
+    const s = String(u ?? ''); if (!s || s.length > 2000) return '';
+    const x = new URL(s);
+    if (!(x.protocol === 'https:' || (!httpsOnly && x.protocol === 'http:'))) return '';
+    if (x.username || x.password || !isPublicHost(x.hostname)) return '';
+    return x.href;
+  } catch { return ''; }
+}
+
+// Remove control characters, bidi overrides/isolates, zero-width and tag characters, lone surrogates; clip by code points
+const BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060-\u206F\uFEFF\uFFF9-\uFFFB\u{E0000}-\u{E007F}]/gu;
+export function cleanText(s, max = 500) {
+  s = String(s ?? '').slice(0, max * 4 + 16).replace(BAD, '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+  const a = Array.from(s); return (a.length > max ? a.slice(0, max).join('') : s).trim();
+}
+// counters: finite, non-negative, bounded (a hostile server cannot buy the top of the popular list)
+export function num(x, max = 100000) { const n = typeof x === 'number' ? x : typeof x === 'string' && /^\d{1,12}$/.test(x) ? +x : 0; return Number.isFinite(n) ? Math.min(Math.max(Math.trunc(n), 0), max) : 0; }
+// timestamps: ISO string or null (invalid, in the future, or older than ~13 months)
+export function isoDate(x, now = NET.now()) {
+  if (typeof x !== 'string' && typeof x !== 'number') return null;
+  let v = x;
+  if (typeof v === 'string') { v = v.trim(); if (/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d(\.\d+)?)?$/.test(v)) v = v.replace(' ', 'T') + 'Z'; }
+  const t = typeof v === 'number' ? v : Date.parse(v);
+  if (!Number.isFinite(t) || t > now + 10 * 60e3 || t < now - 400 * 864e5) return null;
+  return new Date(t).toISOString();
+}
+
+async function readBody(r, maxBytes) {
+  const len = +r.headers?.get?.('content-length');
+  if (len > maxBytes) throw Object.assign(new Error('too large'), { noRetry: true });
+  if (!r.body?.getReader) return r.json();   // minimal fetch implementations
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    n += value.length; if (n > maxBytes) { try { await rd.cancel(); } catch {} throw Object.assign(new Error('too large'), { noRetry: true }); }
+    parts.push(value);
+  }
+  const buf = new Uint8Array(n); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+async function request(url, init, timeout, o = {}) {
+  const retries = o.retries ?? NET.retries, maxBytes = o.maxBytes ?? NET.maxBytes;
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      if (NET.deadline && NET.now() > NET.deadline) throw Object.assign(new Error('deadline'), { noRetry: true });
+      let u = String(url), method = init.method || 'GET', body = init.body, hops = 0, r;
+      for (;;) {
+        const x = new URL(u);
+        if (x.protocol !== 'https:' || x.username || x.password || (x.port && x.port !== '443') || !isPublicHost(x.hostname))
+          throw Object.assign(new Error('blocked url ' + x.host), { noRetry: true });
+        r = await fetch(u, { ...init, method, body, redirect: IS_NODE ? 'manual' : 'follow', signal: AbortSignal.timeout(timeout) });
+        if (IS_NODE && [301, 302, 303, 307, 308].includes(r.status) && r.headers?.get?.('location')) {
+          if (++hops > NET.maxRedirects) throw Object.assign(new Error('too many redirects'), { noRetry: true });
+          u = new URL(r.headers.get('location'), u).href;
+          if (r.status !== 307 && r.status !== 308) { method = 'GET'; body = undefined; }
+          continue;
+        }
+        break;
+      }
+      if (!r.ok) {
+        const e = new Error(r.status + ' ' + url);
+        if (r.status === 429 || r.status >= 500) { e.retryAfter = Math.min(8000, (+r.headers?.get?.('retry-after') || 0) * 1000); }
+        else e.noRetry = true;
+        throw e;
+      }
+      return await readBody(r, maxBytes);
+    } catch (e) {
+      lastErr = e;
+      if (e.noRetry || e.name === 'TimeoutError' || e.name === 'AbortError' || e instanceof SyntaxError || attempt === retries) break;
+      await sleep(e.retryAfter || NET.backoffMs * 2 ** attempt);
+    }
+  }
+  throw lastErr;
+}
+
+export function getJSON(url, timeout = 12000, o = {}) {
   const headers = { accept: 'application/json' };
   if (IS_NODE) headers['user-agent'] = 'RO-portal/1.0 (+https://github.com/chiuta)';
-  const r = await fetch(url, { signal: AbortSignal.timeout(timeout), headers });
-  if (!r.ok) throw new Error(r.status + ' ' + url);
-  return r.json();
+  return request(url, { headers }, timeout, o);
 }
-
-export async function postJSON(url, body, timeout = 12000) {
+export function postJSON(url, body, timeout = 12000, o = {}) {
   const headers = { accept: 'application/json', 'content-type': 'application/json' };
   if (IS_NODE) headers['user-agent'] = 'RO-portal/1.0 (+https://github.com/chiuta)';
-  const r = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(timeout), headers, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(r.status + ' ' + url);
-  return r.json();
-}
-
-export function hostOf(u) { try { return new URL(u).host.toLowerCase(); } catch { return ''; } }
-export function safeUrl(u) {
-  try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : ''; } catch { return ''; }
-}
-export function cleanHost(h) {
-  h = String(h || '').trim().toLowerCase();
-  return /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(h) && h.includes('.') ? h : '';
+  return request(url, { method: 'POST', headers, body: JSON.stringify(body) }, timeout, o);
 }
 
 export async function pool(items, n, fn) {
@@ -40,16 +122,23 @@ export async function pool(items, n, fn) {
   return out;
 }
 
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
 export function htmlToText(html) {
-  const ent = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
-  return String(html || '')
+  return String(html ?? '').slice(0, 20000)
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
     .replace(/<[^>]*>/g, '')
-    .replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (m, e) => ent[e])
-    .replace(/&#(\d+);/g, (m, n) => { try { return String.fromCodePoint(+n); } catch { return ''; } })
+    .replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (m, e) => ENT[e])
+    .replace(/&#(\d{1,7});/g, (m, n) => { try { return String.fromCodePoint(+n); } catch { return ''; } })
+    .replace(/&#x([0-9a-f]{1,6});/gi, (m, n) => { try { return String.fromCodePoint(parseInt(n, 16)); } catch { return ''; } })
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+// Markdown (Lemmy/Mbin bodies) → plain text
+export function mdToText(md) {
+  return htmlToText(String(md ?? '').slice(0, 20000)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '').replace(/^\s{0,3}>\s?/gm, '').replace(/(\*\*|__|~~|`{1,3})/g, ''));
 }
 
 // ---------- Romanian-language detection from text (declared language tags are unreliable) ----------
@@ -121,20 +210,27 @@ export function trustedHosts(items, getHost, getRo) {
 export const CONFIG = {
   lang: 'ro',
   joinMastodon: 'https://api.joinmastodon.org',
-  // Romanian instances known to us (checked every run; only the ones that answer are shown).
+  // Romanian instances that are always listed while they answer.
   seeds: ['mstdn.ro', 'social.5th.ro', 'feddit.ro', 'peertube.ro'],
-  // Big servers whose public peer lists we scan for Romanian (.ro) hosts running ANY Fediverse software.
-  peerSources: ['mstdn.ro', 'mastodon.social', 'mastodon.online'],
+  // Hosts seen in earlier runs: only candidates (checked every run, listed under the normal rules).
+  bootstrap: ['social.edist.ro', 'mstdn.ikebuku.ro', 'activitypub.ro', 'member.ro', 'social.hodos.ro', 'mastodon.proquality.ro', 'misskey.potp.ro', 'calendar.layerze.ro', 'lemmy.minecloud.ro', 'friendica.minecloud.ro', 'pleroma.minecloud.ro'],
+  // Servers whose public peer lists we scan for Romanian (.ro) hosts running ANY Fediverse software.
+  peerSources: ['mstdn.ro', 'social.5th.ro', 'social.edist.ro', 'mastodon.proquality.ro', 'mastodon.social', 'mastodon.online', 'mstdn.social', 'fosstodon.org'],
   lemmyPeerSources: ['feddit.ro'],
+  misskeySources: ['misskey.io', 'misskey.potp.ro'],     // federation/instances?host=.ro
+  extraLists: ['https://data.lemmyverse.net/data/instance.min.json'],   // any JSON list that mentions hosts; only .ro hosts are kept
   peerTubeDirectory: 'https://instances.joinpeertube.org/api/v1/instances?count=100&healthy=true&search=.ro',
   tagHosts: ['mastodon.social', 'mastodon.online'],
   tags: ['romania', 'bucuresti', 'limbaromana'],
   newestCount: 30,
   popularCount: 15,
   perPlatformMin: 3,       // every platform that has Romanian content is represented in each list
+  perAuthor: 2, perHostNewest: 8, perHostPopular: 5,
   popularDays: [2, 7, 30],
   maxInstances: 120,
-  maxPeers: 60000,
+  maxPeers: 200000,
+  maxFails: 3,             // a known host is forgotten only after this many consecutive failed runs
+  budgetMs: 14 * 60e3,     // whole collection must finish within this time
 };
 
 // NodeInfo software name → how we read content from it
@@ -153,18 +249,38 @@ const LABEL = {
 };
 const pretty = (n) => LABEL[n] || (n ? n[0].toUpperCase() + n.slice(1) : 'Fediverse');
 
+const arr = (x, max = 500) => (Array.isArray(x) ? x.slice(0, max) : []);
+const str = (x, max = 120) => cleanText(typeof x === 'string' || typeof x === 'number' ? x : '', max);
+const swName = (x) => String(typeof x === 'string' ? x : '').toLowerCase().replace(/[^a-z0-9._* -]/g, '').slice(0, 40);
+
 async function nodeInfo(host) {
-  const wk = await getJSON(`https://${host}/.well-known/nodeinfo`, 8000);
-  const links = (wk.links || []).map((l) => l.href).filter(Boolean);
-  const href = links.find((h) => /2\.[01]$/.test(h)) || links[links.length - 1];
-  if (!href || hostOf(href) !== host) throw new Error('nodeinfo');
-  const j = await getJSON(href, 8000);
-  const name = String(j.software?.name || '').toLowerCase();
-  return {
-    name, version: String(j.software?.version || '').slice(0, 30),
-    users: j.usage?.users?.activeMonth ?? j.usage?.users?.activeHalfyear ?? null,
-    open: j.openRegistrations,
-  };
+  const tryHrefs = [];
+  try {
+    const wk = await getJSON(`https://${host}/.well-known/nodeinfo`, 8000);
+    const links = arr(wk.links, 20).map((l) => (typeof l?.href === 'string' ? l.href : '')).filter(Boolean);
+    const good = links.filter((h) => { const x = hostOf(h); return x === host || x.endsWith('.' + host) || host.endsWith('.' + x); });   // same site only
+    tryHrefs.push(...good.sort((a, b) => (/2\.[01]$/.test(b) ? 1 : 0) - (/2\.[01]$/.test(a) ? 1 : 0)));
+  } catch {}
+  for (const p of ['/nodeinfo/2.1', '/nodeinfo/2.0', '/nodeinfo/2.0.json']) tryHrefs.push(`https://${host}${p}`);
+  let lastErr = new Error('nodeinfo');
+  for (const href of new Set(tryHrefs)) {
+    try {
+      const j = await getJSON(href, 8000);
+      const name = swName(j?.software?.name);
+      if (!name) throw new Error('nodeinfo: no software');
+      return {
+        name, version: cleanText(j.software?.version, 30),
+        users: [j.usage?.users?.activeMonth, j.usage?.users?.activeHalfyear, j.usage?.users?.total].map((v) => (Number.isFinite(+v) && v !== null ? num(v, 1e9) : null)).find((v) => v !== null) ?? null,
+        open: typeof j.openRegistrations === 'boolean' ? j.openRegistrations : undefined,
+      };
+    } catch (e) { lastErr = e; }
+  }
+  // last resort: a Mastodon-compatible API without NodeInfo
+  try {
+    const j = await getJSON(`https://${host}/api/v1/instance`, 8000);
+    if (j && typeof j === 'object' && (j.uri || j.domain) && j.version) return { name: 'mastodon', version: cleanText(j.version, 30), users: null, open: undefined };
+  } catch {}
+  throw lastErr;
 }
 
 async function checkInstance(host) {
@@ -174,217 +290,308 @@ async function checkInstance(host) {
   try {
     if (family === 'mastodon') {
       const j = await getJSON(`https://${host}/api/v2/instance`, 8000).catch(() => getJSON(`https://${host}/api/v1/instance`, 8000));
-      title = j.title || host;
+      title = str(j.title, 80) || host;
       const r = j.registrations;
       if (r && typeof r === 'object') signup = r.enabled ? (r.approval_required ? 'approval' : 'open') : 'closed';
       else if (typeof r === 'boolean') signup = r ? (j.approval_required ? 'approval' : 'open') : 'closed';
     } else if (family === 'lemmy') {
-      const j = await getJSON(`https://${host}/api/v3/site`, 8000);
-      title = j.site_view?.site?.name || host;
+      const j = await lemmyApi(host, '/site', 8000);
+      title = str(j.site_view?.site?.name, 80) || host;
       const m = j.site_view?.local_site?.registration_mode;
       signup = m === 'Open' ? 'open' : m === 'RequireApplication' ? 'approval' : 'closed';
     } else if (family === 'peertube') {
       const j = await getJSON(`https://${host}/api/v1/config`, 8000);
-      title = j.instance?.name || host;
+      title = str(j.instance?.name, 80) || host;
       signup = j.signup?.allowed ? (j.signup?.requiresApproval ? 'approval' : 'open') : 'closed';
     } else if (family === 'misskey') {
       const j = await postJSON(`https://${host}/api/meta`, { detail: false }, 8000);
-      title = j.name || host;
+      title = str(j.name, 80) || host;
     }
   } catch {}
-  return {
-    host, name: String(title).slice(0, 80), software: pretty(ni.name), family, version: ni.version,
-    users: ni.users, signup, up: true, url: `https://${host}/`,
-  };
+  return { host, name: title, software: pretty(ni.name), family, version: ni.version, users: ni.users, signup, up: true, url: `https://${host}/` };
 }
 
-// ---- Romanian-language heuristic (only used when a post has no language tag at all) ----
-const roLooks = (s) => /[ăâîșțşţ]/i.test(s) && (s.match(/\b(și|este|sunt|pentru|care|într|dar|nu|mai|din|cu|pe|la|un|o)\b/gi) || []).length >= 3;
+// Lemmy 0.19 serves /api/v3; newer releases /api/v4 — try both
+async function lemmyApi(host, path, timeout = 10000) {
+  try { return await getJSON(`https://${host}/api/v3${path}`, timeout); }
+  catch (e) { try { return await getJSON(`https://${host}/api/v4${path}`, timeout); } catch { throw e; } }
+}
 
-function mkPost(platform, o) {
+function mkPost(platform, o, via) {
   const url = safeUrl(o.url); if (!url) return null;
+  const createdAt = isoDate(o.createdAt); if (!createdAt) return null;
+  const img = o.image ? safeUrl(o.image, true) : '';
   return {
-    id: o.id || url, platform, url, createdAt: o.createdAt, title: o.title ? String(o.title).slice(0, 200) : '',
-    text: String(o.text || '').slice(0, 500),
-    author: { name: String(o.name || '').slice(0, 80), acct: String(o.acct || '').slice(0, 120), avatar: safeUrl(o.avatar), url: safeUrl(o.authorUrl) },
-    favs: o.favs | 0, boosts: o.boosts | 0, replies: o.replies | 0,
-    declared: o.declared === undefined ? null : o.declared, host: hostOf(url),
-    image: o.image ? { url: safeUrl(o.image), alt: String(o.alt || '').slice(0, 200) } : null,
+    id: cleanText(o.id || url, 300) || url, platform, url, createdAt, title: cleanText(o.title, 200),
+    text: cleanText(o.text, 500),
+    author: { name: cleanText(o.name, 80), acct: cleanText(String(o.acct ?? '').replace(/\s+/g, ''), 120), avatar: safeUrl(o.avatar, true), url: safeUrl(o.authorUrl) },
+    favs: num(o.favs), boosts: num(o.boosts), replies: num(o.replies),
+    declared: o.declared === undefined ? null : o.declared, host: hostOf(url), via: via || hostOf(url),
+    image: img ? { url: img, alt: cleanText(o.alt, 200) } : null,
   };
 }
 
-function fromMastodon(s, via, platform, roHost) {
-  if (!s || s.reblog || s.in_reply_to_id || s.sensitive || s.spoiler_text) return null;
+const isRoTag = (l) => typeof l === 'string' && /^ro([-_]|$)/i.test(l);
+
+function fromMastodon(s, via, platform) {
+  if (!s || typeof s !== 'object' || s.reblog || s.in_reply_to_id || s.sensitive || s.spoiler_text) return null;
   if (s.visibility && s.visibility !== 'public') return null;
   if (s.account?.bot) return null;
   const text = htmlToText(s.content);
-  if (text.length < 12) return null;
-  const declared = s.language ? s.language === CONFIG.lang : null;
+  if (cleanText(text, 600).length < 12) return null;
+  const declared = s.language ? isRoTag(s.language) : null;
   const a = s.account || {};
-  const acct = String(a.acct || '').includes('@') ? a.acct : `${a.acct}@${via}`;
-  const img = (s.media_attachments || []).find((m) => m.type === 'image' && safeUrl(m.preview_url));
+  const accts = String(a.acct ?? '');
+  const acct = accts.includes('@') ? accts : `${accts}@${via}`;
+  const img = arr(s.media_attachments, 10).find((m) => m?.type === 'image' && safeUrl(m.preview_url, true));
   return mkPost(platform, {
     id: s.uri, url: s.url || s.uri, createdAt: s.created_at, text, name: a.display_name || a.username, acct,
     avatar: a.avatar_static || a.avatar, authorUrl: a.url, favs: s.favourites_count, boosts: s.reblogs_count, replies: s.replies_count,
     image: img?.preview_url, alt: img?.description, declared,
-  });
+  }, via);
 }
 
 function fromMisskey(n, via) {
-  if (!n || n.renoteId || n.replyId || n.cw || n.visibility !== 'public' || n.user?.isBot) return null;
-  const text = String(n.text || '').trim();
+  if (!n || typeof n !== 'object' || n.renoteId || n.replyId || n.cw || n.visibility !== 'public' || n.user?.isBot) return null;
+  const text = cleanText(n.text, 600);
   if (text.length < 12) return null;
   const u = n.user || {};
-  const acct = `${u.username}@${u.host || via}`;
-  const f = (n.files || []).find((x) => String(x.type || '').startsWith('image/') && !x.isSensitive);
-  const rx = Object.values(n.reactions || {}).reduce((a, b) => a + b, 0);
+  const uh = cleanHost(u.host);
+  const acct = `${str(u.username, 60)}@${uh || via}`;
+  const f = arr(n.files, 10).find((x) => String(x?.type || '').startsWith('image/') && !x.isSensitive);
+  const rx = Object.values(n.reactions && typeof n.reactions === 'object' ? n.reactions : {}).slice(0, 200).reduce((a, b) => a + num(b), 0);
   return mkPost('Misskey', {
-    id: `misskey:${via}:${n.id}`, url: n.url || n.uri || `https://${via}/notes/${n.id}`, createdAt: n.createdAt, text,
+    id: `misskey:${via}:${str(n.id, 40)}`, url: n.url || n.uri || `https://${via}/notes/${encodeURIComponent(str(n.id, 40))}`, createdAt: n.createdAt, text,
     name: u.name || u.username, acct, avatar: u.avatarUrl, favs: rx, boosts: n.renoteCount, replies: n.repliesCount,
     image: f?.thumbnailUrl || f?.url, alt: f?.comment,
-  });
+  }, via);
 }
 
-function fromLemmy(pv, via, langId, roHost) {
-  const p = pv.post; if (!p || p.removed || p.deleted || p.nsfw || pv.community?.nsfw) return null;
+function fromLemmy(pv, via, langId) {
+  const p = pv?.post; if (!p || typeof p !== 'object' || p.removed || p.deleted || p.nsfw || pv.community?.nsfw) return null;
   if (langId != null && p.language_id !== langId) return null;
-  const c = pv.creator || {}, comm = pv.community || {};
+  const c = pv.creator || {}, comm = pv.community || {}, cnt = pv.counts || {};
   const post = mkPost('Lemmy', {
-    id: p.ap_id, url: p.ap_id, createdAt: String(p.published).endsWith('Z') ? p.published : p.published + 'Z', title: p.name,
-    text: htmlToText(p.body || ''), name: c.display_name || c.name, acct: `${c.name}@${hostOf(c.actor_id) || via}`,
-    avatar: c.avatar, authorUrl: c.actor_id, favs: pv.counts?.upvotes, replies: pv.counts?.comments, image: p.thumbnail_url, declared: langId != null ? true : null,
-  });
-  if (post) post.community = String(comm.title || comm.name || '').slice(0, 80);
+    id: p.ap_id, url: p.ap_id, createdAt: p.published, title: p.name, text: mdToText(p.body),
+    name: c.display_name || c.name, acct: `${str(c.name, 60)}@${cleanHost(hostOf(c.actor_id)) || via}`,
+    avatar: c.avatar, authorUrl: c.actor_id, favs: cnt.upvotes ?? p.upvotes ?? p.score, replies: cnt.comments ?? p.comments,
+    image: p.thumbnail_url, declared: langId != null ? true : null,
+  }, via);
+  if (post) post.community = cleanText(comm.title || comm.name, 80);
   return post;
 }
 
 function fromMbin(e, via) {
-  if (!e || e.isAdult || e.lang !== CONFIG.lang) return null;
+  if (!e || typeof e !== 'object' || e.isAdult || !isRoTag(e.lang)) return null;
   const u = e.user || {};
   return mkPost('Mbin', {
-    id: e.apId || e.url, url: e.apId || `https://${via}/m/${e.magazine?.name}/t/${e.entryId}`, createdAt: e.createdAt,
-    title: e.title, text: htmlToText(e.body || ''), name: u.name, acct: `${u.username || u.name}@${via}`,
+    id: e.apId || e.url, url: e.apId || `https://${via}/m/${encodeURIComponent(str(e.magazine?.name, 60))}/t/${encodeURIComponent(str(e.entryId, 20))}`, createdAt: e.createdAt,
+    title: e.title, text: mdToText(e.body), name: u.name, acct: `${str(u.username || u.name, 60)}@${via}`,
     avatar: u.avatar?.storageUrl, favs: e.favourites, boosts: e.uv, replies: e.numComments, image: e.image?.storageUrl, declared: true,
-  });
+  }, via);
 }
 
+const under = (base, p) => (typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') ? base + p : '');
 function fromPeerTube(v, via) {
-  if (!v || v.nsfw || v.language?.id !== CONFIG.lang) return null;
-  const base = `https://${via}`;
+  if (!v || typeof v !== 'object' || v.nsfw || v.language?.id !== CONFIG.lang) return null;
+  const base = `https://${via}`, tags = arr(v.tags, 10).filter((x) => typeof x === 'string');
+  const sid = str(v.shortUUID, 40); if (!/^[A-Za-z0-9]+$/.test(sid)) return null;
+  const ch = v.channel || {};
   return mkPost('PeerTube', {
-    id: v.url || `${base}/w/${v.shortUUID}`, url: `${base}/w/${v.shortUUID}`, createdAt: v.publishedAt, title: v.name,
-    text: (v.tags || []).length ? `${v.description || ''} ${(v.tags || []).map((x) => '#' + x).join(' ')}`.trim() : (v.description || ''), name: v.channel?.displayName || v.account?.displayName,
-    acct: `${v.channel?.name || v.account?.name}@${v.channel?.host || via}`, avatar: v.channel?.avatars?.[0]?.path && base + v.channel.avatars[0].path,
-    favs: v.likes, replies: v.comments, boosts: v.views ? Math.round(v.views / 50) : 0, image: v.thumbnailPath && base + v.thumbnailPath, declared: true,
-  });
+    id: `${base}/w/${sid}`, url: `${base}/w/${sid}`, createdAt: v.publishedAt, title: v.name,
+    text: `${htmlToText(v.description || '')} ${tags.map((x) => '#' + x.replace(/\s+/g, '')).join(' ')}`.trim(), name: ch.displayName || v.account?.displayName,
+    acct: `${str(ch.name || v.account?.name, 60)}@${cleanHost(ch.host) || via}`, avatar: under(base, ch.avatars?.[0]?.path),
+    favs: v.likes, replies: v.comments, boosts: Math.round(num(v.views, 1e8) / 50), image: under(base, v.thumbnailPath), declared: true,
+  }, via);
 }
 
-const arr = (x) => (Array.isArray(x) ? x : []);
 const score = (p) => p.favs + 2 * p.boosts + p.replies;
 
 async function jobsFor(inst) {
-  const h = inst.host, roHost = h.endsWith('.ro') || CONFIG.seeds.includes(h);
-  const out = [];
+  const h = inst.host, out = [];
+  const cap = (list, fn) => arr(list, 200).map(fn);
   if (inst.family === 'mastodon') {
     for (const p of ['/api/v1/timelines/public?local=true&limit=40', '/api/v1/timelines/public?remote=true&limit=40', '/api/v1/trends/statuses?limit=20'])
-      out.push(async () => arr(await getJSON(`https://${h}${p}`, 10000)).map((s) => fromMastodon(s, h, inst.software, roHost)));
+      out.push(async () => cap(await getJSON(`https://${h}${p}`, 10000), (s) => fromMastodon(s, h, inst.software)));
   } else if (inst.family === 'misskey') {
-    out.push(async () => arr(await postJSON(`https://${h}/api/notes/local-timeline`, { limit: 40, withFiles: false }, 10000)).map((n) => fromMisskey(n, h)));
+    out.push(async () => cap(await postJSON(`https://${h}/api/notes/local-timeline`, { limit: 40, withFiles: false }, 10000), (n) => fromMisskey(n, h)));
   } else if (inst.family === 'lemmy') {
     out.push(async () => {
-      const site = await getJSON(`https://${h}/api/v3/site`, 10000);
-      const langId = arr(site.all_languages).find((l) => l.code === CONFIG.lang)?.id ?? null;
+      const site = await lemmyApi(h, '/site');
+      const langId = arr(site.all_languages, 300).find((l) => l?.code === CONFIG.lang)?.id ?? null;
       const rs = [];
       for (const s of ['New', 'TopDay', 'TopWeek', 'TopMonth']) {
-        const j = await getJSON(`https://${h}/api/v3/post/list?type_=Local&sort=${s}&limit=40`, 10000);
-        rs.push(...arr(j.posts).map((pv) => fromLemmy(pv, h, langId, roHost)));
+        try { rs.push(...cap((await lemmyApi(h, `/post/list?type_=Local&sort=${s}&limit=40`)).posts, (pv) => fromLemmy(pv, h, langId))); } catch (e) { if (!rs.length) throw e; }
       }
       return rs;
     });
   } else if (inst.family === 'mbin') {
-    out.push(async () => arr((await getJSON(`https://${h}/api/entries?sort=newest&perPage=40&lang=ro`, 10000)).items).map((e) => fromMbin(e, h)));
+    out.push(async () => cap((await getJSON(`https://${h}/api/entries?sort=newest&perPage=40&lang=ro`, 10000)).items, (e) => fromMbin(e, h)));
   } else if (inst.family === 'peertube') {
-    out.push(async () => arr((await getJSON(`https://${h}/api/v1/videos?languageOneOf=ro&nsfw=false&sort=-publishedAt&count=25&isLocal=true`, 10000)).data).map((v) => fromPeerTube(v, h)));
-    out.push(async () => arr((await getJSON(`https://${h}/api/v1/videos?languageOneOf=ro&nsfw=false&sort=-trending&count=15&isLocal=true`, 10000)).data).map((v) => fromPeerTube(v, h)));
+    out.push(async () => cap((await getJSON(`https://${h}/api/v1/videos?languageOneOf=ro&nsfw=false&sort=-publishedAt&count=25&isLocal=true`, 10000)).data, (v) => fromPeerTube(v, h)));
+    out.push(async () => cap((await getJSON(`https://${h}/api/v1/videos?languageOneOf=ro&nsfw=false&sort=-trending&count=15&isLocal=true`, 10000)).data, (v) => fromPeerTube(v, h)));
   }
   return out;
 }
 
-// pick `n` posts by `cmp`, making sure every platform present is represented by at least `min` posts
-function pickDiverse(items, n, cmp, min, perAuthor = 2) {
-  const cnt = new Map();
-  const sorted = [...items].sort(cmp).filter((p) => { const k = p.author.acct || p.author.url || p.id; const c = (cnt.get(k) || 0) + 1; cnt.set(k, c); return c <= perAuthor; }), chosen = new Set(), byP = new Map();
+// per-platform normalised popularity: raw engagement is not comparable across platforms (Lemmy votes vs. Mastodon favourites)
+function normalisePopularity(items) {
+  const g = new Map();
+  for (const p of items) { const l = g.get(p.platform) || []; l.push(p); g.set(p.platform, l); }
+  for (const l of g.values()) {
+    l.sort((a, b) => score(b) - score(a));
+    l.forEach((p, i) => { p.ns = 0.5 * ((l.length - i) / l.length) + 0.5 * Math.min(1, Math.log10(1 + score(p)) / 3); });
+  }
+}
+
+// pick `n` posts by `cmp`: every platform present gets >= `min` posts, and no author/host can flood the list
+function pickDiverse(items, n, cmp, min, perAuthor, perHost) {
+  const ca = new Map(), ch = new Map();
+  const sorted = [...items].sort(cmp).filter((p) => {
+    const ka = (p.author.acct || p.author.url || p.id).toLowerCase(), kh = p.host;
+    const a = (ca.get(ka) || 0) + 1, h = (ch.get(kh) || 0) + 1;
+    if (a > perAuthor || h > perHost) return false;
+    ca.set(ka, a); ch.set(kh, h); return true;
+  });
+  const chosen = new Set(), byP = new Map();
   for (const p of sorted) { const l = byP.get(p.platform) || []; l.push(p); byP.set(p.platform, l); }
-  const platforms = [...byP.keys()], q = Math.min(min, Math.max(1, Math.floor(n / Math.max(platforms.length, 1))));
+  const q = Math.min(min, Math.max(1, Math.floor(n / Math.max(byP.size, 1))));
   for (const l of byP.values()) l.slice(0, q).forEach((p) => chosen.add(p));
   for (const p of sorted) { if (chosen.size >= n) break; chosen.add(p); }
   return [...chosen].sort(cmp).slice(0, n);
 }
 
+// hosts mentioned in any JSON: keep only the .ro ones
+function extractRoHosts(j, out = new Set(), depth = 0, seen = { n: 0 }) {
+  if (depth > 6 || seen.n++ > 400000) return out;
+  if (typeof j === 'string') { const h = cleanHost(j.replace(/^https?:\/\//i, '').split(/[\/?#]/)[0]); if (h.endsWith('.ro')) out.add(h); }
+  else if (Array.isArray(j)) for (const x of j) extractRoHosts(x, out, depth + 1, seen);
+  else if (j && typeof j === 'object') for (const k of ['domain', 'host', 'url', 'name', 'instance', 'domains', 'instances', 'data', 'items', 'servers', 'federated_instances', 'linked']) if (k in j) extractRoHosts(j[k], out, depth + 1, seen);
+  return out;
+}
+
 export async function collect(opts = {}) {
-  const errors = [], now = Date.now();
+  const errors = [], now = Date.now(), nowIso = new Date(now).toISOString();
+  const live = typeof window !== 'undefined';          // browser fallback: smaller budget
+  NET.deadline = now + (opts.budgetMs ?? (live ? 45e3 : CONFIG.budgetMs));
+  const maxInstances = live ? 30 : CONFIG.maxInstances;
+  const err = (m) => { if (errors.length < 60) errors.push(String(m).slice(0, 200)); };
+  try {
+  // previous state: instances shown + hosts to keep re-checking
+  const prev = opts.prev || null;
+  const known = new Map();       // host -> { lastSeen, fails, software }
+  for (const [h, v] of Object.entries(prev?.knownHosts || {})) { const x = cleanHost(h); if (x && v && num(v.fails, 99) < CONFIG.maxFails) known.set(x, { lastSeen: typeof v.lastSeen === 'string' ? v.lastSeen : '', fails: num(v.fails, 99), software: str(v.software, 30) }); }
+  const prevInst = new Map();
+  for (const i of arr(prev?.instances, 500)) { const x = cleanHost(i?.host); if (x) { prevInst.set(x, i); if (!known.has(x)) known.set(x, { lastSeen: prev.generatedAt || '', fails: 0, software: str(i.software, 30) }); } }
+  for (const h of opts.prevHosts || []) { const x = cleanHost(h); if (x && !known.has(x)) known.set(x, { lastSeen: '', fails: 0, software: '' }); }
 
-  // 1) discover candidate hosts: seeds, joinmastodon, .ro hosts in peer lists, PeerTube directory
-  const cand = new Set(CONFIG.seeds), viaDir = new Set();
-  const add = (h, dir) => { h = cleanHost(h); if (h && !cand.has(h)) { cand.add(h); if (dir) viaDir.add(h); } };
-  (opts.prevHosts || []).forEach((h) => add(h));
-  const T = (name, fn) => async () => { try { return await fn(); } catch (e) { errors.push(name + ': ' + e.message); } };
-  const found = await pool([
-    async () => { for (const p of ['/servers?language=ro', '/v1/servers?language=ro']) { try { arr(await getJSON(CONFIG.joinMastodon + p, 15000)).forEach((s) => add(s.domain)); return; } catch (e) { errors.push('joinmastodon: ' + e.message); } } },
-    ...CONFIG.peerSources.map((h) => async () => { arr(await getJSON(`https://${h}/api/v1/instance/peers`, 25000)).slice(0, CONFIG.maxPeers).filter((x) => typeof x === 'string' && x.toLowerCase().endsWith('.ro')).forEach(add); }),
-    ...CONFIG.lemmyPeerSources.map((h) => async () => { const j = await getJSON(`https://${h}/api/v3/federated_instances`, 20000); arr(j.federated_instances?.linked).forEach((i) => { if (String(i.domain).toLowerCase().endsWith('.ro')) add(i.domain); }); }),
-    async () => { const j = await getJSON(CONFIG.peerTubeDirectory, 20000); arr(j.data).forEach((i) => add(i.host, true)); },
-  ].map((fn, k) => T('discovery#' + k, fn)), 5, (f) => f());
-  void found;
+  // 1) discover candidate hosts: seeds, known hosts, joinmastodon, .ro hosts in peer lists, directories
+  const cand = new Set(), viaDir = new Set();
+  const add = (h, dir) => { const x = cleanHost(h); if (x && !cand.has(x)) { cand.add(x); if (dir) viaDir.add(x); } };
+  CONFIG.seeds.forEach((h) => add(h));
+  for (const h of known.keys()) add(h);
+  CONFIG.bootstrap.forEach((h) => add(h));
+  const roOnly = (h) => cleanHost(h).endsWith('.ro');
+  const sources = [
+    ['joinmastodon', async () => {
+      let ok = false;
+      for (const p of ['/servers?language=ro', '/v1/servers?language=ro', '/servers?language=ro&category=general', '/servers?country=RO']) {
+        try { const j = await getJSON(CONFIG.joinMastodon + p, 15000); arr(j, 1000).forEach((s) => add(s?.domain)); ok = true; } catch (e) { err('joinmastodon' + p + ': ' + e.message); }
+      }
+      if (!ok) throw new Error('joinmastodon: all paths failed');
+    }],
+    ...CONFIG.peerSources.map((h) => [`peers ${h}`, async () => { arr(await getJSON(`https://${h}/api/v1/instance/peers`, 30000, { maxBytes: 40e6, retries: 1 }), CONFIG.maxPeers).filter((x) => typeof x === 'string' && roOnly(x)).forEach((x) => add(x)); }]),
+    ...CONFIG.lemmyPeerSources.map((h) => [`lemmy peers ${h}`, async () => { const j = await lemmyApi(h, '/federated_instances', 20000); arr(j.federated_instances?.linked, 100000).forEach((i) => { if (roOnly(i?.domain)) add(i.domain); }); }]),
+    ...CONFIG.misskeySources.map((h) => [`misskey ${h}`, async () => { for (const x of extractRoHosts(await postJSON(`https://${h}/api/federation/instances`, { host: '.ro', limit: 100 }, 20000, { maxBytes: 10e6 }))) add(x); }]),
+    ...CONFIG.extraLists.map((u) => [`list ${hostOf(u)}`, async () => { for (const x of extractRoHosts(await getJSON(u, 30000, { maxBytes: 60e6, retries: 1 }))) add(x); }]),
+    ['peertube directory', async () => { arr((await getJSON(CONFIG.peerTubeDirectory, 20000)).data, 1000).forEach((i) => add(i?.host, true)); }],
+  ];
+  const nOk = { n: 0 };
+  await pool(sources, 6, async ([name, fn]) => { try { await fn(); nOk.n++; } catch (e) { err('discovery ' + name + ': ' + e.message); } });
 
-  const list = [...cand].slice(0, CONFIG.maxInstances);
-  const instances = (await pool(list, 10, checkInstance)).filter(Boolean).sort((a, b) => (b.users | 0) - (a.users | 0));
+  const check = async (host) => { try { return { ok: true, i: await checkInstance(host) }; } catch (e) { return { ok: false, host, e: e.message }; } };
+  const list = [...cand].slice(0, maxInstances);
+  const checked = (await pool(list, 10, check)).filter(Boolean);
+  const instances = [], newKnown = new Map(known);
+  let failedChecks = 0;
+  for (const r of checked) {
+    if (r.ok) { instances.push(r.i); newKnown.set(r.i.host, { lastSeen: nowIso, fails: 0, software: r.i.software }); }
+    else {
+      failedChecks++;
+      const k = known.get(r.host);
+      if (k) {   // known host that failed this run: keep it (shown as before) until it has failed maxFails runs in a row
+        const fails = k.fails + 1;
+        if (fails >= CONFIG.maxFails) newKnown.delete(r.host); else { newKnown.set(r.host, { ...k, fails }); if (prevInst.has(r.host)) instances.push({ ...prevInst.get(r.host), stale: true, fails }); }
+      }
+      if (failedChecks <= 12) err(`check ${r.host}: ${r.e}`);
+    }
+  }
+  instances.sort((a, b) => num(b.users, 1e9) - num(a.users, 1e9));
 
-  // 2) Romanian posts from every platform we can read
-  const jobs = [];
-  for (const i of instances) jobs.push(...(await jobsFor(i)));
-  for (const h of CONFIG.tagHosts) for (const t of CONFIG.tags)
-    jobs.push(async () => arr(await getJSON(`https://${h}/api/v1/timelines/tag/${t}?limit=40`, 10000)).map((s) => fromMastodon(s, h, 'Mastodon', false)));
-  const res = await pool(jobs, 10, (j) => j());
-  const seen = new Set();
-  const all = res.filter(Boolean).flat().filter((p) => p && !seen.has(p.id) && seen.add(p.id));
+  // 2) posts from every platform we can read
+  const raw = [];
+  const gather = async (insts, extraJobs = []) => {
+    const jobs = [];
+    for (const i of insts) if (!i.stale) jobs.push(...await jobsFor(i));
+    jobs.push(...extraJobs);
+    for (const r of await pool(jobs, 10, (j) => j())) if (r) raw.push(...r.filter(Boolean));
+  };
+  await gather(instances, CONFIG.tagHosts.flatMap((h) => CONFIG.tags.map((t) => async () => arr(await getJSON(`https://${h}/api/v1/timelines/tag/${encodeURIComponent(t)}?limit=40`, 10000), 200).map((s) => fromMastodon(s, h, 'Mastodon')))));
+
+  // 2b) discovery from content: .ro hosts that authored Romanian posts but were not known yet
+  const have = new Set(instances.map((i) => i.host));
+  const extra = [...new Set(raw.filter((p) => p.host.endsWith('.ro') && !have.has(p.host) && detectLang(`${p.title}. ${p.text}`).ro).map((p) => p.host))].slice(0, 20);
+  if (extra.length) {
+    const more = (await pool(extra, 8, check)).filter((r) => r?.ok).map((r) => r.i);
+    for (const i of more) { instances.push(i); newKnown.set(i.host, { lastSeen: nowIso, fails: 0, software: i.software }); }
+    await gather(more);
+  }
 
   // language verification: declared language tags (and .ro domains) are unreliable, so every post is also judged by its own text
+  const seen = new Set();
+  const all = raw.filter((p) => !seen.has(p.id) && seen.add(p.id));
   for (const p of all) p.r = detectLang(`${p.title || ''}. ${p.text || ''}`);
-  const { trusted } = trustedHosts(all, (p) => p.host, (p) => p.r.ro);
-  const keep = (p) => p.declared !== false && acceptRo(p.r, p.declared === true, trusted.has(p.host) || p.host.endsWith('.ro'));
-  const rejected = all.filter((p) => !keep(p)).length;
-  const verified = new Map();
+  // a host earns trust only through content it serves itself (a hostile server cannot vouch for someone else's domain)
+  const own = (p) => p.host === p.via;
+  const { trusted } = trustedHosts(all, (p) => (own(p) ? p.host : ''), (p) => p.r.ro);
+  const keep = (p) => p.declared !== false && acceptRo(p.r, p.declared === true, own(p) && (trusted.has(p.host) || p.host.endsWith('.ro')));
   const ok = all.filter(keep);
-  for (const p of ok) verified.set(p.host, (verified.get(p.host) || 0) + 1);
-  all.length = 0; all.push(...ok);
-  const dupKey = (p) => (p.title + p.text).toLowerCase().replace(/\W+/g, '').slice(0, 80);
-  const seenT = new Set(); const uniq = all.filter((p) => { const k = dupKey(p); if (!k || seenT.has(k)) return false; seenT.add(k); return true; });
-  all.length = 0; all.push(...uniq);
+  const rejected = all.length - ok.length;
+  const verified = new Map();
+  for (const p of ok) if (own(p)) verified.set(p.host, (verified.get(p.host) || 0) + 1);
+  const dupKey = (p) => (p.title + p.text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 80);
+  const seenT = new Set();
+  const uniq = ok.filter((p) => { const k = dupKey(p); if (!k || seenT.has(k)) return false; seenT.add(k); return true; });
 
-  const shown = instances.filter((i) => !/relay/i.test(i.software) && !/relay/.test(i.host.split('.')[0]) && (
-    CONFIG.seeds.includes(i.host) || (verified.get(i.host) || 0) >= (viaDir.has(i.host) && !i.host.endsWith('.ro') ? 3 : 1)
-    || (i.host.endsWith('.ro') && !viaDir.has(i.host) && (i.users | 0) > 0)));
-  for (const i of shown) i.roPosts = verified.get(i.host) || 0;
+  const shown = instances.filter((i) => !/relay/i.test(i.software) && !/^relay/.test(i.host) && (
+    i.stale || CONFIG.seeds.includes(i.host) || (verified.get(i.host) || 0) >= (viaDir.has(i.host) && !i.host.endsWith('.ro') ? 3 : 1)
+    || (i.host.endsWith('.ro') && !viaDir.has(i.host) && num(i.users, 1e9) > 0)));
+  for (const i of shown) { if (!i.stale) i.roPosts = verified.get(i.host) || 0; }
 
-  const byNew = (a, b) => new Date(b.createdAt) - new Date(a.createdAt);
-  const byPop = (a, b) => score(b) - score(a);
-  const newest = pickDiverse(all, CONFIG.newestCount, byNew, CONFIG.perPlatformMin);
+  const byNew = (a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : a.id < b.id ? -1 : 1);
+  const newest = pickDiverse(uniq, CONFIG.newestCount, byNew, CONFIG.perPlatformMin, CONFIG.perAuthor, CONFIG.perHostNewest);
+  normalisePopularity(uniq);
+  const byPop = (a, b) => b.ns - a.ns || byNew(a, b);
   let popular = [], popularDays = CONFIG.popularDays[0];
   for (const d of CONFIG.popularDays) {
     popularDays = d;
-    const pool_ = all.filter((p) => now - new Date(p.createdAt) <= d * 864e5 && score(p) > 0);
-    popular = pickDiverse(pool_, CONFIG.popularCount, byPop, CONFIG.perPlatformMin);
+    popular = pickDiverse(uniq.filter((p) => now - Date.parse(p.createdAt) <= d * 864e5 && score(p) > 0), CONFIG.popularCount, byPop, CONFIG.perPlatformMin, CONFIG.perAuthor, CONFIG.perHostPopular);
     if (popular.length >= 8) break;
   }
   const tc = new Map();
-  for (const p of all) for (const m of new Set((p.text + ' ' + p.title).toLowerCase().match(/#[\p{L}\p{N}_]{3,40}/gu) || [])) tc.set(m.slice(1), (tc.get(m.slice(1)) || 0) + 1);
+  for (const p of uniq) for (const m of new Set((p.text + ' ' + p.title).toLowerCase().match(/#[\p{L}\p{N}_]{3,40}/gu) || [])) tc.set(m.slice(1), (tc.get(m.slice(1)) || 0) + 1);
   const tags = [...tc.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 24);
-  const videos = all.filter((p) => p.platform === 'PeerTube').sort(byNew).slice(0, 12);
-  const postCounts = {};
-  for (const p of all) postCounts[p.platform] = (postCounts[p.platform] || 0) + 1;
-  for (const p of [...newest, ...popular]) { delete p.r; delete p.declared; }
-  const platforms = {};
+  const videos = uniq.filter((p) => p.platform === 'PeerTube').sort(byNew).slice(0, 12);
+  const postCounts = Object.create(null);
+  for (const p of uniq) postCounts[p.platform] = (postCounts[p.platform] || 0) + 1;
+  const strip = (p) => { delete p.r; delete p.declared; delete p.ns; delete p.via; return p; };
+  [...newest, ...popular, ...videos].forEach(strip);
+  const platforms = Object.create(null);
   for (const i of shown) platforms[i.software] = (platforms[i.software] || 0) + 1;
-  return { schema: 2, generatedAt: new Date(now).toISOString(), lang: CONFIG.lang, popularDays, platforms, postCounts, tags, videos, instances: shown, rejected, newest, popular, errors };
+
+  // forget hosts that are not on the list any more only through the fail counter; cap the registry
+  const knownHosts = Object.fromEntries([...newKnown.entries()].sort((a, b) => (b[1].lastSeen < a[1].lastSeen ? -1 : 1)).slice(0, 400));
+  const discovery = { candidates: list.length, checked: checked.length, up: instances.length - instances.filter((i) => i.stale).length, failed: failedChecks, sourcesOk: nOk.n, sources: sources.length, posts: all.length };
+  return { schema: 3, generatedAt: nowIso, lang: CONFIG.lang, popularDays, platforms: { ...platforms }, postCounts: { ...postCounts }, tags, videos, instances: shown, knownHosts, discovery, rejected, newest, popular, errors };
+  } finally { NET.deadline = 0; }
 }

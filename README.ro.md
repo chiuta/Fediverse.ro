@@ -22,6 +22,6 @@ Datele (data.json) sunt refăcute la aproximativ 6 ore de un GitHub Action (.git
 
 ## Licență
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Versiune: 1.3 · Ultima actualizare: 2026-11-30_

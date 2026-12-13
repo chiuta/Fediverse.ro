@@ -22,6 +22,6 @@ The data (data.json) is rebuilt about every 6 hours by a GitHub Action (.github/
 
 ## License
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Version: 1.3 · Last updated: 2026-11-30_

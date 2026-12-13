@@ -22,7 +22,7 @@ Fediverse-ը (federation + universe) անկախ սերվերների համախ�
 
 ## Արտոնագիր
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Տարբերակ՝ 1.3 · Վերջին թարմացում՝ 2026-11-30_
 

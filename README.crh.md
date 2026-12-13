@@ -22,7 +22,7 @@ Malümat (data.json) taqriben her 6 saatte GitHub Action (.github/workflows/dail
 
 ## Lisenziya
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Versiya: 1.3 · Soñki yañartuv: 2026-11-30_
 

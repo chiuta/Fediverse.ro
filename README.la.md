@@ -22,7 +22,7 @@ Data (data.json) circiter omnibus sex horis a GitHub Action (.github/workflows/d
 
 ## Licentia
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Versio: 1.3 · Ultima renovatio: 2026-11-30_
 

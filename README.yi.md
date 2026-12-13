@@ -24,7 +24,7 @@
 
 ## דערלויבעניש
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _ווערסיע: 1.3 · לעצטער אַפּדעיט: 2026-11-30_
 

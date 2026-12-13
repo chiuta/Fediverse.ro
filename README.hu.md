@@ -22,6 +22,6 @@ Az adatokat (data.json) nagyjából 6 óránként újragenerálja egy GitHub Act
 
 ## Licenc
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Verzió: 1.3 · Utolsó frissítés: 2026-11-30_

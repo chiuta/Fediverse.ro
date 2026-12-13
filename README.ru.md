@@ -22,7 +22,7 @@ Fediverse (федерация + вселенная) — это набор нез
 
 ## Лицензия
 
-MIT · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
 
 _Версия: 1.3 · Последнее обновление: 2026-11-30_
 

@@ -19,5 +19,16 @@
    "Accessibility: “Skip to content” link, keyboard navigation, light/dark theme following the system, 27 languages (including right-to-left)",
    "Metadata: canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, manifest and security.txt"
   ]
+ },
+ "tool": "Lighthouse 12.8.2",
+ "scores": {
+  "perf": 75,
+  "a11y": 100,
+  "bp": 93,
+  "seo": 100
+ },
+ "note": {
+  "ro": "emulare mobil, rețea 4G încetinită, server local fără compresie",
+  "en": "mobile emulation, throttled 4G, local server without compression"
  }
 }

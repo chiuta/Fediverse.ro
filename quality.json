@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-18",
+ "measures": {
+  "ro": [
+   "Politică de securitate a conținutului (CSP) strictă: default-src „none”, scripturi și stiluri doar cu hash SHA-256 sau de pe acest domeniu, fără „unsafe-inline”",
+   "Fără cookie-uri, fără urmărire, fără analiză, fără scripturi sau fonturi de la terți",
+   "Referrer: no-referrer; legăturile externe au rel=noopener noreferrer; base-uri, form-action și object-src dezactivate",
+   "Datele venite din Fediverse sunt tratate ca nesigure: normalizate și curățate înainte de afișare, fără HTML din surse externe",
+   "Date reîmprospătate automat la fiecare 6 ore prin GitHub Actions; cereri către servere externe din browser doar dacă datele sunt mai vechi de 48 de ore",
+   "Accesibilitate: link „Sari la conținut”, navigare de la tastatură, temă luminoasă/întunecată după sistem, 27 de limbi (inclusiv scriere de la dreapta la stânga)",
+   "Metadate: canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, manifest și security.txt"
+  ],
+  "en": [
+   "Strict Content Security Policy (CSP): default-src “none”, scripts and styles only via SHA-256 hash or from this domain, no “unsafe-inline”",
+   "No cookies, no tracking, no analytics, no third-party scripts or fonts",
+   "Referrer: no-referrer; external links use rel=noopener noreferrer; base-uri, form-action and object-src disabled",
+   "Data coming from the Fediverse is treated as untrusted: normalised and sanitised before display, no HTML from external sources",
+   "Data refreshed automatically every 6 hours via GitHub Actions; the browser contacts external servers only if the data is older than 48 hours",
+   "Accessibility: “Skip to content” link, keyboard navigation, light/dark theme following the system, 27 languages (including right-to-left)",
+   "Metadata: canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, manifest and security.txt"
+  ]
+ }
+}

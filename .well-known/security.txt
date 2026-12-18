@@ -1,0 +1,4 @@
+Contact: mailto:alexio@trom.tf
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: ro, en
+Canonical: https://fediverse.ro/.well-known/security.txt

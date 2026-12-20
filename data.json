@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generatedAt": "2026-12-20T12:30:30.115Z",
+ "generatedAt": "2026-12-20T21:42:26.894Z",
  "lang": "ro",
  "popularDays": 30,
  "platforms": {
@@ -9,7 +9,7 @@
   "Pleroma": 1
  },
  "postCounts": {
-  "Mastodon": 77
+  "Mastodon": 79
  },
  "tags": [
   [
@@ -49,7 +49,7 @@
    "software": "Mastodon",
    "family": "mastodon",
    "version": "4.7.8",
-   "users": 53,
+   "users": 56,
    "signup": "approval",
    "up": true,
    "url": "https://social.5th.ro/",
@@ -77,7 +77,7 @@
    "signup": "approval",
    "up": true,
    "url": "https://mstdn.ro/",
-   "roPosts": 22
+   "roPosts": 24
   },
   {
    "host": "calendar.layerze.ro",
@@ -154,628 +154,682 @@
  ],
  "knownHosts": {
   "mstdn.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mastodon.proquality.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "social.edist.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mstdn.ikebuku.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "member.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "calendar.layerze.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Gancio"
   },
   "lemmy.minecloud.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Lemmy"
   },
   "friendica.minecloud.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Friendica"
   },
   "pleroma.minecloud.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Pleroma"
   },
   "mastodon.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "infosec.exchange": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mstdn.jp": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mstdn.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "hachyderm.io": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "piaille.fr": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "social.vivaldi.net": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mastodon.world": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "troet.cafe": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mastodon.uno": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mastodon.gamedev.place": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mathstodon.xyz": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "social.tchncs.de": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "occm.cc": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "norden.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "kolektiva.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "o3o.ca": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "tech.lgbt": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "defcon.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mstdn.party": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mastodonapp.uk": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "universeodon.com": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "organica.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "mstdn.ca": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "epsilon.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "sueden.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "masto.es": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.scot": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sfba.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "pouet.chapril.org": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "nrw.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.sdf.org": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "det.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "hessen.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ohai.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.ie": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodontech.de": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ruhr.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "livellosegreto.it": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "indieweb.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "cyberplace.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "muenchen.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "fediscience.org": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.cologne": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.au": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.anoxinon.de": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ioc.exchange": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodont.cat": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "toot.wales": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ruby.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sunny.garden": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "flipboard.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "m.otter.homes": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "dresden.network": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mindly.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "uri.life": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.ml": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "phpc.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mstdn.plus": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodontti.fi": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.de": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "c7.io": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "masto.nu": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "furry.engineer": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "freiburg.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "noc.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.com.pl": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "bark.lgbt": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "bonn.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "tooting.ch": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.me.uk": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "blorbo.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mementomori.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "gaygeek.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mapstodon.space": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "toot.io": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "discuss.systems": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "rheinneckar.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.sciences.re": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ursal.zone": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "wien.rocks": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "rivals.space": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "cupoftea.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "masto.pt": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "sakurajima.moe": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "snabelen.no": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "wehavecookies.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "tilde.zone": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "woof.tech": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "retro.pizza": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.roadfm.fr": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "shelter.moe": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "en.osm.town": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "glasgow.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.berlin": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.5th.ro": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "social.hodos.ro": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon-belgium.be": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "fairy.id": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "ieji.de": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.nl": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "nerdculture.de": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "mastodon.eus": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "activitypub.ro": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Pleroma"
+  },
+  "metalhead.club": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
+   "fails": 0,
+   "software": "Mastodon"
+  },
+  "rollenspiel.social": {
+   "lastSeen": "2026-12-20T21:42:26.894Z",
    "fails": 0,
    "software": "Mastodon"
   },
   "tkz.one": {
    "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "masto.es": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.scot": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "sfba.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "pouet.chapril.org": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "nrw.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.sdf.org": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "det.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "hessen.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "ohai.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.ie": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodontech.de": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "ruhr.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "livellosegreto.it": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
+   "fails": 1,
    "software": "Mastodon"
   },
   "mastodon.nu": {
    "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
+   "fails": 1,
    "software": "Mastodon"
   },
   "mast.lat": {
    "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "indieweb.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "cyberplace.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "muenchen.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "fediscience.org": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "social.cologne": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.au": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "social.anoxinon.de": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "ioc.exchange": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodont.cat": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "toot.wales": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "ruby.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "sunny.garden": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "flipboard.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "m.otter.homes": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "dresden.network": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mindly.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "uri.life": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.ml": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "phpc.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mstdn.plus": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodontti.fi": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.de": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "c7.io": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "masto.nu": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "furry.engineer": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "freiburg.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "noc.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.com.pl": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "bark.lgbt": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "bonn.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "tooting.ch": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.me.uk": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "blorbo.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mementomori.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "gaygeek.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mapstodon.space": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "toot.io": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "discuss.systems": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "rheinneckar.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "social.sciences.re": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "ursal.zone": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "wien.rocks": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "rivals.space": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "cupoftea.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "masto.pt": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "sakurajima.moe": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "snabelen.no": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "wehavecookies.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "tilde.zone": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "woof.tech": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "retro.pizza": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "social.roadfm.fr": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "shelter.moe": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "en.osm.town": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "glasgow.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.berlin": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "social.5th.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "social.hodos.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon-belgium.be": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "fairy.id": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "ieji.de": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.nl": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "nerdculture.de": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "mastodon.eus": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "activitypub.ro": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Pleroma"
-  },
-  "metalhead.club": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
-   "software": "Mastodon"
-  },
-  "rollenspiel.social": {
-   "lastSeen": "2026-12-20T12:30:30.115Z",
-   "fails": 0,
+   "fails": 1,
    "software": "Mastodon"
   }
  },
  "discovery": {
   "candidates": 120,
   "checked": 120,
-  "up": 118,
-  "failed": 2,
+  "up": 115,
+  "failed": 5,
   "sourcesOk": 11,
   "sources": 14,
-  "posts": 3256
+  "posts": 3255
  },
- "rejected": 3174,
+ "rejected": 3171,
  "newest": [
   {
-   "id": "https://misskey.io/notes/auze3wu3wwn24hm0",
+   "id": "https://misskey.io/notes/auzxv97de2bn0all",
    "platform": "Mastodon",
-   "url": "https://misskey.io/notes/auze3wu3wwn24hm0",
-   "createdAt": "2026-12-20T12:32:04.347Z",
+   "url": "https://misskey.io/notes/auzxv97de2bn0all",
+   "createdAt": "2026-12-20T21:45:12.793Z",
    "title": "",
-   "text": ":kakkexe_ii:久保田をいただき、\n踊ってる:blobcatrainbow::blobcatrainbow::blobcatrainbow:",
+   "text": ":kamina_face::blob_panic::uwa_xtu:\n\nRE: https://misskey.io/notes/auzxu63te2bn0ahy",
    "author": {
-    "name": "わくさん🤿12/20チャイティー会",
-    "acct": "wakusan0812@misskey.io",
-    "avatar": "https://img.mstdn.jp/cache/accounts/avatars/113/005/336/007/374/842/original/21e060adaeee8324.png",
-    "url": "https://misskey.io/@wakusan0812"
+    "name": ":kamina_face::nenganno:バスタオル:wo_teniiretazo_i:",
+    "acct": "heavy_armor_@misskey.io",
+    "avatar": "https://img.mstdn.jp/cache/accounts/avatars/109/991/333/930/865/315/original/b4f346e328720a18.webp",
+    "url": "https://misskey.io/@heavy_armor_"
    },
    "favs": 0,
    "boosts": 0,
    "replies": 0,
    "host": "misskey.io",
-   "image": {
-    "url": "https://img.mstdn.jp/cache/media_attachments/files/117/818/649/783/955/419/small/28fdcf7bff8ad7d2.webp",
-    "alt": ""
-   }
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117820667613412153",
+   "platform": "Mastodon",
+   "url": "https://mstdn.ro/@zuzizuzi/117820667613412153",
+   "createdAt": "2026-12-20T21:05:14.316Z",
+   "title": "",
+   "text": "6 rețete pentru supă de ciuperci - citeste Supa de ciuperci este unul dintre cele mai apreciate preparate datorită gustului său bogat, aromei plăcute … Read more - vezi detalii https://stiride.top/6-retete-pentru-supa-de-ciuperci/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mstdn.ro",
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117820655917227537",
+   "platform": "Mastodon",
+   "url": "https://mstdn.ro/@zuzizuzi/117820655917227537",
+   "createdAt": "2026-12-20T21:02:15.848Z",
+   "title": "",
+   "text": "Cum să facem supă cremă de ciuperci - citeste Supa cremă de ciuperci este un preparat delicios, hrănitor și ușor de pregătit, potrivit pentru orice … Read more - vezi detalii https://stiride.top/cum-sa-facem-supa-crema-de-ciuperci/",
+   "author": {
+    "name": "Mr Zuzi",
+    "acct": "zuzizuzi@mstdn.ro",
+    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
+    "url": "https://mstdn.ro/@zuzizuzi"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mstdn.ro",
+   "image": null
+  },
+  {
+   "id": "https://mstdn.ro/users/MF_M/statuses/117818708322915281",
+   "platform": "Mastodon",
+   "url": "https://mstdn.ro/@MF_M/117818708322915281",
+   "createdAt": "2026-12-20T12:46:57.917Z",
+   "title": "",
+   "text": "https://www.facebook.com/reel/1149650584341750/?mibextid=rS40aB7S9Ucbxw6v",
+   "author": {
+    "name": "Mădălin",
+    "acct": "MF_M@mstdn.ro",
+    "avatar": "https://mstdn.ro/avatars/original/missing.png",
+    "url": "https://mstdn.ro/@MF_M"
+   },
+   "favs": 0,
+   "boosts": 0,
+   "replies": 0,
+   "host": "mstdn.ro",
+   "image": null
   },
   {
    "id": "https://mastodon.social/ap/users/117811904771912054/statuses/117817401725504973",
@@ -797,47 +851,6 @@
    "image": {
     "url": "https://files.mastodon.online/cache/media_attachments/files/117/817/402/026/627/824/small/1440a7e1997b4176.jpeg",
     "alt": "Grafic SiteConform: aproape jumătate dintre bannere nu au „Refuz” pe primul ecran. 45% fără buton „Refuz”, 55% cu „Refuz”, din 1.680 de bannere citite automat. Legea 219/2026: refuzul trebuie să fie l"
-   }
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117815573598298248",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117815573598298248",
-   "createdAt": "2026-12-19T23:29:45.815Z",
-   "title": "",
-   "text": "Banii la comun sau separat? Cum împărțiți cheltuielile în cuplu când aveți venituri diferite - citeste Gestionarea banilor în cuplu poate deveni o provocare, mai ales atunci când partenerii au venituri diferite. … Read more - vezi detalii https://stiride.top/banii-la-comun-sau-separat-cum-impartiti-cheltuielile-in-cuplu-cand-aveti-venituri-diferite/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "host": "mstdn.ro",
-   "image": null
-  },
-  {
-   "id": "https://mstdn.ro/users/zuzizuzi/statuses/117815558523476797",
-   "platform": "Mastodon",
-   "url": "https://mstdn.ro/@zuzizuzi/117815558523476797",
-   "createdAt": "2026-12-19T23:25:55.791Z",
-   "title": "",
-   "text": "Criterii pe care trebuie să le avem în vedere pentru alegerea unui antrenor personal - citeste Alegerea unui antrenor personal reprezintă o decizie importantă pentru oricine își dorește să își îmbunătățească forma … Read more - vezi detalii http://stiride.top/criterii-pe-care-trebuie-sa-le-avem-in-vedere-pentru-alegerea-unui-antrenor-personal/",
-   "author": {
-    "name": "Mr Zuzi",
-    "acct": "zuzizuzi@mstdn.ro",
-    "avatar": "https://mstdn.ro/system/accounts/avatars/109/360/202/913/113/104/original/aa38f6c42a889d07.jpg",
-    "url": "https://mstdn.ro/@zuzizuzi"
-   },
-   "favs": 0,
-   "boosts": 0,
-   "replies": 0,
-   "host": "mstdn.ro",
-   "image": {
-    "url": "https://mstdn.ro/system/media_attachments/files/117/815/558/510/534/908/small/f0db8834f427d38a.jpg",
-    "alt": "sala de fitness sport miscare antrenament"
    }
   },
   {
@@ -1029,6 +1042,9 @@
   "discovery misskey misskey.potp.ro: 502 https://misskey.potp.ro/api/federation/instances",
   "discovery lemmy peers feddit.ro: fetch failed",
   "check feddit.ro: The operation was aborted due to timeout",
+  "check tkz.one: The operation was aborted due to timeout",
+  "check mastodon.nu: 504 https://mastodon.nu/nodeinfo/2.0.json",
+  "check mast.lat: The operation was aborted due to timeout",
   "check misskey.potp.ro: 502 https://misskey.potp.ro/nodeinfo/2.0.json"
  ]
 }

@@ -374,6 +374,11 @@ function render() {
   rankOf = new Map([...data.posts].sort((a, b) => b.score - a.score).map((p, i) => [p, i + 1]));
   $('sort').onchange = () => { store('sort', $('sort').value); page = 0; render(); };
   $('q').oninput = () => { page = 0; render(); };
+  // uneltele rar folosite stau într-un singur meniu, ca bara să rămână scurtă
+  const panel = el('div', { className: 'panel' }), more = el('details', { className: 'morebox' }, el('summary', { textContent: '⋯', ariaLabel: '⋯' }), panel);
+  document.querySelector('.tools').append(more);
+  panel.append(...document.querySelectorAll('.tools > #translate, .tools > select[aria-label]:not(#sort), .tools > .listen, .tools > .mine, .tools > .mute, .tools > #view'));
+  document.addEventListener('click', (e) => { if (more.open && e.target.isConnected && !more.contains(e.target)) more.open = false; });
   render();
   if (newsPage) newspaper();
 })();

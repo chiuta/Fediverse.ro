@@ -69,4 +69,4 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 .layout:not(:has(#feed article)),body:not(:has(#feed article))>:is(#cats,footer){animation:late 0s 5s backwards}
 @keyframes late{from{visibility:hidden}}
 .bar{min-height:3.2rem}.mast{min-height:7rem}
-#videos{max-height:250vh;overflow-y:auto;overscroll-behavior:auto}.cat{font-size:.72rem;font-weight:400;color:var(--mute)}
+.cat{font-size:.72rem;font-weight:400;color:var(--mute)}

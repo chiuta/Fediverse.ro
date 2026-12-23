@@ -50,9 +50,48 @@ const save = (p) => el('button', { type: 'button', className: 'star', textConten
   onclick: () => { saved = isSaved(p) ? saved.filter((x) => x.url !== p.url) : [p, ...saved].slice(0, 200); store('saved', JSON.stringify(saved)); render(); } });
 const meta = (p) => el('div', { className: 'meta' }, el('time', { dateTime: p.date, title: new Date(p.date).toLocaleString(code), textContent: ago(p.date) }),
   el('span', { textContent: [p.author, p.server].filter(Boolean).join(' · ') }));
+// traducere în limba aleasă, cu traducătorul din browser (pe dispozitiv: textul nu pleacă nicăieri)
+const canTranslate = 'Translator' in self;
+const [trT, origT, autoT, noTrT] = ({ ro: ['Traducere', 'texte originale', 'Tradus automat', 'Traducerea în pagină merge doar în Chrome sau Edge pe calculator. Aici folosește „Traducere pagină” din meniul browserului.'],
+  de: ['Übersetzung', 'Originaltexte', 'Automatisch übersetzt', 'Die Übersetzung auf der Seite funktioniert nur in Chrome oder Edge am Computer. Nutze hier die Übersetzungsfunktion des Browsers.'],
+  fr: ['Traduction', 'textes originaux', 'Traduit automatiquement', 'La traduction intégrée ne fonctionne que dans Chrome ou Edge sur ordinateur. Utilisez ici la traduction de votre navigateur.'],
+  es: ['Traducción', 'textos originales', 'Traducido automáticamente', 'La traducción integrada solo funciona en Chrome o Edge de escritorio. Aquí usa la traducción del navegador.'],
+  it: ['Traduzione', 'testi originali', 'Tradotto automaticamente', 'La traduzione integrata funziona solo in Chrome o Edge su computer. Qui usa la traduzione del browser.'] })[code]
+  || ['Translation', 'original texts', 'Machine translated', 'In-page translation only works in desktop Chrome or Edge. Here, use your browser’s “Translate page”.'];
+let target = canTranslate ? store('translate') || '' : '';
+const engines = new Map(), done = new Map();
+const engine = (from, to) => {
+  const k = `${from}>${to}`;
+  if (!engines.has(k)) {
+    const e = Translator.create({ sourceLanguage: from, targetLanguage: to });
+    e.catch(() => engines.delete(k)); // fără model sau fără clic: se reîncearcă la următoarea afișare
+    engines.set(k, e);
+  }
+  return engines.get(k);
+};
+let run = 0;
+async function translate() {
+  const mine = ++run, to = target;
+  if (!to) return;
+  for (const box of document.querySelectorAll('[data-from]')) {
+    const from = box.dataset.from === 'nb' ? 'no' : box.dataset.from;
+    if (from === to) continue;
+    for (const n of box.querySelectorAll('.tx')) {
+      const original = n.textContent, k = `${to}|${original}`;
+      try {
+        if (!done.has(k)) done.set(k, await (await engine(from, to)).translate(original));
+      } catch { continue; }
+      if (mine !== run) return; // pagina s-a schimbat între timp
+      n.textContent = done.get(k); n.title = original; n.lang = to; box.classList.add('translated');
+    }
+  }
+}
+const tx = (node) => (node.classList.add('tx'), node);
 const card = (p) => el('article', {}, p.image && el('a', { href: p.url, className: 'cover', target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, img(p.image)),
-  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), save(p)), meta(p), el('h3', {}, link(p, head(p))),
-    p.title && p.text && el('p', { textContent: p.text }), reason(p), report(p)));
+  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), save(p)), meta(p),
+    el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))), p.title && p.text && tx(el('p', { textContent: p.text }))), reason(p), report(p)));
+// cardul cu limba textului, pentru traducere
+const from = (p, node) => { if (p.lang) node.dataset.from = p.lang; return node; };
 // 1 … 4 5 6 … 20
 const pager = (pages) => {
   const show = [...new Set([0, page - 1, page, page + 1, pages - 1])].filter((i) => i >= 0 && i < pages).sort((a, b) => a - b);
@@ -71,9 +110,11 @@ function render() {
   $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), report(p))));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
-  $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map(card));
+  $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));
   if (!found.length) $('feed').append(el('p', { textContent: none }));
   $('pages').replaceChildren(...(pages > 1 ? pager(pages) : []));
+  for (const box of document.querySelectorAll('.translated')) box.classList.remove('translated');
+  translate();
   // filtrele rămân în adresă, ca să poată fi trimise
   history.replaceState(null, '', location.pathname + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));
   for (const b of $('nav').children) b.ariaPressed = String(b.value === platform);
@@ -92,6 +133,17 @@ function render() {
   document.querySelector('footer').append(el('p', {}, el('a', { href: `${base}cum-alegem.html`, target: '_blank', rel: 'noopener', textContent: howT })));
   $('langs').replaceChildren(el('a', { href: base || './', textContent: allLangs, ariaCurrent: main ? 'page' : 'false' }),
     ...data.langs.map((c) => el('a', { href: `${base}${c}/`, textContent: name(c), lang: c, ariaCurrent: !main && c === code ? 'page' : 'false' })));
+  const sel = el('select', { id: 'translate', ariaLabel: trT }, new Option(`${trT}: ${origT}`, ''),
+    ...[...new Set([code, ...data.langs])].map((c) => new Option(`${trT}: ${name(c)}`, c === 'nb' ? 'no' : c)));
+  sel.value = target;
+  sel.onchange = () => {
+    if (!canTranslate) { sel.value = ''; $('rules').textContent = noTrT; return; }
+    target = sel.value; store('translate', target);
+    // modelele se descarcă doar în urma unui clic: se cer acum pentru limbile de pe pagină
+    for (const f of new Set([...document.querySelectorAll('[data-from]')].map((b) => b.dataset.from))) if (target && f !== target) engine(f === 'nb' ? 'no' : f, target).catch(() => {});
+    render();
+  };
+  $('sort').after(sel);
   const tags = [...count(data.posts.flatMap((p) => p.tags || []))].sort((a, b) => b[1] - a[1]).slice(0, 24);
   const max = tags[0]?.[1] || 1;
   $('tags').replaceChildren(...tags.sort((a, b) => a[0].localeCompare(b[0])).map(([t, n]) => {

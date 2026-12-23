@@ -51,3 +51,4 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .report{display:inline-block;margin-top:.5rem;font-size:.78rem;font-weight:400;color:var(--mute);padding:.3rem 0}
 .doc{max-width:46rem;margin:0 auto;padding:1.5rem 1rem;line-height:1.6}
+.translated .words::after{content:"🌐";font-size:.75rem;opacity:.7}

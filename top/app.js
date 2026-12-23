@@ -4,11 +4,11 @@ const el = (t, props = {}, ...kids) => { const e = Object.assign(document.create
 const link = (p, text) => el('a', { href: p.url, textContent: text, rel: 'noopener noreferrer nofollow', target: '_blank' });
 const img = (src) => src && el('img', { src, alt: '', loading: 'lazy' });
 const code = document.documentElement.lang, main = !location.pathname.replace(/index\.html$/, '').endsWith(`/top/${code}/`);
-const [tagline, theme, updated, skip, search, all, videosT, loading, none, unavailable, platformsT, platformT, serversT, activeT, statsT, imageT, allLangs] = (I18N[code] || I18N.en).split('|');
+const [tagline, theme, updated, skip, search, all, videosT, loading, none, unavailable, platformsT, platformT, serversT, activeT, statsT, imageT, allLangs] = (I18N[code] || Object.values(I18N)[0]).split('|');
 for (const [id, t] of [['tagline', tagline], ['theme', theme], ['vh', videosT], ['sum', platformsT], ['statsLabel', statsT]]) $(id).textContent = t;
 document.querySelector('.skip').textContent = skip; $('q').placeholder = search; $('q').ariaLabel = search; $('feed').firstElementChild.textContent = loading;
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
-const [likesT, sharesT, repliesT, viewsT, scoreT, sortT, newestT, hourT, inTopT, noDataT, rulesT] = (I18N2[code] || I18N2.en).split('|');
+const [likesT, sharesT, repliesT, viewsT, scoreT, sortT, newestT, hourT, inTopT, noDataT, rulesT] = (I18N2[code] || Object.values(I18N2)[0]).split('|');
 $('rules').textContent = rulesT; $('sortLabel').textContent = sortT;
 const perHour = (p) => p.score / Math.max((Date.parse(data.generatedAt) - Date.parse(p.date)) / 36e5, 1);
 const SORTS = { score: [scoreT, (p) => p.score], date: [newestT, (p) => Date.parse(p.date)], hour: [hourT, perHour],

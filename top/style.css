@@ -68,3 +68,4 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 /* ascuns cât se încarcă (apare oricum după 5 s): elementele invizibile nu produc salturi */
 .layout:not(:has(#feed article)),body:not(:has(#feed article))>:is(#cats,footer){animation:late 0s 5s backwards}
 @keyframes late{from{visibility:hidden}}
+.bar{min-height:3.2rem}.mast{min-height:7rem}

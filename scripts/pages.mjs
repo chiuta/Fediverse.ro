@@ -1,5 +1,6 @@
 // Generează top/<limbă>/index.html din top/index.html și stabilește limba fiecărei postări.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { detectLang } from '../feed.mjs';
 
 const KNOWN = new Set('ca cs de en eo es fr hu it la nl pl pt ro sq tr'.split(' '));
@@ -26,7 +27,7 @@ export async function writePages(langs) {
     await writeFile(new URL('index.html', dir), tpl
       .replace('<html lang="ro">', `<html lang="${l}"${['ar', 'fa', 'he', 'ur'].includes(l) ? ' dir="rtl"' : ''}>`)
       .replace('<title>Top Fediverse', `<title>Top Fediverse (${new Intl.DisplayNames([l], { type: 'language' }).of(l)})`)
-      .replace('href="style.css"', 'href="../style.css"').replace('src="i18n.js"', 'src="../i18n.js"').replace('src="i18n2.js"', 'src="../i18n2.js"').replace('src="app.js"', 'src="../app.js"')
+      .replace('href="style.css"', 'href="../style.css"').replace('src="i18n/ro.js"', `src="../i18n/${existsSync(new URL(`../top/i18n/${l}.js`, import.meta.url)) ? l : 'en'}.js"`).replace('src="app.js"', 'src="../app.js"')
       .replace('href="../apple-touch-icon.png"', 'href="../../apple-touch-icon.png"').replace('href="../">Fediverse.ro', 'href="../../">Fediverse.ro'));
   }
 }

@@ -98,6 +98,28 @@ const pager = (pages) => {
   return show.flatMap((i, k) => [k && i - show[k - 1] > 1 ? el('span', { textContent: '…' }) : null,
     el('button', { type: 'button', textContent: i + 1, ariaPressed: String(i === page), onclick: () => { page = i; render(); scrollTo(0, 0); } })]).filter(Boolean);
 };
+// zona video de sus: unul mare și o listă din care alegi (fără derulare automată)
+const [featT, popT, newT, addT] = ({ ro: ['Video recomandate', 'Populare', 'Noi', 'Propune un video'], de: ['Empfohlene Videos', 'Beliebt', 'Neu', 'Video vorschlagen'],
+  fr: ['Vidéos à la une', 'Populaires', 'Récentes', 'Proposer une vidéo'], es: ['Vídeos destacados', 'Populares', 'Nuevos', 'Proponer un vídeo'],
+  it: ['Video in evidenza', 'Popolari', 'Nuovi', 'Proponi un video'] })[code] || ['Featured videos', 'Popular', 'New', 'Suggest a video'];
+let featSort = 'score', featUrl = '';
+function featured(show) {
+  let box = $('featured');
+  if (!box) { box = el('section', { id: 'featured', ariaLabel: featT }); $('feed').before(box); }
+  const key = SORTS[featSort][1];
+  const list = data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => key(b) - key(a)).slice(0, 5);
+  box.hidden = !show || !list.length;
+  if (box.hidden) return;
+  const cur = list.find((p) => p.url === featUrl) || list[0];
+  const tab = (k, text) => el('button', { type: 'button', textContent: text, ariaPressed: String(featSort === k), onclick: () => { featSort = k; featUrl = ''; featured(true); translate(); } });
+  box.replaceChildren(
+    el('div', { className: 'fhead' }, el('h2', { textContent: featT }), tab('score', popT), tab('date', newT),
+      el('a', { textContent: `＋ ${addT}`, href: `mailto:alexio@trom.tf?subject=${encodeURIComponent('Video pentru Fediverse.ro')}` })),
+    from(cur, el('div', { className: 'fmain' }, el('a', { href: cur.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(cur) }, img(cur.image)),
+      el('div', { className: 'words', lang: cur.lang || code }, el('h3', {}, tx(link(cur, head(cur))))), meta(cur), report(cur))),
+    el('div', { className: 'flist' }, ...list.map((p) => el('button', { type: 'button', ariaPressed: String(p === cur), title: head(p), ariaLabel: head(p),
+      onclick: () => { featUrl = p.url; featured(true); translate(); } }, img(p.image)))));
+}
 function render() {
   const q = $('q').value.trim().toLowerCase();
   const onlySaved = $('saved').ariaPressed === 'true';
@@ -114,6 +136,7 @@ function render() {
   if (!found.length) $('feed').append(el('p', { textContent: none }));
   $('pages').replaceChildren(...(pages > 1 ? pager(pages) : []));
   for (const box of document.querySelectorAll('.translated')) box.classList.remove('translated');
+  featured(!platform || platform === 'PeerTube' ? !q && !onlySaved && !page : false);
   translate();
   // filtrele rămân în adresă, ca să poată fi trimise
   history.replaceState(null, '', location.pathname + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));

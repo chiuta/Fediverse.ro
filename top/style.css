@@ -52,3 +52,10 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 .report{display:inline-block;margin-top:.5rem;font-size:.78rem;font-weight:400;color:var(--mute);padding:.3rem 0}
 .doc{max-width:46rem;margin:0 auto;padding:1.5rem 1rem;line-height:1.6}
 .translated .words::after{content:"🌐";font-size:.75rem;opacity:.7}
+#featured{margin-bottom:1.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.fhead{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}.fhead h2{margin:0;margin-inline-end:auto;font-size:1.2rem}
+.fhead button,.fhead a{min-height:36px;padding:.3rem .8rem}.fhead button[aria-pressed=true]{background:var(--acc);color:#fff}
+.fmain img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.flist{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.8rem}
+.flist button{padding:0;border:3px solid transparent;border-radius:8px;background:none;cursor:pointer}.flist button[aria-pressed=true]{border-color:var(--acc)}
+.flist img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}

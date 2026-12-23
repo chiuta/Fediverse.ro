@@ -20,7 +20,7 @@ const why = (p) => {
   const [l = 0, s = 0, r = 0, v = 0] = p.m || [];
   if (!p.score) return `${inTopT}: ${noDataT}`;
   const parts = v ? [`${v} ${viewsT}`, `5×${l} ${likesT}`] : [`${l} ${likesT}`, s && `2×${s} ${sharesT}`, `${r} ${repliesT}`];
-  return `${inTopT} #${rankOf.get(p)} · ${scoreT} ${p.score} = ${parts.filter(Boolean).join(' + ')} · ${Math.round(perHour(p) * 10) / 10} ${hourT}`;
+  return `${inTopT} ${rankOf.has(p) ? `#${rankOf.get(p)} · ` : ''}${scoreT} ${p.score} = ${parts.filter(Boolean).join(' + ')} · ${Math.round(perHour(p) * 10) / 10} ${hourT}`;
 };
 const reason = (p) => el('div', { className: 'why', textContent: why(p) });
 let data, platform = '', page = 0;
@@ -30,22 +30,46 @@ $('theme').onclick = () => {
   d.dataset.theme = dark ? 'light' : 'dark'; store('theme', d.dataset.theme);
 };
 const head = (p) => p.title || (p.text.length > 90 ? p.text.slice(0, 90) + '…' : p.text) || imageT;
-const meta = (p) => el('div', { className: 'meta', textContent: [p.platform, p.author, p.server, new Date(p.date).toLocaleDateString(code)].filter(Boolean).join(' · ') });
+const [savedT, compactT] = ({ ro: ['Salvate', 'Vizualizare compactă'], de: ['Gespeichert', 'Kompakte Ansicht'], fr: ['Enregistrés', 'Vue compacte'], es: ['Guardados', 'Vista compacta'], it: ['Salvati', 'Vista compatta'], pt: ['Guardados', 'Vista compacta'], ja: ['保存済み', 'コンパクト表示'], zh: ['已收藏', '紧凑视图'], ko: ['저장됨', '간단히 보기'] })[code] || ['Saved', 'Compact view'];
+let saved = [];
+try { saved = JSON.parse(store('saved') || '[]').filter((p) => p && /^https:/.test(p.url)).slice(0, 200); } catch {}
+const isSaved = (p) => saved.some((x) => x.url === p.url);
+const ago = (d) => {
+  const m = (Date.parse(d) - Date.now()) / 6e4, f = new Intl.RelativeTimeFormat(code, { numeric: 'auto' });
+  return m > -60 ? f.format(Math.round(m), 'minute') : m > -1440 ? f.format(Math.round(m / 60), 'hour') : f.format(Math.round(m / 1440), 'day');
+};
+const badge = (p) => el('button', { type: 'button', className: `badge b-${p.platform.toLowerCase().replace(/[^a-z]/g, '')}`, textContent: p.platform,
+  onclick: () => { platform = p.platform; page = 0; render(); scrollTo(0, 0); } });
+const save = (p) => el('button', { type: 'button', className: 'star', textContent: isSaved(p) ? '★' : '☆', title: savedT, ariaLabel: savedT, ariaPressed: String(isSaved(p)),
+  onclick: () => { saved = isSaved(p) ? saved.filter((x) => x.url !== p.url) : [p, ...saved].slice(0, 200); store('saved', JSON.stringify(saved)); render(); } });
+const meta = (p) => el('div', { className: 'meta' }, el('time', { dateTime: p.date, title: new Date(p.date).toLocaleString(code), textContent: ago(p.date) }),
+  el('span', { textContent: [p.author, p.server].filter(Boolean).join(' · ') }));
+const card = (p) => el('article', {}, p.image && el('a', { href: p.url, className: 'cover', target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, img(p.image)),
+  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), save(p)), meta(p), el('h3', {}, link(p, head(p))),
+    p.title && p.text && el('p', { textContent: p.text }), reason(p)));
+// 1 … 4 5 6 … 20
+const pager = (pages) => {
+  const show = [...new Set([0, page - 1, page, page + 1, pages - 1])].filter((i) => i >= 0 && i < pages).sort((a, b) => a - b);
+  return show.flatMap((i, k) => [k && i - show[k - 1] > 1 ? el('span', { textContent: '…' }) : null,
+    el('button', { type: 'button', textContent: i + 1, ariaPressed: String(i === page), onclick: () => { page = i; render(); scrollTo(0, 0); } })]).filter(Boolean);
+};
 function render() {
   const q = $('q').value.trim().toLowerCase();
-  const found = data.posts.filter((p) => (!platform || p.platform === platform) && (!q || `${p.title} ${p.text} ${p.author} ${p.tags.join(' ')}`.toLowerCase().includes(q)));
+  const onlySaved = $('saved').ariaPressed === 'true';
+  const found = (onlySaved ? [...saved] : data.posts).filter((p) => (!platform || p.platform === platform)
+    && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
   found.sort((a, b) => key(b) - key(a));
-  const videos = found.filter((p) => p.video && p.image).slice(0, 8);
-  $('videoBox').hidden = !videos.length || page > 0;
-  $('videos').replaceChildren(...videos.map((p) => el('div', {}, img(p.image), link(p, head(p)), meta(p), reason(p))));
+  const videos = data.posts.filter((p) => p.video && p.image && (!platform || p.platform === platform)).sort((a, b) => b.score - a.score).slice(0, 8);
+  $('videoBox').hidden = !videos.length;
+  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p))));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
-  $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => el('article', {}, el('div', {},
-    meta(p), el('h3', {}, link(p, head(p))), p.title && p.text && el('p', { textContent: p.text }), reason(p)), img(p.image))));
+  $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map(card));
   if (!found.length) $('feed').append(el('p', { textContent: none }));
-  $('pages').replaceChildren(...Array.from({ length: pages > 1 ? pages : 0 }, (_, i) =>
-    el('button', { textContent: i + 1, ariaPressed: String(i === page), onclick: () => { page = i; render(); scrollTo(0, 0); } })));
+  $('pages').replaceChildren(...(pages > 1 ? pager(pages) : []));
+  // filtrele rămân în adresă, ca să poată fi trimise
+  history.replaceState(null, '', location.pathname + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));
   for (const b of $('nav').children) b.ariaPressed = String(b.value === platform);
 }
 (async () => {
@@ -60,8 +84,26 @@ function render() {
   const base = main ? '' : '../';
   $('langs').replaceChildren(el('a', { href: base || './', textContent: allLangs, ariaCurrent: main ? 'page' : 'false' }),
     ...data.langs.map((c) => el('a', { href: `${base}${c}/`, textContent: name(c), lang: c, ariaCurrent: !main && c === code ? 'page' : 'false' })));
-  $('tags').replaceChildren(...[...count(data.posts.flatMap((p) => p.tags))].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([t]) =>
-    el('button', { textContent: '#' + t, onclick: () => { $('q').value = t; page = 0; render(); } })));
+  const tags = [...count(data.posts.flatMap((p) => p.tags || []))].sort((a, b) => b[1] - a[1]).slice(0, 24);
+  const max = tags[0]?.[1] || 1;
+  $('tags').replaceChildren(...tags.sort((a, b) => a[0].localeCompare(b[0])).map(([t, n]) => {
+    const b = el('button', { type: 'button', textContent: t, title: String(n), onclick: () => { $('q').value = t; page = 0; render(); } });
+    b.style.fontSize = `${0.75 + 0.55 * (n / max)}rem`; return b;
+  }));
+  $('tags').parentElement.hidden = !tags.length;
+  $('cats').replaceChildren(...[...platforms].sort((a, b) => b[1] - a[1]).map(([k, n]) => el('button', { type: 'button', className: `b-${k.toLowerCase()}`,
+    onclick: () => { platform = k; page = 0; render(); scrollTo(0, 0); } }, el('small', { textContent: String(n) }), el('strong', { textContent: k }))));
+  $('langNow').textContent = '🌐 ' + (main ? allLangs : name(code));
+  $('today').textContent = new Date().toLocaleDateString(code, { day: 'numeric', month: 'long', year: 'numeric' });
+  const compact = (on) => { document.body.classList.toggle('compact', on); $('view').ariaPressed = String(on); };
+  compact(store('compact') === '1');
+  $('view').title = $('view').ariaLabel = compactT; $('saved').title = $('saved').ariaLabel = savedT;
+  $('view').onclick = () => { const on = $('view').ariaPressed !== 'true'; store('compact', on ? '1' : ''); compact(on); };
+  $('saved').onclick = () => { $('saved').ariaPressed = String($('saved').ariaPressed !== 'true'); page = 0; render(); };
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (platforms.has(hash.get('p'))) platform = hash.get('p');
+  $('q').value = hash.get('q') || '';
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
   $('stats').replaceChildren(el('tr', {}, ...[platformT, serversT, activeT].map((t) => el('th', { textContent: t }))),
     ...data.software.map((s) => el('tr', {}, ...[s.name, s.servers.toLocaleString(code), s.mau.toLocaleString(code)].map((t) => el('td', { textContent: t })))));
   rankOf = new Map([...data.posts].sort((a, b) => b.score - a.score).map((p, i) => [p, i + 1]));

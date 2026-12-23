@@ -1,0 +1,27 @@
+/* Aspect de portal de știri pentru pagina principală */
+:root{--bg:#14141d;--bg2:#1b1b28;--card:#1f2030;--card2:#272940;--line:#32344a;--text:#e9e9f4;--muted:#a3a8c3;--accent:#b98cf5;--accent2:#8fb4ff;--radius:14px}
+:root[data-theme=light]{--bg:#e6e6f0;--bg2:#dfe0ea;--card:#f1f0f7;--card2:#e4e3f0;--line:#cfd1e0;--text:#1f2845;--muted:#5d6685;--accent:#7c3fc4;--accent2:#3f6fc4;--ac-fg:#6a2fb0;--ac2-fg:#2f57a0}
+body{background-image:none;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+.hero{text-align:center;padding:28px 0 12px}.hero .cta-row,.hero .info{justify-content:center}.hero .eyebrow,.hero .tagline,.hero .kw{display:none}
+.hero h1{font-size:clamp(2.4rem,7vw,3.8rem);background:none;color:var(--text)}.hero .sub{font-size:1.05rem;color:var(--muted);font-weight:500}
+.hero .cta-row{margin-bottom:10px}
+section{padding:36px 0}
+h2::after{width:44px;height:3px;background:var(--accent)}
+.wrap{width:min(1180px,100% - 32px)}
+.btn.primary,.btn.primary:hover,.chip.on,.chip[aria-pressed=true]{background:var(--accent);color:#fff}
+:root:not([data-theme=light]) .btn.primary,:root:not([data-theme=light]) .chip[aria-pressed=true]{color:#16121f}
+.pplat{background:var(--accent);color:#fff;border:0;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.7rem}
+:root:not([data-theme=light]) .pplat{color:#16121f}
+.post{padding:22px}.ptitle{font-size:1.35rem}
+.pimg{max-height:340px}
+/* coloană laterală (căutare, etichete, video) și flux principal */
+@media(min-width:900px){
+  #azi .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:24px;align-items:start;grid-template-rows:auto auto auto auto 1fr}
+  #azi h2,#azi #updated{grid-column:1/-1}
+  #azi .toolbar,#azi #tagbox,#azi #vidbox{grid-column:1}
+  #azi .plist{grid-column:2;grid-row:3/span 3;grid-template-columns:minmax(0,1fr)}
+  #tagbox,#vidbox{background:var(--card);border-radius:14px;padding:4px 16px 16px;margin-bottom:18px}
+  .vstrip{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}
+}
+@media(min-width:821px){header.top .btn-menu{display:none}}

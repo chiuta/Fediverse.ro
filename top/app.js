@@ -9,7 +9,6 @@ for (const [id, t] of [['tagline', tagline], ['theme', theme], ['vh', videosT], 
 document.querySelector('.skip').textContent = skip; $('q').placeholder = search; $('q').ariaLabel = search; $('feed').firstElementChild.textContent = loading;
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 const [likesT, sharesT, repliesT, viewsT, scoreT, sortT, newestT, hourT, inTopT, noDataT, rulesT] = (I18N2[code] || Object.values(I18N2)[0]).split('|');
-const [savedT, compactT, reportT, howT, trT, origT, autoT, noTrT, featT, popT, newT, addT, allVT, anyT] = (I18N3[code] || Object.values(I18N3)[0]).split('|');
 $('rules').textContent = rulesT; $('sortLabel').textContent = sortT;
 const perHour = (p) => p.score / Math.max((Date.parse(data.generatedAt) - Date.parse(p.date)) / 36e5, 1);
 const SORTS = { score: [scoreT, (p) => p.score], date: [newestT, (p) => Date.parse(p.date)], hour: [hourT, perHour],
@@ -24,17 +23,19 @@ const why = (p) => {
   return `${inTopT} ${rankOf.has(p) ? `#${rankOf.get(p)} · ` : ''}${scoreT} ${p.score} = ${parts.filter(Boolean).join(' + ')} · ${Math.round(perHour(p) * 10) / 10} ${hourT}`;
 };
 const reason = (p) => el('div', { className: 'why', textContent: why(p) });
-let data, platform = '', page = 0, newVideos = [];
+let data, platform = '', page = 0;
 if (store('theme')) document.documentElement.dataset.theme = store('theme');
 $('theme').onclick = () => {
   const d = document.documentElement, dark = d.dataset.theme ? d.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   d.dataset.theme = dark ? 'light' : 'dark'; store('theme', d.dataset.theme);
 };
 const head = (p) => p.title || (p.text.length > 90 ? p.text.slice(0, 90) + '…' : p.text) || imageT;
+const [savedT, compactT] = ({ ro: ['Salvate', 'Vizualizare compactă'], de: ['Gespeichert', 'Kompakte Ansicht'], fr: ['Enregistrés', 'Vue compacte'], es: ['Guardados', 'Vista compacta'], it: ['Salvati', 'Vista compatta'], pt: ['Guardados', 'Vista compacta'], ja: ['保存済み', 'コンパクト表示'], zh: ['已收藏', '紧凑视图'], ko: ['저장됨', '간단히 보기'] })[code] || ['Saved', 'Compact view'];
 // imagini doar de pe servere cu moderare cunoscută; lista se completează manual
 const TRUSTED = new Set(('mastodon.social mstdn.social mas.to mastodon.online fosstodon.org hachyderm.io chaos.social social.tchncs.de mastodon.nl piaille.fr mastodon.uno masto.es mastodonsweden.se troet.cafe mastodon.cl pixelfed.social lemmy.world feddit.org '
   + 'framatube.org video.blender.org tilvids.com peertube.tv tube.tchncs.de diode.zone urbanists.video spectra.video makertube.net tube.kockatoo.org video.hardlimit.com peertube.uno').split(' '));
 const safe = (p) => (TRUSTED.has(p.server) ? p : { ...p, image: '' });
+const [reportT, howT] = ({ ro: ['Raportează', 'Cum alegem'], de: ['Melden', 'So wählen wir aus'], fr: ['Signaler', 'Notre sélection'], es: ['Denunciar', 'Cómo elegimos'], it: ['Segnala', 'Come scegliamo'], pt: ['Denunciar', 'Como escolhemos'] })[code] || ['Report', 'How we choose'];
 const report = (p) => el('a', { className: 'report', textContent: `⚑ ${reportT}`, href: `mailto:alexio@trom.tf?subject=${encodeURIComponent('Raportare Fediverse.ro')}&body=${encodeURIComponent(p.url + '\n\n')}` });
 let saved = [];
 try { saved = JSON.parse(store('saved') || '[]').filter((p) => p && /^https:/.test(p.url)).slice(0, 200).map(safe); } catch {}
@@ -51,6 +52,12 @@ const meta = (p) => el('div', { className: 'meta' }, el('time', { dateTime: p.da
   el('span', { textContent: [p.author, p.server].filter(Boolean).join(' · ') }));
 // traducere în limba aleasă, cu traducătorul din browser (pe dispozitiv: textul nu pleacă nicăieri)
 const canTranslate = 'Translator' in self;
+const [trT, origT, autoT, noTrT] = ({ ro: ['Traducere', 'texte originale', 'Tradus automat', 'Traducerea în pagină merge doar în Chrome sau Edge pe calculator. Aici folosește „Traducere pagină” din meniul browserului.'],
+  de: ['Übersetzung', 'Originaltexte', 'Automatisch übersetzt', 'Die Übersetzung auf der Seite funktioniert nur in Chrome oder Edge am Computer. Nutze hier die Übersetzungsfunktion des Browsers.'],
+  fr: ['Traduction', 'textes originaux', 'Traduit automatiquement', 'La traduction intégrée ne fonctionne que dans Chrome ou Edge sur ordinateur. Utilisez ici la traduction de votre navigateur.'],
+  es: ['Traducción', 'textos originales', 'Traducido automáticamente', 'La traducción integrada solo funciona en Chrome o Edge de escritorio. Aquí usa la traducción del navegador.'],
+  it: ['Traduzione', 'testi originali', 'Tradotto automaticamente', 'La traduzione integrata funziona solo in Chrome o Edge su computer. Qui usa la traduzione del browser.'] })[code]
+  || ['Translation', 'original texts', 'Machine translated', 'In-page translation only works in desktop Chrome or Edge. Here, use your browser’s “Translate page”.'];
 let target = canTranslate ? store('translate') || '' : '';
 const engines = new Map(), done = new Map();
 const engine = (from, to) => {
@@ -92,7 +99,11 @@ const pager = (pages) => {
     el('button', { type: 'button', textContent: i + 1, ariaPressed: String(i === page), onclick: () => { page = i; render(); scrollTo(0, 0); } })]).filter(Boolean);
 };
 // zona video de sus: unul mare și o listă din care alegi (fără derulare automată)
+const [featT, popT, newT, addT] = ({ ro: ['Video recomandate', 'Populare', 'Noi', 'Propune un video'], de: ['Empfohlene Videos', 'Beliebt', 'Neu', 'Video vorschlagen'],
+  fr: ['Vidéos à la une', 'Populaires', 'Récentes', 'Proposer une vidéo'], es: ['Vídeos destacados', 'Populares', 'Nuevos', 'Proponer un vídeo'],
+  it: ['Video in evidenza', 'Popolari', 'Nuovi', 'Proponi un video'] })[code] || ['Featured videos', 'Popular', 'New', 'Suggest a video'];
 let featSort = 'score', featUrl = '', featTag = '', featAuthor = '';
+const [allVT, anyT] = ({ ro: ['Toate videoclipurile', 'Toate'], de: ['Alle Videos', 'Alle'], fr: ['Toutes les vidéos', 'Toutes'], es: ['Todos los vídeos', 'Todos'], it: ['Tutti i video', 'Tutti'] })[code] || ['All videos', 'All'];
 const again = () => { featUrl = ''; featured(true); translate(); };
 function featured(show) {
   let box = $('featured');
@@ -126,10 +137,9 @@ function render() {
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
   found.sort((a, b) => key(b) - key(a));
-  // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
-  const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const videos = data.posts.filter((p) => p.video && p.image && (!platform || p.platform === platform)).sort((a, b) => b.score - a.score).slice(0, 8);
   $('videoBox').hidden = !videos.length;
-  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), p.category && el('div', { className: 'cat', textContent: p.category }), report(p))));
+  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), report(p))));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));
@@ -146,7 +156,6 @@ function render() {
   try { data = await (await fetch('data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
   data.posts = data.posts.map(safe);
-  fetch(`${main ? '' : '../'}videos.json`, { cache: 'no-cache' }).then((r) => r.json()).then((v) => { newVideos = v.map(safe).filter((p) => p.image && /^https:/.test(p.url)); render(); }).catch(() => {});
   $('updated').textContent = `${updated}: ${new Date(data.generatedAt).toLocaleString(code)}`;
   const count = (a) => a.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
   const platforms = count(data.posts.map((p) => p.platform));

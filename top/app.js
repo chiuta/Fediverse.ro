@@ -153,23 +153,23 @@ setInterval(() => {
 const thumb = (src) => { const i = img(src); if (i) i.onerror = () => i.remove(); return i; };
 // postările din Top pe categorii, după etichete și cuvinte din titlu (ordinea = CATS)
 const CATS_RE = [
-  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament',
-  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia',
-  'science\\w*|știință|wissenschaft|space|astronom\\w*|physics|research|climate|climat\\w*|health|mathematic\\w*',
-  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?',
-  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|design',
-  'music|musique|musik|muzică|música|song|album|concert|band',
-  'film|films|movies?|cinema|tv|television|series|trailer|video\\w*',
-  'gaming|games?|gamedev|indiedev|videogiochi|jocuri|spiele|jeux',
-  'books?|literatur\\w*|reading|culture|cultura|history|istorie|poetry|writing|comics?',
-  'food|cooking|recipes?|cuisine|patisserie|bread|coffee',
-  'travel\\w*|trip|journey|voyage|reisen|călător\\w*',
-  'sports?|football|soccer|cycling|running|yoga|chess',
-  'humou?r|funny|memes?|jokes?|satire|foksuk',
-  'activism|society|education|rights|justice|community|union|family|christmas|crăciun',
+  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament|government\\w*|president|minist\\w*|police|war|guerre|krieg|guerra|wahl\\w*|gouvernement|gobierno|governo|regierung|polic\\w*|court|europe\\w*|ukrain\\w*|world|worldnews',
+  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia|technology|apple|google|microsoft|github|gitlab|server|code|app|web|selfhosted|programmerhumor|mastodon|lemmy|peertube|hardware|cyber\\w*|informatique|logiciel\\w*',
+  'science\\w*|știință|wissenschaft|space|astronom\\w*|physics|research|climate|climat\\w*|health|mathematic\\w*|scien\\w*|astro\\w*|nasa|univers\\w*|climate\\w*|klima|santé|salud|gesundheit|medicine|biology',
+  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?|tree|forest|mountain|snow|sunset|sunrise|winter|bloomscrolling|chat|chien|katze|hund|gato|perro|aww|birding|naturephotography|natură|pisic\\w*|câine|câini',
+  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|design|kunst|arte|artist\\w*|mastoart|sketch|photography|fotografie|artă|pic|pics|knitting|craft\\w*',
+  'music|musique|musik|muzică|música|song|album|concert|band|musica|musicsky|vinyl|rock|jazz|metal|nowplaying',
+  'film|films|movies?|cinema|tv|television|series|trailer|video\\w*|série|serie|kino|movie\\w*|anime|netflix|documentary|documentaire',
+  'gaming|games?|gamedev|indiedev|videogiochi|jocuri|spiele|jeux|steam|nintendo|playstation|xbox|minecraft|pcgaming|games\\w*|rpg|dnd',
+  'books?|literatur\\w*|reading|culture|cultura|history|istorie|poetry|writing|comics?|livre\\w*|libro\\w*|buch|bücher|bookstodon|cărți|carte|literature|philosoph\\w*|museum',
+  'food|cooking|recipes?|cuisine|patisserie|bread|coffee|foodporn|vegan|kitchen|essen|cocina|mâncare|rețet\\w*',
+  'travel\\w*|trip|journey|voyage|reisen|călător\\w*|vacation|holiday\\w*|train|trains|bahn|vanlife',
+  'sports?|football|soccer|cycling|running|yoga|chess|hiking|bike|cycliste|fußball|fotbal|olympi\\w*|nba|nfl',
+  'humou?r|funny|memes?|jokes?|satire|foksuk|comicstrips|lol|humor\\w*|shitpost\\w*|linuxmemes|lustig|drôle',
+  'activism|society|education|rights|justice|community|union|family|christmas|crăciun|noel|noël|navidad|weihnacht\\w*|xmas|lgbt\\w*|feminis\\w*|work|labor|antiwork|school|solidar\\w*',
 ].map((w) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${w})(?![\\p{L}\\p{N}])`, 'iu'));
 const catOf = (p) => {
-  const tags = (p.tags || []).join(' '), title = (p.title || (p.text || '').slice(0, 160)).replace(/https?:\/\/\S+/g, '');
+  const tags = [...(p.tags || []), /^(Lemmy|PieFed|Mbin)$/.test(p.platform) ? p.author : ''].join(' '), title = (p.title || (p.text || '').slice(0, 160)).replace(/https?:\/\/\S+/g, '');
   const i = [tags, title].flatMap((s) => CATS_RE.map((r) => r.test(s))).indexOf(true);
   return i < 0 ? CATS_RE.length : i % CATS_RE.length;
 };

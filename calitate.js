@@ -65,7 +65,7 @@
     return d;
   }
   function sect(id, h) { id = id + '-' + idx; var s = el('section'); s.setAttribute('aria-labelledby', id); var hh = el('h3', null, h); hh.id = id; s.appendChild(hh); return s; }
-  function link(href, txt) { var a = el('a', null, txt); a.href = href; if (/^https?:/.test(href)) a.rel = 'noopener'; return a; }
+  function link(href, txt) { var a = el('a', null, txt); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
 
   function render() {
     var L = lang(), t = T[L], data = Q || {};

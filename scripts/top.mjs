@@ -151,6 +151,16 @@ try {
     if (i) (byLang.ro ||= []).push({ ...i, platform: x.platform, lang: 'ro', date: i.date });
   }
 } catch {}
+const roTags = ['mastodon.social', 'mstdn.social', 'mastodon.online'].flatMap((h) => ['romania', 'românia', 'bucuresti', 'cluj', 'stiri'].map((t) => [h, t]));
+await pool(roTags, 5, async ([h, t]) => {
+  try {
+    for (const s of await getJSON(`https://${h}/api/v1/timelines/tag/${encodeURIComponent(t)}?limit=40`)) {
+      if (s.sensitive || s.spoiler_text || s.visibility !== 'public' || s.account?.bot || s.language !== 'ro' || Date.now() - Date.parse(s.created_at) > MAX_AGE) continue;
+      const i = item({ url: s.url, date: s.created_at, text: htmlToText(s.content), author: s.account.display_name || s.account.username, server: hostOf(s.url), image: s.media_attachments?.[0]?.preview_url, tags: (s.tags || []).map((x) => x.name), m: [s.favourites_count, s.reblogs_count, s.replies_count] });
+      if (i && !isBlocked(blocked, hostOf(i.url))) (byLang.ro ||= []).push({ ...i, platform: 'Mastodon', lang: 'ro' });
+    }
+  } catch (e) { console.error(h, t, e.message); }
+});
 const newestFirst = (a) => a.sort((x, y) => y.date.localeCompare(x.date));
 const lists = {};
 for (const [l, items] of Object.entries(byLang)) {

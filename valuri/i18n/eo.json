@@ -26,5 +26,7 @@
  "demoOn": "Demonstraĵo: elpensitaj datumoj, nenio estas sendata.",
  "warn": "Averto pri enhavo",
  "votes": "voĉoj",
- "note": "Privataj mesaĝoj ne estas tutvoje ĉifritaj: administrantoj de serviloj povas legi ilin."
+ "note": "Privataj mesaĝoj ne estas tutvoje ĉifritaj: administrantoj de serviloj povas legi ilin.",
+ "live": "Publikaj afiŝoj rekte de {host}. Nenio estas kopiata aŭ konservata.",
+ "noPosts": "Nuntempe ne estas publikaj afiŝoj en ĉi tiu lingvo."
 }

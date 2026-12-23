@@ -26,5 +26,7 @@
  "demoOn": "Demó: kitalált adatok, semmi nem kerül elküldésre.",
  "warn": "Tartalmi figyelmeztetés",
  "votes": "szavazat",
- "note": "A privát üzenetek nincsenek végpontok között titkosítva: a kiszolgálók adminisztrátorai elolvashatják őket."
+ "note": "A privát üzenetek nincsenek végpontok között titkosítva: a kiszolgálók adminisztrátorai elolvashatják őket.",
+ "live": "Nyilvános bejegyzések élőben innen: {host}. Semmit sem másolunk vagy tárolunk.",
+ "noPosts": "Jelenleg nincsenek nyilvános bejegyzések ezen a nyelven."
 }

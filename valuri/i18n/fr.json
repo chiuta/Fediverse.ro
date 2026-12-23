@@ -26,5 +26,7 @@
  "demoOn": "Démo : données fictives, rien n’est envoyé.",
  "warn": "Avertissement sur le contenu",
  "votes": "votes",
- "note": "Les messages privés ne sont pas chiffrés de bout en bout : les administrateurs des serveurs peuvent les lire."
+ "note": "Les messages privés ne sont pas chiffrés de bout en bout : les administrateurs des serveurs peuvent les lire.",
+ "live": "Messages publics en direct de {host}. Rien n’est copié ni conservé.",
+ "noPosts": "Aucun message public dans cette langue pour le moment."
 }

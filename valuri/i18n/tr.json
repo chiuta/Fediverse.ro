@@ -26,5 +26,7 @@
  "demoOn": "Demo: uydurma veriler, hiçbir şey gönderilmez.",
  "warn": "İçerik uyarısı",
  "votes": "oy",
- "note": "Özel mesajlar uçtan uca şifreli değildir: sunucu yöneticileri bunları okuyabilir."
+ "note": "Özel mesajlar uçtan uca şifreli değildir: sunucu yöneticileri bunları okuyabilir.",
+ "live": "{host} üzerinden canlı herkese açık gönderiler. Hiçbir şey kopyalanmaz veya saklanmaz.",
+ "noPosts": "Şu anda bu dilde herkese açık gönderi yok."
 }

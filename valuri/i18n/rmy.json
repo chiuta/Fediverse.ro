@@ -26,5 +26,7 @@
  "demoOn": "Demo: xoxavne dàte, khanči na bičhaldol.",
  "warn": "Sama katar o andralipen",
  "votes": "votură",
- "note": "Le privatne mesažură naj šifrime katar jekh agor ji ko aver: le administratorură le serverenqe šaj drabaren len."
+ "note": "Le privatne mesažură naj šifrime katar jekh agor ji ko aver: le administratorură le serverenqe šaj drabaren len.",
+ "live": "Publikane mesažură, direkt katar {host}. Khanči na kopiisarel pes thaj na garadol.",
+ "noPosts": "Akana naj publikane mesažură ande kadja čhib."
 }

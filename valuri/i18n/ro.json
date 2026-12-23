@@ -26,5 +26,7 @@
  "demoOn": "Demonstrație: date inventate, nimic nu se trimite.",
  "warn": "Avertisment de conținut",
  "votes": "voturi",
- "note": "Mesajele private nu sunt criptate cap la cap: administratorii serverelor le pot citi."
+ "note": "Mesajele private nu sunt criptate cap la cap: administratorii serverelor le pot citi.",
+ "live": "Postări publice, direct de pe {host}. Nimic nu este copiat sau păstrat.",
+ "noPosts": "Momentan nu există postări publice în această limbă."
 }

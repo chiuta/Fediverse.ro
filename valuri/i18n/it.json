@@ -26,5 +26,7 @@
  "demoOn": "Demo: dati inventati, non viene inviato nulla.",
  "warn": "Avviso sul contenuto",
  "votes": "voti",
- "note": "I messaggi privati non sono cifrati end-to-end: gli amministratori dei server possono leggerli."
+ "note": "I messaggi privati non sono cifrati end-to-end: gli amministratori dei server possono leggerli.",
+ "live": "Post pubblici in diretta da {host}. Nulla viene copiato o conservato.",
+ "noPosts": "Al momento non ci sono post pubblici in questa lingua."
 }

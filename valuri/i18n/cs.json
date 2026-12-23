@@ -26,5 +26,7 @@
  "demoOn": "Demo: smyšlená data, nic se neodesílá.",
  "warn": "Varování o obsahu",
  "votes": "hlasů",
- "note": "Soukromé zprávy nejsou koncově šifrované: správci serverů je mohou číst."
+ "note": "Soukromé zprávy nejsou koncově šifrované: správci serverů je mohou číst.",
+ "live": "Veřejné příspěvky živě z {host}. Nic se nekopíruje ani neukládá.",
+ "noPosts": "V tomto jazyce teď nejsou žádné veřejné příspěvky."
 }

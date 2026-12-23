@@ -49,7 +49,7 @@ async function api(host, path, { method = 'GET', body, token } = {}) {
   const headers = {};
   if (token) headers.Authorization = 'Bearer ' + token;
   if (body) headers['Content-Type'] = 'application/json';
-  const r = await fetch(`https://${host}${path}`, { method, headers, body: body && JSON.stringify(body) });
+  const r = await fetch(`https://${host}${path}`, { method, headers, body: body && JSON.stringify(body), signal: method === 'GET' ? AbortSignal.timeout(8000) : undefined });
   if (!r.ok) throw new Error(`${host}: HTTP ${r.status}`);
   return r.json();
 }
@@ -96,6 +96,7 @@ async function thread(host, id, token) {
   return [s, ...c.descendants];
 }
 async function openWave(host, id) {
+  demoRun++;
   say(t('loading'));
   const token = auth && auth.host === host ? auth.token : undefined;
   const posts = await thread(host, id, token);
@@ -116,7 +117,7 @@ function start() {
   stopPlay(); drafting = false;
   known = new Set(wave.posts.map(p => p.id));
   shown = wave.posts.length;
-  say(wave.demo ? t('demoOn') : '');
+  note();
   render();
   clearInterval(timer);
   if (!wave.demo) timer = setInterval(refresh, 15000);
@@ -125,7 +126,8 @@ async function refresh() {
   if (document.hidden || drafting || playing || !wave || wave.demo) return;
   const w = wave;
   try {
-    const posts = await thread(w.host, w.id, w.token);
+    let posts = await thread(w.host, w.id, w.token);
+    if (w.sample) posts = posts.filter(showable);
     if (w !== wave || drafting || playing) return;
     const stamp = a => a.map(p => p.id + (p.edited_at || '') + (p.poll ? p.poll.votes_count : '')).join();
     if (stamp(posts) === stamp(w.posts)) return;
@@ -256,9 +258,47 @@ function demoPost(id, parent, who, text, at) {
   const p = document.createElement('p'); p.textContent = text;
   return { id, in_reply_to_id: parent, content: p.outerHTML, created_at: at, visibility: 'public', mentions: [], media_attachments: [], account: { id: who, acct: who, display_name: who } };
 }
-function demo() {
+// Real public threads in the interface language, read live from public servers. Nothing is stored.
+// [servers, hashtags]
+const SOURCES = {
+  ro: ['mstdn.ro mastodon.social', 'romania bucuresti'], en: ['mastodon.social', 'fediverse'], bg: ['mastodon.social', 'българия новини'], crh: ['mastodon.social', 'qirim crimeantatar'],
+  cs: ['mastodonczech.cz mastodon.social', 'česko praha'], de: ['troet.cafe mastodon.social', 'deutschland'], el: ['mastodon.social', 'ελλάδα ελλαδα'], eo: ['esperanto.masto.host mastodon.social', 'esperanto'],
+  es: ['masto.es mastodon.social', 'españa'], fr: ['piaille.fr mastodon.social', 'france'], hr: ['mastodon.social', 'hrvatska zagreb'], hu: ['mastodon.social', 'magyar magyarország'],
+  hy: ['mastodon.social', 'հայաստան armenia'], it: ['mastodon.uno mastodon.social', 'italia'], ja: ['mstdn.jp mastodon.social', '日本'], ko: ['planet.moe mastodon.social', '한국'],
+  la: ['mastodon.social', 'lingualatina latin'], mk: ['mastodon.social', 'македонија скопје'], pl: ['101010.pl pol.social mastodon.social', 'polska'], pt: ['masto.pt mastodon.social', 'portugal'],
+  rmy: ['mastodon.social', 'romani romanes'], ru: ['mastodon.ml mastodon.social', 'россия'], rue: ['mastodon.social', 'rusyn русины'], sk: ['mastodon.social', 'slovensko'],
+  sq: ['mastodon.social', 'shqip'], sr: ['mastodon.social', 'србија srbija'], tr: ['mastodon.social', 'türkiye'], uk: ['social.net.ua mastodon.social', 'україна'],
+  yi: ['mastodon.social', 'yiddish ייִדיש'], zh: ['m.cmx.im mastodon.social', '中文']
+};
+// public, not flagged, and the author has not asked to be left out of indexing
+const showable = p => p.visibility === 'public' && !p.sensitive && !p.spoiler_text && !p.account.noindex;
+function note() {
+  say(wave.demo ? (wave.fallback ? t('noPosts') + ' ' : '') + t('demoOn') : wave.sample ? t('live').replace('{host}', wave.host) : '');
+}
+async function demo() {
+  const l = lang, run = ++demoRun;
+  say(t('loading'));
+  const [hosts, tags] = SOURCES[l].map(s => s.split(' '));
+  const paths = ['/api/v1/trends/statuses?limit=40', '/api/v1/timelines/public?local=true&limit=40', ...tags.map(x => `/api/v1/timelines/tag/${encodeURIComponent(x)}?limit=40`)];
+  const found = (await Promise.allSettled(hosts.flatMap(host => paths.map(async path => (await api(host, path)).map(p => ({ host, p }))))))
+    .flatMap(r => r.value || [])
+    .filter(({ p }) => showable(p) && !p.account.bot && !p.in_reply_to_id && (p.language || '').split('-')[0] === l)
+    .sort((a, b) => Math.min(b.p.replies_count, 20) - Math.min(a.p.replies_count, 20) || b.p.created_at.localeCompare(a.p.created_at));
+  for (const { host, p } of found.slice(0, 4)) {
+    try {
+      const posts = (await thread(host, p.id)).filter(showable);
+      if (run !== demoRun) return;
+      if (!posts.some(x => x.id === p.id)) continue;
+      wave = { host, id: posts[0].id, posts, sample: true };
+      return start();
+    } catch {}
+  }
+  if (run === demoRun) invented();
+}
+let demoRun = 0;
+function invented() {
   const at = m => new Date(Date.UTC(2027, 0, 9, 10, m)).toISOString();
-  wave = { demo: true, id: '1', host: 'demo.invalid', posts: [
+  wave = { demo: true, fallback: true, id: '1', host: 'demo.invalid', posts: [
     demoPost('1', null, 'ana', 'Organizăm o întâlnire Fediverse în București. Unde și când?', at(0)),
     demoPost('2', '1', 'mihai', 'Propun o bibliotecă de cartier, sâmbătă.', at(4)),
     demoPost('3', '1', 'ioana', 'Pot aduce un proiector.', at(7)),
@@ -274,7 +314,7 @@ function labels() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'yi' ? 'rtl' : 'ltr';
   $('#lang').value = lang;
-  if (wave) say(wave.demo ? t('demoOn') : '');
+  if (wave) note();
   document.querySelectorAll('[data-i]').forEach(n => { n.textContent = t(n.dataset.i); });
   document.querySelectorAll('[data-i-ph]').forEach(n => { n.placeholder = t(n.dataset.iPh); });
   if (auth) $('#who').replaceChildren(`@${auth.me.acct}@${auth.host} `, el('button', { type: 'button', onclick: logout }, t('logout')));
@@ -288,7 +328,7 @@ async function myList() {
 const names = c => { try { const n = new Intl.DisplayNames([c], { type: 'language' }).of(c); return n === c ? c : `${n} (${c})`; } catch { return c; } };
 $('#lang').append(...LANGS.map(c => el('option', { value: c }, names(c))));
 $('#lang').onchange = async e => {
-  try { await useLang(e.target.value); localStorage.setItem('v.lang', lang); labels(); if (wave) render(); } catch (err) { fail(err); }
+  try { await useLang(e.target.value); localStorage.setItem('v.lang', lang); labels(); if (wave?.sample || wave?.demo) await demo(); else if (wave) render(); } catch (err) { fail(err); }
 };
 $('#login').onsubmit = e => { e.preventDefault(); say(t('loading')); login($('#inst').value).catch(fail); };
 $('#open').onsubmit = e => { e.preventDefault(); openUrl($('#url').value).catch(fail); };

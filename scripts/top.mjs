@@ -136,7 +136,7 @@ const posts = [], counts = {};
 const jobs = Object.entries(SRC);
 jobs.push(['WriteFreely', [[], 1, writefreely, ['read.write.as']]]);
 await Promise.all(jobs.map(async ([name, [slugs, n, fn, fallback]]) => {
-  const hosts = [...new Set([...fallback, ...all.filter((s) => slugs.includes(s.sw) && s.mau >= MIN_MAU).map((s) => s.host)])].slice(0, n);
+  const hosts = [...new Set([...fallback, ...all.filter((s) => slugs.includes(s.sw) && (name !== 'Lemmy' || s.mau >= MIN_MAU)).map((s) => s.host)])].slice(0, n);
   const mau = new Map(all.map((s) => [s.host, s.mau]));
   const vouch = (h, list) => (TRUSTED.has(h) || fallback.includes(h) || mau.get(h) >= BIG_MAU ? list : list.filter((i) => hostOf(i.url) === h).map((i) => ({ ...i, score: Math.min(i.score, CAP) })));
   let ok = 0;

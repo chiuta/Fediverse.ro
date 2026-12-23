@@ -26,5 +26,7 @@
  "demoOn": "Demo: të dhëna të sajuara, asgjë nuk dërgohet.",
  "warn": "Paralajmërim përmbajtjeje",
  "votes": "vota",
- "note": "Mesazhet private nuk janë të fshehtëzuara skaj më skaj: administratorët e serverëve mund t'i lexojnë."
+ "note": "Mesazhet private nuk janë të fshehtëzuara skaj më skaj: administratorët e serverëve mund t'i lexojnë.",
+ "live": "Postime publike drejtpërdrejt nga {host}. Asgjë nuk kopjohet apo ruhet.",
+ "noPosts": "Për momentin nuk ka postime publike në këtë gjuhë."
 }

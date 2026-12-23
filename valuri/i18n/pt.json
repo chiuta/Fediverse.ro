@@ -26,5 +26,7 @@
  "demoOn": "Demonstração: dados fictícios, nada é enviado.",
  "warn": "Aviso de conteúdo",
  "votes": "votos",
- "note": "As mensagens privadas não são encriptadas ponto a ponto: os administradores dos servidores podem lê-las."
+ "note": "As mensagens privadas não são encriptadas ponto a ponto: os administradores dos servidores podem lê-las.",
+ "live": "Publicações públicas em direto de {host}. Nada é copiado nem guardado.",
+ "noPosts": "De momento, não há publicações públicas nesta língua."
 }

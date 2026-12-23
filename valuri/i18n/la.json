@@ -26,5 +26,7 @@
  "demoOn": "Demonstratio: data ficta, nihil mittitur.",
  "warn": "Monitum de argumento",
  "votes": "suffragia",
- "note": "Nuntii privati non ab initio ad finem cryptographice muniuntur: administratores servitrorum eos legere possunt."
+ "note": "Nuntii privati non ab initio ad finem cryptographice muniuntur: administratores servitrorum eos legere possunt.",
+ "live": "Nuntii publici recta ex {host}. Nihil exscribitur neque servatur.",
+ "noPosts": "Nunc nulli nuntii publici hac lingua exstant."
 }

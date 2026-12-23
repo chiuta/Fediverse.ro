@@ -26,5 +26,7 @@
  "demoOn": "Demo: zmyślone dane, nic nie jest wysyłane.",
  "warn": "Ostrzeżenie o zawartości",
  "votes": "głosy",
- "note": "Wiadomości prywatne nie są szyfrowane od końca do końca: administratorzy serwerów mogą je czytać."
+ "note": "Wiadomości prywatne nie są szyfrowane od końca do końca: administratorzy serwerów mogą je czytać.",
+ "live": "Publiczne wpisy na żywo z {host}. Nic nie jest kopiowane ani przechowywane.",
+ "noPosts": "Obecnie nie ma publicznych wpisów w tym języku."
 }

@@ -26,5 +26,7 @@
  "demoOn": "Ukážka: vymyslené údaje, nič sa neodosiela.",
  "warn": "Upozornenie na obsah",
  "votes": "hlasov",
- "note": "Súkromné správy nie sú šifrované medzi koncovými zariadeniami: správcovia serverov ich môžu čítať."
+ "note": "Súkromné správy nie sú šifrované medzi koncovými zariadeniami: správcovia serverov ich môžu čítať.",
+ "live": "Verejné príspevky naživo z {host}. Nič sa nekopíruje ani neukladá.",
+ "noPosts": "Momentálne nie sú žiadne verejné príspevky v tomto jazyku."
 }

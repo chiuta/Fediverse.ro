@@ -26,5 +26,7 @@
  "demoOn": "Demo: made-up data, nothing is sent.",
  "warn": "Content warning",
  "votes": "votes",
- "note": "Private messages are not end-to-end encrypted: server admins can read them."
+ "note": "Private messages are not end-to-end encrypted: server admins can read them.",
+ "live": "Live public posts from {host}. Nothing is copied or stored.",
+ "noPosts": "No public posts in this language right now."
 }

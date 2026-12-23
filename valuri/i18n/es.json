@@ -26,5 +26,7 @@
  "demoOn": "Demo: datos inventados, no se envía nada.",
  "warn": "Advertencia de contenido",
  "votes": "votos",
- "note": "Los mensajes privados no están cifrados de extremo a extremo: los administradores de los servidores pueden leerlos."
+ "note": "Los mensajes privados no están cifrados de extremo a extremo: los administradores de los servidores pueden leerlos.",
+ "live": "Publicaciones públicas en directo desde {host}. No se copia ni se guarda nada.",
+ "noPosts": "Ahora mismo no hay publicaciones públicas en este idioma."
 }

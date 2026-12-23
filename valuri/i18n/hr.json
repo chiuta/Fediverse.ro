@@ -26,5 +26,7 @@
  "demoOn": "Demo: izmišljeni podaci, ništa se ne šalje.",
  "warn": "Upozorenje o sadržaju",
  "votes": "glasova",
- "note": "Privatne poruke nisu šifrirane s kraja na kraj: administratori poslužitelja mogu ih čitati."
+ "note": "Privatne poruke nisu šifrirane s kraja na kraj: administratori poslužitelja mogu ih čitati.",
+ "live": "Javne objave uživo s {host}. Ništa se ne kopira niti pohranjuje.",
+ "noPosts": "Trenutačno nema javnih objava na ovom jeziku."
 }

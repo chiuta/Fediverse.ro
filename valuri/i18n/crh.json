@@ -26,5 +26,7 @@
  "demoOn": "Demo: uydurma malümat, iç bir şey yollanmay.",
  "warn": "Münderice aqqında tenbi",
  "votes": "rey",
- "note": "Şahsiy mektüpler uçtan-uçqa şifrlenmegen: server memurları olarnı oqup ola."
+ "note": "Şahsiy mektüpler uçtan-uçqa şifrlenmegen: server memurları olarnı oqup ola.",
+ "live": "Umumiy yazılar doğrudan {host} serverinden. İç bir şey kopiyalanmay ve saqlanmay.",
+ "noPosts": "Şimdilik bu tilde umumiy yazı yoq."
 }

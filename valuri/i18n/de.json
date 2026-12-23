@@ -26,5 +26,7 @@
  "demoOn": "Demo: erfundene Daten, nichts wird gesendet.",
  "warn": "Inhaltswarnung",
  "votes": "Stimmen",
- "note": "Private Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Server-Admins können sie lesen."
+ "note": "Private Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Server-Admins können sie lesen.",
+ "live": "Öffentliche Beiträge live von {host}. Nichts wird kopiert oder gespeichert.",
+ "noPosts": "Derzeit gibt es keine öffentlichen Beiträge in dieser Sprache."
 }

@@ -17,6 +17,9 @@ const SORTS = { score: [scoreT, (p) => p.score], date: [newestT, (p) => Date.par
 $('sort').replaceChildren(...Object.entries(SORTS).map(([k, [t]]) => new Option(t, k)));
 if (SORTS[store('sort')]) $('sort').value = store('sort');
 let rankOf = new Map();
+SORTS.rise = [(X[code] || X.en)[7], (p) => p.rise || 0];
+$('sort').add(new Option(SORTS.rise[0], 'rise'));
+if (store('sort') === 'rise') $('sort').value = 'rise';
 const why = (p) => {
   const [l = 0, s = 0, r = 0, v = 0] = p.m || [];
   if (!p.score) return `${inTopT}: ${noDataT}`;
@@ -81,8 +84,8 @@ async function translate() {
 }
 const tx = (node) => (node.classList.add('tx'), node);
 const card = (p) => el('article', {}, p.image && el('a', { href: p.url, className: 'cover', target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, img(p.image)),
-  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), save(p)), meta(p),
-    el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))), p.title && p.text && tx(el('p', { textContent: p.text }))), reason(p), report(p)));
+  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), isNew(p) && el('span', { className: 'isnew', textContent: T[2] }), save(p)), meta(p),
+    el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))), p.title && p.text && tx(el('p', { textContent: p.text }))), others(p), reason(p), report(p)));
 // cardul cu limba textului, pentru traducere
 const from = (p, node) => { if (p.lang) node.dataset.from = p.lang; return node; };
 // 1 … 4 5 6 … 20
@@ -153,23 +156,23 @@ setInterval(() => {
 const thumb = (src) => { const i = img(src); if (i) i.onerror = () => i.remove(); return i; };
 // postările din Top pe categorii, după etichete și cuvinte din titlu (ordinea = CATS)
 const CATS_RE = [
-  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament',
-  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia',
-  'science\\w*|știință|wissenschaft|space|astronom\\w*|physics|research|climate|climat\\w*|health|mathematic\\w*',
-  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?',
-  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|design',
-  'music|musique|musik|muzică|música|song|album|concert|band',
-  'film|films|movies?|cinema|tv|television|series|trailer|video\\w*',
-  'gaming|games?|gamedev|indiedev|videogiochi|jocuri|spiele|jeux',
-  'books?|literatur\\w*|reading|culture|cultura|history|istorie|poetry|writing|comics?',
-  'food|cooking|recipes?|cuisine|patisserie|bread|coffee',
-  'travel\\w*|trip|journey|voyage|reisen|călător\\w*',
-  'sports?|football|soccer|cycling|running|yoga|chess',
-  'humou?r|funny|memes?|jokes?|satire|foksuk',
-  'activism|society|education|rights|justice|community|union|family|christmas|crăciun',
+  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament|government\\w*|president|minist\\w*|police|war|guerre|krieg|guerra|wahl\\w*|gouvernement|gobierno|governo|regierung|polic\\w*|court|europe\\w*|ukrain\\w*|world|worldnews',
+  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia|technology|apple|google|microsoft|github|gitlab|server|code|app|web|selfhosted|programmerhumor|mastodon|lemmy|peertube|hardware|cyber\\w*|informatique|logiciel\\w*',
+  'science\\w*|știință|wissenschaft|space|astronom\\w*|physics|research|climate|climat\\w*|health|mathematic\\w*|scien\\w*|astro\\w*|nasa|univers\\w*|climate\\w*|klima|santé|salud|gesundheit|medicine|biology',
+  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?|tree|forest|mountain|snow|sunset|sunrise|winter|bloomscrolling|chat|chien|katze|hund|gato|perro|aww|birding|naturephotography|natură|pisic\\w*|câine|câini',
+  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|design|kunst|arte|artist\\w*|mastoart|sketch|photography|fotografie|artă|pic|pics|knitting|craft\\w*',
+  'music|musique|musik|muzică|música|song|album|concert|band|musica|musicsky|vinyl|rock|jazz|metal|nowplaying',
+  'film|films|movies?|cinema|tv|television|series|trailer|video\\w*|série|serie|kino|movie\\w*|anime|netflix|documentary|documentaire',
+  'gaming|games?|gamedev|indiedev|videogiochi|jocuri|spiele|jeux|steam|nintendo|playstation|xbox|minecraft|pcgaming|games\\w*|rpg|dnd',
+  'books?|literatur\\w*|reading|culture|cultura|history|istorie|poetry|writing|comics?|livre\\w*|libro\\w*|buch|bücher|bookstodon|cărți|carte|literature|philosoph\\w*|museum',
+  'food|cooking|recipes?|cuisine|patisserie|bread|coffee|foodporn|vegan|kitchen|essen|cocina|mâncare|rețet\\w*',
+  'travel\\w*|trip|journey|voyage|reisen|călător\\w*|vacation|holiday\\w*|train|trains|bahn|vanlife',
+  'sports?|football|soccer|cycling|running|yoga|chess|hiking|bike|cycliste|fußball|fotbal|olympi\\w*|nba|nfl',
+  'humou?r|funny|memes?|jokes?|satire|foksuk|comicstrips|lol|humor\\w*|shitpost\\w*|linuxmemes|lustig|drôle',
+  'activism|society|education|rights|justice|community|union|family|christmas|crăciun|noel|noël|navidad|weihnacht\\w*|xmas|lgbt\\w*|feminis\\w*|work|labor|antiwork|school|solidar\\w*',
 ].map((w) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${w})(?![\\p{L}\\p{N}])`, 'iu'));
 const catOf = (p) => {
-  const tags = (p.tags || []).join(' '), title = (p.title || (p.text || '').slice(0, 160)).replace(/https?:\/\/\S+/g, '');
+  const tags = [...(p.tags || []), /^(Lemmy|PieFed|Mbin)$/.test(p.platform) ? p.author : ''].join(' '), title = (p.title || (p.text || '').slice(0, 160)).replace(/https?:\/\/\S+/g, '');
   const i = [tags, title].flatMap((s) => CATS_RE.map((r) => r.test(s))).indexOf(true);
   return i < 0 ? CATS_RE.length : i % CATS_RE.length;
 };
@@ -188,7 +191,77 @@ let muted = [];
 const setMuted = (v) => { muted = v.toLowerCase().split(',').map((w) => w.trim()).filter(Boolean); };
 setMuted(store('mute') || '');
 const ok = (p) => { const s = `${p.title} ${p.text} ${p.author} ${(p.tags || []).join(' ')}`.toLowerCase(); return !muted.some((w) => s.includes(w)); };
+const visit = (store('visit') || '').split('|').map(Number);
+const since = Date.now() - (visit[0] || 0) > 18e5 ? visit[0] || 0 : visit[1] || 0;
+store('visit', `${Date.now()}|${since}`);
+const isNew = (p) => since > 0 && Date.parse(p.date) > since;
+let listed = [];
+function listen() {
+  if (!('speechSynthesis' in window)) return;
+  let on = false;
+  const b = el('button', { type: 'button', className: 'listen', textContent: `🔊 ${T[4]}`, ariaPressed: 'false' });
+  const set = (v) => { on = v; b.ariaPressed = String(v); b.textContent = v ? `⏹ ${T[5]}` : `🔊 ${T[4]}`; };
+  b.onclick = () => {
+    speechSynthesis.cancel();
+    if (on) return set(false);
+    set(true);
+    const list = listed.slice(0, 10);
+    list.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(head(p).replace(/https?:\/\/\S+/g, ''));
+      u.lang = p.lang || code;
+      if (i === list.length - 1) u.onend = () => set(false);
+      speechSynthesis.speak(u);
+    });
+  };
+  addEventListener('pagehide', () => speechSynthesis.cancel());
+  $('view').before(b);
+}
+const words = (p) => new Set((p.title || p.text || '').toLowerCase().replace(/https?:\/\/\S+/g, '').match(/[\p{L}\p{N}]{3,}/gu) || []);
+const extLink = (p) => ((p.text || '').match(/https?:\/\/[^\s<>"]+\/[^\s<>"]{8,}/) || [''])[0].replace(/[?#].*|[.,)…]+$/g, '');
+const same = new Map(); // url → grupul de postări despre același subiect
+function cluster(list) {
+  const groups = [];
+  for (const p of [...list].sort((a, b) => b.score - a.score)) {
+    const w = words(p), l = extLink(p);
+    let g = groups.find((x) => {
+      if (l && x.l === l) return true;
+      if (w.size < 5 || x.w.size < 5) return false;
+      const n = [...w].filter((k) => x.w.has(k)).length;
+      return n / (w.size + x.w.size - n) >= 0.6;
+    });
+    if (!g) groups.push(g = { w, l, items: [] });
+    g.items.push(p); same.set(p.url, g);
+  }
+}
+// din fiecare grup rămâne prima postare din listă
+const once = (list) => { const seen = new Set(); return list.filter((p) => { const g = same.get(p.url) || p; return !seen.has(g) && seen.add(g); }); };
+function others(p) {
+  const rest = (same.get(p.url)?.items || []).filter((x) => x.url !== p.url);
+  return rest.length ? el('details', { className: 'others' }, el('summary', { textContent: T[6].replace('{n}', rest.length) }),
+    ...rest.map((x) => el('div', {}, link(x, `${x.server}: ${head(x)}`)))) : null;
+}
+let mine = new Set((store('mine') || '').split(',').filter(Boolean).map(Number));
+function myTop() {
+  const names = (CATS[code] || CATS.en).slice(1, -1);
+  $('view').before(el('details', { className: 'mine' }, el('summary', { textContent: `⭐ ${T[8]}` }), el('p', { textContent: T[9] }),
+    ...names.map((n, i) => {
+      const c = el('input', { type: 'checkbox', checked: mine.has(i), onchange: () => { if (c.checked) mine.add(i); else mine.delete(i); store('mine', [...mine].join(',')); page = 0; render(); } });
+      return el('label', {}, c, ` ${n}`);
+    })));
+}
+const day = new URLSearchParams(location.search).get('zi') || '';
+async function archive() {
+  try {
+    const days = await (await fetch(`${main ? '' : '../'}archive/index.json`, { cache: 'no-cache' })).json();
+    const sel = el('select', { ariaLabel: T[10] }, new Option(`${T[10]}: ${T[11]}`, ''), ...days.map((d) => new Option(`${T[10]}: ${new Date(d).toLocaleDateString(code, { day: 'numeric', month: 'long' })}`, d)));
+    sel.value = day; sel.onchange = () => location.assign(sel.value ? `?zi=${sel.value}` : location.pathname);
+    $('view').before(sel);
+  } catch {}
+}
 function extras() {
+  archive();
+  myTop();
+  listen();
   const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
     onchange: () => { store('mute', input.value); setMuted(input.value); page = 0; render(); } });
   $('view').before(el('details', { className: 'mute' }, el('summary', { textContent: `🚫 ${T[0]}` }), input));
@@ -199,7 +272,9 @@ function render() {
   const found = (onlySaved ? [...saved] : data.posts).filter((p) => ok(p) && (!platform || p.platform === platform)
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
-  found.sort((a, b) => key(b) - key(a));
+  found.sort((a, b) => (mine.size ? mine.has(catOf(b)) - mine.has(catOf(a)) : 0) || key(b) - key(a));
+  if (!onlySaved) found.splice(0, found.length, ...once(found));
+  listed = found.slice(page * PER);
   // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
   const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   $('videoBox').hidden = !videos.length;
@@ -211,17 +286,20 @@ function render() {
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));
   if (!found.length) $('feed').append(el('p', { textContent: none }));
   $('pages').replaceChildren(...(pages > 1 ? pager(pages) : []));
+  const fresh = found.filter(isNew).length;
+  $('rules').textContent = (fresh ? `✨ ${T[3].replace('{n}', fresh)}. ` : '') + rulesT;
   for (const box of document.querySelectorAll('.translated')) box.classList.remove('translated');
   featured(!platform || platform === 'PeerTube' ? !q && !onlySaved && !page : false);
   translate();
   // filtrele rămân în adresă, ca să poată fi trimise
-  history.replaceState(null, '', location.pathname + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));
+  history.replaceState(null, '', location.pathname + location.search + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));
   for (const b of $('nav').children) b.ariaPressed = String(b.value === platform);
 }
 (async () => {
-  try { data = await (await fetch('data.json', { cache: 'no-cache' })).json(); }
+  try { data = await (await fetch(/^\d{4}-\d\d-\d\d$/.test(day) ? `${main ? '' : '../'}archive/${day}.json` : 'data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
   data.posts = data.posts.map(safe);
+  cluster(data.posts);
   fetch(`${main ? '' : '../'}videos.json`, { cache: 'no-cache' }).then((r) => r.json()).then((v) => { newVideos = v.map(safe).filter((p) => p.image && /^https:/.test(p.url)); render(); }).catch(() => {});
   $('updated').textContent = `${updated}: ${new Date(data.generatedAt).toLocaleString(code)}`;
   const count = (a) => a.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());

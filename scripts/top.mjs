@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { NET, getJSON, postJSON, pool, htmlToText, mdToText, cleanText, safeUrl, cleanHost, hostOf, isoDate, num } from '../feed.mjs';
 import { langOf, writePages } from './pages.mjs';
+import { isClean } from '../filter.mjs';
 
 const OUT = new URL('../top/data.json', import.meta.url);
 const UA = { 'user-agent': 'RO-portal/1.0 (+https://github.com/chiuta)' };
@@ -52,7 +53,7 @@ const item = (o) => {
   const url = safeUrl(o.url, true), date = isoDate(o.date);
   const plain = String(o.text || '').replace(/\$\[[\w.=,-]+ /g, '').replace(/\]{2,}/g, '');
   const title = cleanText(o.title, 160), text = cleanText(plain, 320);
-  if (!url || !date || !(title || text || o.image) || BLOCK.test(hostOf(url))) return null;
+  if (!url || !date || BLOCK.test(hostOf(url)) || !isClean({ title, text, url, author: o.author, tags: o.tags || [] })) return null;
   return { url, date, title, text, author: cleanText(o.author, 80), server: o.server, image: safeUrl(o.image, true),
     tags: (o.tags || []).map((t) => cleanText(t, 30).toLowerCase()).filter(Boolean).slice(0, 5),
     lang: String(o.lang || '').slice(0, 2).toLowerCase(), video: !!o.video, ...metrics(o.m, o.video && o.server !== undefined && o.views) };
@@ -79,7 +80,7 @@ const threads = (path) => async (h) => list((await getJSON(`https://${h}${path}`
 const mbin = async (h) => list((await getJSON(`https://${h}/api/entries?sort=top&time=1d&perPage=30`)).items)
   .filter((e) => !e.isAdult).map((e) => item({ url: e.apId || `https://${h}/m/${e.magazine?.name}/t/${e.entryId}`, date: e.createdAt,
     title: e.title, text: mdToText(e.body), author: e.magazine?.name, server: h, m: [num(e.favourites) + num(e.uv), 0, e.numComments] }));
-const peertube = async (h) => list((await getJSON(`https://${h}/api/v1/videos?sort=-publishedAt&count=30&nsfw=false&isLocal=true`)).data)
+const peertube = async (h) => list((await getJSON(`https://${h}/api/v1/videos?sort=-publishedAt&count=30&nsfw=false&isLocal=true`, 45000, { retries: 2 })).data)
   .filter((v) => !v.nsfw && !v.isLive).map((v) => item({ url: v.url, date: v.publishedAt, title: v.name, text: v.truncatedDescription,
     author: v.channel?.displayName, server: h, lang: v.language?.id, tags: v.tags, video: true,
     image: v.thumbnailPath && `https://${h}${v.thumbnailPath}`, views: true, m: [v.likes, 0, v.comments, v.views] }));
@@ -98,7 +99,8 @@ const SRC = {
   Lemmy: [['lemmy'], Infinity, threads('/api/v3/post/list?sort=TopDay&type_=Local&limit=30'), ['lemmy.world']],
   PieFed: [['piefed'], Infinity, threads('/api/alpha/post/list?sort=TopDay&type_=Local&limit=30'), ['piefed.social']],
   Mbin: [['mbin', 'kbin'], Infinity, mbin, ['fedia.io']],
-    PeerTube: [['peertube'], Infinity, peertube, ['framatube.org']],
+    // PeerTube: doar servere alese manual (calitate și conținut potrivit pentru familie)
+  PeerTube: [[], 12, peertube, ['framatube.org', 'video.blender.org', 'tilvids.com', 'peertube.tv', 'tube.tchncs.de', 'diode.zone', 'urbanists.video', 'spectra.video', 'makertube.net', 'tube.kockatoo.org', 'video.hardlimit.com', 'peertube.uno']],
   Misskey: [['misskey', 'sharkey'], Infinity, misskey, ['misskey.io']],
 };
 

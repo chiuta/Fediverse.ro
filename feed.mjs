@@ -1,5 +1,7 @@
 // feed.mjs — Fediverse.ro collector. Finds working Romanian Fediverse instances (any software) and Romanian-language posts.
 // Used both by the 6-hourly GitHub Action (scripts/update.mjs) and, as a live fallback, by the page itself.
+import { isClean } from './filter.mjs';
+
 // ---- shared helpers (no dependencies; Node >= 24 and modern browsers) ----
 const IS_NODE = typeof window === 'undefined';
 
@@ -629,7 +631,7 @@ export async function collect(opts = {}) {
   const own = (p) => p.host === p.via;
   const { trusted } = trustedHosts(all, (p) => (own(p) ? p.host : ''), (p) => p.r.ro);
   const keep = (p) => p.declared !== false && acceptRo(p.r, p.declared === true, own(p) && (trusted.has(p.host) || p.host.endsWith('.ro')));
-  const ok = all.filter(keep);
+  const ok = all.filter(keep).filter((p) => isClean({ title: p.title, text: p.text, url: p.url, author: `${p.author?.name || ''} ${p.author?.acct || ''}` }));
   const rejected = all.length - ok.length;
   const verified = new Map();
   for (const p of ok) if (own(p)) verified.set(p.host, (verified.get(p.host) || 0) + 1);

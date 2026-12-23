@@ -1,6 +1,6 @@
 // Cel mai bun conținut public din Fediverse → top/data.json. Lista de servere: FediDB (https://fedidb.com).
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, rename } from 'node:fs/promises';
+import { readFile, writeFile, rename, mkdir, readdir, unlink } from 'node:fs/promises';
 import { NET, getJSON, postJSON, pool, htmlToText, mdToText, cleanText, safeUrl, cleanHost, hostOf, isoDate, num } from '../feed.mjs';
 import { langOf, writePages } from './pages.mjs';
 import { isClean } from '../filter.mjs';
@@ -177,5 +177,12 @@ await writePages(langs);
 // limbile rămase sub prag își păstrează lista anterioară
 for (const [l, list] of Object.entries(lists)) await save(`../top/${l}/data.json`, list);
 await save('../top/data.json', newestFirst(Object.values(lists).flatMap((l) => rank(l).slice(0, 15))));
+await mkdir(new URL('../top/archive/', import.meta.url), { recursive: true });
+const dir = new URL('../top/archive/', import.meta.url), day = generatedAt.slice(0, 10);
+const main = JSON.parse(await readFile(new URL('../top/data.json', import.meta.url), 'utf8'));
+await writeFile(new URL(`${day}.json`, dir), JSON.stringify({ ...main, posts: [...main.posts].sort((a, b) => b.score - a.score).slice(0, 50) }) + '\n');
+const days = (await readdir(dir)).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse();
+for (const f of days.slice(30)) await unlink(new URL(f, dir));
+await writeFile(new URL('index.json', dir), JSON.stringify(days.slice(0, 30).map((f) => f.slice(0, 10))) + '\n');
 await writeVideoFeed(Object.values(lists).flatMap((l) => rank(l)));
 console.log(Object.fromEntries(Object.entries(lists).map(([l, x]) => [l, x.length])));

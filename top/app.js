@@ -249,7 +249,17 @@ function myTop() {
       return el('label', {}, c, ` ${n}`);
     })));
 }
+const day = new URLSearchParams(location.search).get('zi') || '';
+async function archive() {
+  try {
+    const days = await (await fetch(`${main ? '' : '../'}archive/index.json`, { cache: 'no-cache' })).json();
+    const sel = el('select', { ariaLabel: T[10] }, new Option(`${T[10]}: ${T[11]}`, ''), ...days.map((d) => new Option(`${T[10]}: ${new Date(d).toLocaleDateString(code, { day: 'numeric', month: 'long' })}`, d)));
+    sel.value = day; sel.onchange = () => location.assign(sel.value ? `?zi=${sel.value}` : location.pathname);
+    $('view').before(sel);
+  } catch {}
+}
 function extras() {
+  archive();
   myTop();
   listen();
   const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
@@ -282,11 +292,11 @@ function render() {
   featured(!platform || platform === 'PeerTube' ? !q && !onlySaved && !page : false);
   translate();
   // filtrele rămân în adresă, ca să poată fi trimise
-  history.replaceState(null, '', location.pathname + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));
+  history.replaceState(null, '', location.pathname + location.search + (platform || q ? '#' + new URLSearchParams({ ...(platform && { p: platform }), ...(q && { q }) }) : ''));
   for (const b of $('nav').children) b.ariaPressed = String(b.value === platform);
 }
 (async () => {
-  try { data = await (await fetch('data.json', { cache: 'no-cache' })).json(); }
+  try { data = await (await fetch(/^\d{4}-\d\d-\d\d$/.test(day) ? `${main ? '' : '../'}archive/${day}.json` : 'data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
   data.posts = data.posts.map(safe);
   cluster(data.posts);

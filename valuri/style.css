@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
-header{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
 a{color:var(--accent)}
 .sp{flex:1}
 .brand{font-weight:700;text-decoration:none}
@@ -19,7 +19,7 @@ button{cursor:pointer}
 button.primary{background:linear-gradient(135deg,#8fa8ff,#6ee7c8);color:#04101f;border:0;font-weight:600}
 h2{font-size:1rem;color:var(--muted)}
 #list{list-style:none;padding:0}
-#list button{width:100%;text-align:left;margin-bottom:6px}
+#list button{width:100%;text-align:start;margin-bottom:6px}
 #status{min-height:1.5em;color:var(--accent2);margin:0 0 6px}
 #bar{position:sticky;top:0;z-index:2}
 .av{width:30px;height:30px;border-radius:50%;vertical-align:middle;background:var(--card2)}
@@ -29,11 +29,12 @@ h2{font-size:1rem;color:var(--muted)}
 .meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;flex-wrap:wrap}
 .meta b{color:var(--text)}
 .body p{margin:.4em 0}
-.acts button{font-size:.85rem;padding:3px 9px;margin:0 6px 0 0}
-.kids{margin-left:12px;padding-left:12px;border-left:2px solid var(--line)}
-.kids .kids .kids .kids .kids{margin-left:0;padding-left:6px}
+.acts button{font-size:.85rem;padding:3px 9px;margin-inline-end:6px}
+.kids{margin-inline-start:12px;padding-inline-start:12px;border-inline-start:2px solid var(--line)}
+.kids .kids .kids .kids .kids{margin-inline-start:0;padding-inline-start:6px}
 .media img{max-width:100%;max-height:260px;border-radius:10px}
 .reply{margin-top:8px}
 .empty{color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){.blip{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 span.av{display:inline-grid;place-items:center;font-weight:700;color:var(--accent)}
+#lang{max-width:9.5em}

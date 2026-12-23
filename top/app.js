@@ -82,7 +82,7 @@ async function translate() {
 const tx = (node) => (node.classList.add('tx'), node);
 const card = (p) => el('article', {}, p.image && el('a', { href: p.url, className: 'cover', target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, img(p.image)),
   el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), isNew(p) && el('span', { className: 'isnew', textContent: T[2] }), save(p)), meta(p),
-    el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))), p.title && p.text && tx(el('p', { textContent: p.text }))), reason(p), report(p)));
+    el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))), p.title && p.text && tx(el('p', { textContent: p.text }))), others(p), reason(p), report(p)));
 // cardul cu limba textului, pentru traducere
 const from = (p, node) => { if (p.lang) node.dataset.from = p.lang; return node; };
 // 1 … 4 5 6 … 20
@@ -213,6 +213,30 @@ function listen() {
   addEventListener('pagehide', () => speechSynthesis.cancel());
   $('view').before(b);
 }
+const words = (p) => new Set((p.title || p.text || '').toLowerCase().replace(/https?:\/\/\S+/g, '').match(/[\p{L}\p{N}]{3,}/gu) || []);
+const extLink = (p) => ((p.text || '').match(/https?:\/\/[^\s<>"]+\/[^\s<>"]{8,}/) || [''])[0].replace(/[?#].*|[.,)…]+$/g, '');
+const same = new Map(); // url → grupul de postări despre același subiect
+function cluster(list) {
+  const groups = [];
+  for (const p of [...list].sort((a, b) => b.score - a.score)) {
+    const w = words(p), l = extLink(p);
+    let g = groups.find((x) => {
+      if (l && x.l === l) return true;
+      if (w.size < 5 || x.w.size < 5) return false;
+      const n = [...w].filter((k) => x.w.has(k)).length;
+      return n / (w.size + x.w.size - n) >= 0.6;
+    });
+    if (!g) groups.push(g = { w, l, items: [] });
+    g.items.push(p); same.set(p.url, g);
+  }
+}
+// din fiecare grup rămâne prima postare din listă
+const once = (list) => { const seen = new Set(); return list.filter((p) => { const g = same.get(p.url) || p; return !seen.has(g) && seen.add(g); }); };
+function others(p) {
+  const rest = (same.get(p.url)?.items || []).filter((x) => x.url !== p.url);
+  return rest.length ? el('details', { className: 'others' }, el('summary', { textContent: T[6].replace('{n}', rest.length) }),
+    ...rest.map((x) => el('div', {}, link(x, `${x.server}: ${head(x)}`)))) : null;
+}
 function extras() {
   listen();
   const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
@@ -226,6 +250,7 @@ function render() {
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
   found.sort((a, b) => key(b) - key(a));
+  if (!onlySaved) found.splice(0, found.length, ...once(found));
   listed = found.slice(page * PER);
   // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
   const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
@@ -251,6 +276,7 @@ function render() {
   try { data = await (await fetch('data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
   data.posts = data.posts.map(safe);
+  cluster(data.posts);
   fetch(`${main ? '' : '../'}videos.json`, { cache: 'no-cache' }).then((r) => r.json()).then((v) => { newVideos = v.map(safe).filter((p) => p.image && /^https:/.test(p.url)); render(); }).catch(() => {});
   $('updated').textContent = `${updated}: ${new Date(data.generatedAt).toLocaleString(code)}`;
   const count = (a) => a.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());

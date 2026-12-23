@@ -160,7 +160,7 @@ const avatar = a => {
   return src ? el('img', { ...o, src, alt: '@' + a.acct }) : el('span', o, a.acct[0].toUpperCase());
 };
 function blip(p) {
-  const content = el('div'); content.append(clean(p.content));
+  const content = el('div', { dir: 'auto' }); content.append(clean(p.content));
   const hidden = p.spoiler_text || p.sensitive;
   const media = el('div', { className: 'media' }, ...(p.media_attachments || []).map(m => {
     const src = safeUrl(m.preview_url), href = safeUrl(m.url);

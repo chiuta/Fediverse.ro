@@ -76,3 +76,4 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 .mute summary{cursor:pointer}.mute input{display:block;margin-top:.4rem;min-width:min(20rem,70vw);padding:.4rem .6rem}
 .isnew{margin-inline-end:auto;margin-inline-start:.5rem;padding:.1rem .5rem;border-radius:99px;border:1px solid currentColor;font-size:.72rem;font-weight:700}
 .others{font-size:.84rem;margin:.4rem 0}.others summary{cursor:pointer;font-weight:600}.others div{margin-top:.3rem}
+.mine summary{cursor:pointer}.mine label{display:inline-block;margin:0 .8rem .4rem 0}.mine p{margin:.4rem 0;font-size:.84rem;color:var(--mute)}

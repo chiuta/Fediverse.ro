@@ -237,7 +237,17 @@ function others(p) {
   return rest.length ? el('details', { className: 'others' }, el('summary', { textContent: T[6].replace('{n}', rest.length) }),
     ...rest.map((x) => el('div', {}, link(x, `${x.server}: ${head(x)}`)))) : null;
 }
+let mine = new Set((store('mine') || '').split(',').filter(Boolean).map(Number));
+function myTop() {
+  const names = (CATS[code] || CATS.en).slice(1, -1);
+  $('view').before(el('details', { className: 'mine' }, el('summary', { textContent: `⭐ ${T[8]}` }), el('p', { textContent: T[9] }),
+    ...names.map((n, i) => {
+      const c = el('input', { type: 'checkbox', checked: mine.has(i), onchange: () => { if (c.checked) mine.add(i); else mine.delete(i); store('mine', [...mine].join(',')); page = 0; render(); } });
+      return el('label', {}, c, ` ${n}`);
+    })));
+}
 function extras() {
+  myTop();
   listen();
   const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
     onchange: () => { store('mute', input.value); setMuted(input.value); page = 0; render(); } });
@@ -249,7 +259,7 @@ function render() {
   const found = (onlySaved ? [...saved] : data.posts).filter((p) => ok(p) && (!platform || p.platform === platform)
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
-  found.sort((a, b) => key(b) - key(a));
+  found.sort((a, b) => (mine.size ? mine.has(catOf(b)) - mine.has(catOf(a)) : 0) || key(b) - key(a));
   if (!onlySaved) found.splice(0, found.length, ...once(found));
   listed = found.slice(page * PER);
   // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top

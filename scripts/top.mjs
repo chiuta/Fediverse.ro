@@ -106,14 +106,14 @@ const writefreely = async () => {
 
 // platformă: [slug-uri FediDB, câte servere, funcție, servere de rezervă]
 const SRC = {
-  Mastodon: [['mastodon', 'hometown'], Infinity, mastodon, ['mastodon.social']],
-  Pixelfed: [['pixelfed'], Infinity, pixelfed, ['pixelfed.social']],
-  Lemmy: [['lemmy'], Infinity, threads('/api/v3/post/list?sort=TopDay&type_=Local&limit=30'), ['lemmy.world']],
-  PieFed: [['piefed'], Infinity, threads('/api/alpha/post/list?sort=TopDay&type_=Local&limit=30'), ['piefed.social']],
-  Mbin: [['mbin', 'kbin'], Infinity, mbin, ['fedia.io']],
+  Mastodon: [['mastodon', 'hometown'], 2000, mastodon, ['mastodon.social']],
+  Pixelfed: [['pixelfed'], 100, pixelfed, ['pixelfed.social']],
+  Lemmy: [['lemmy'], 45, threads('/api/v3/post/list?sort=TopDay&type_=Local&limit=30'), ['lemmy.world']],
+  PieFed: [['piefed'], 20, threads('/api/alpha/post/list?sort=TopDay&type_=Local&limit=30'), ['piefed.social']],
+  Mbin: [['mbin', 'kbin'], 11, mbin, ['fedia.io']],
     // PeerTube: doar servere alese manual (calitate și conținut potrivit pentru familie)
   PeerTube: [[], 12, peertube, ['framatube.org', 'video.blender.org', 'tilvids.com', 'peertube.tv', 'tube.tchncs.de', 'diode.zone', 'urbanists.video', 'spectra.video', 'makertube.net', 'tube.kockatoo.org', 'video.hardlimit.com', 'peertube.uno']],
-  Misskey: [['misskey', 'sharkey'], Infinity, misskey, ['misskey.io']],
+  Misskey: [['misskey', 'sharkey'], 400, misskey, ['misskey.io']],
 };
 
 export function rank(items, now = Date.now()) {

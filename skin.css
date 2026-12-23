@@ -25,3 +25,10 @@ h2::after{width:44px;height:3px;background:var(--accent)}
   .vstrip{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}
 }
 @media(min-width:821px){header.top .btn-menu{display:none}}
+/* antet compact: postările apar din primul ecran */
+.hero{padding:14px 0 4px}
+.hero h1{font-size:clamp(1.8rem,4vw,2.4rem);margin:0}
+.hero .sub{margin:2px 0 10px}
+.hero .info{display:none}
+#azi{padding-top:14px}
+#azi h2{font-size:clamp(1.3rem,3vw,1.7rem);margin-top:0}

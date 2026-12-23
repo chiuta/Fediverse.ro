@@ -24,7 +24,7 @@ const why = (p) => {
   return `${inTopT} ${rankOf.has(p) ? `#${rankOf.get(p)} · ` : ''}${scoreT} ${p.score} = ${parts.filter(Boolean).join(' + ')} · ${Math.round(perHour(p) * 10) / 10} ${hourT}`;
 };
 const reason = (p) => el('div', { className: 'why', textContent: why(p) });
-let data, platform = '', page = 0;
+let data, platform = '', page = 0, newVideos = [];
 if (store('theme')) document.documentElement.dataset.theme = store('theme');
 $('theme').onclick = () => {
   const d = document.documentElement, dark = d.dataset.theme ? d.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
@@ -126,9 +126,10 @@ function render() {
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
   found.sort((a, b) => key(b) - key(a));
-  const videos = data.posts.filter((p) => p.video && p.image && (!platform || p.platform === platform)).sort((a, b) => b.score - a.score).slice(0, 8);
+  // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
+  const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   $('videoBox').hidden = !videos.length;
-  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), report(p))));
+  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), p.category && el('div', { className: 'cat', textContent: p.category }), report(p))));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));
@@ -145,6 +146,7 @@ function render() {
   try { data = await (await fetch('data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
   data.posts = data.posts.map(safe);
+  fetch(`${main ? '' : '../'}videos.json`, { cache: 'no-cache' }).then((r) => r.json()).then((v) => { newVideos = v.map(safe).filter((p) => p.image && /^https:/.test(p.url)); render(); }).catch(() => {});
   $('updated').textContent = `${updated}: ${new Date(data.generatedAt).toLocaleString(code)}`;
   const count = (a) => a.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
   const platforms = count(data.posts.map((p) => p.platform));

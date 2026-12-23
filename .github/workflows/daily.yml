@@ -31,6 +31,10 @@ jobs:
           check-latest: true
       - name: Colectează instanțele și conținutul
         run: node scripts/update.mjs
+      - name: Videoclipuri noi
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/videos.mjs
       - name: Top Fediverse
         continue-on-error: true
         timeout-minutes: 100

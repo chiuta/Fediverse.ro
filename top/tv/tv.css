@@ -8,3 +8,4 @@ button[aria-pressed="true"],#start{background:#8a3fd6;border-color:#8a3fd6;color
 #queue{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
 #queue button{width:100%;height:100%;border-radius:10px;padding:.3rem;text-align:start;display:flex;flex-direction:column;gap:.3rem;font-size:.82rem}
 #queue button[aria-current]{border-color:#b57bff;border-width:2px}#queue img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+@media(max-width:600px){#cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#cats button{flex:none}header,main{padding-inline:.7rem}#queue{grid-template-columns:1fr 1fr}}

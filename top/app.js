@@ -258,7 +258,32 @@ async function archive() {
     $('view').before(sel);
   } catch {}
 }
+// modul ziar: prima pagină, apoi câte o pagină pe categorie (ca modul TV, dar de citit)
+function newspaper() {
+  const posts = once(data.posts.filter(ok)).sort((a, b) => b.score - a.score);
+  if (!posts.length) return;
+  const names = CATS[code] || CATS.en;
+  const pages = [['', posts.slice(0, 13)], ...names.slice(1).map((n, i) => [n, posts.filter((p) => catOf(p) === i).slice(0, 12)]).filter(([, l]) => l.length)];
+  let n = 0;
+  const box = el('dialog', { className: 'paper', ariaLabel: T[12] }), sheet = el('div', { className: 'sheet' }), section = el('p', { className: 'section' });
+  const story = (p, i) => from(p, el('article', { className: i ? '' : 'lead' }, el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))),
+    p.image && el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, thumb(p.image)),
+    p.title && p.text && tx(el('p', { textContent: p.text }))), el('small', { textContent: [p.author, p.server, ago(p.date)].filter(Boolean).join(' · ') })));
+  const show = (d) => {
+    n = (n + d + pages.length) % pages.length;
+    const [name, list] = pages[n];
+    section.textContent = `${name || 'Top'} · ${n + 1}/${pages.length}`;
+    sheet.replaceChildren(...list.map(story)); box.scrollTop = 0; translate();
+  };
+  const b = (text, label, fn) => el('button', { type: 'button', textContent: text, ariaLabel: label, title: label, onclick: fn });
+  box.append(el('div', { className: 'tools2' }, b('‹', '‹', () => show(-1)), b('›', '›', () => show(1)), b(`🖨 ${T[13]}`, T[13], () => print()), b('✕', '✕', () => box.close())),
+    el('header', {}, el('h2', { textContent: 'Fediverse News' }), el('p', { textContent: new Date(data.generatedAt).toLocaleDateString(code, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }), section), sheet);
+  box.onkeydown = (e) => { if (e.key === 'ArrowLeft') show(-1); if (e.key === 'ArrowRight') show(1); };
+  box.onclose = () => box.remove();
+  document.body.append(box); box.showModal(); show(0);
+}
 function extras() {
+  $('view').before(el('button', { type: 'button', className: 'zbtn', textContent: `📰 ${T[12]}`, onclick: newspaper }));
   archive();
   myTop();
   listen();

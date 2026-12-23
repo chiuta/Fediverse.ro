@@ -151,7 +151,7 @@ try {
     if (i) (byLang.ro ||= []).push({ ...i, platform: x.platform, lang: 'ro', date: i.date });
   }
 } catch {}
-const roTags = ['mastodon.social', 'mstdn.social', 'mastodon.online'].flatMap((h) => ['romania', 'românia', 'bucuresti', 'cluj', 'stiri'].map((t) => [h, t]));
+const roTags = ['mastodon.social', 'mastodon.online'].flatMap((h) => ['romania', 'românia', 'bucuresti', 'cluj', 'stiri'].map((t) => [h, t]));
 await pool(roTags, 5, async ([h, t]) => {
   try {
     for (const s of await getJSON(`https://${h}/api/v1/timelines/tag/${encodeURIComponent(t)}?limit=40`)) {

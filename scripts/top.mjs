@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, rename, mkdir, readdir, unlink } from 'node:fs/promises';
 import { NET, getJSON, postJSON, pool, htmlToText, mdToText, cleanText, safeUrl, cleanHost, hostOf, isoDate, num } from '../feed.mjs';
 import { langOf, writePages } from './pages.mjs';
-import { isClean } from '../filter.mjs';
+import { isClean, optedOut } from '../filter.mjs';
 import { writeVideoFeed } from './rss.mjs';
 
 const OUT = new URL('../top/data.json', import.meta.url);
@@ -12,6 +12,12 @@ const PAGES = 2000, PER_LANG = 100, MIN_ITEMS = 12, MIN_SCORE = 5, MAX_AGE = 72 
 // servere excluse: conținut pentru adulți sau ură
 const BLOCK = /(nsfw|porn|hentai|lewd|xxx|sex|spinster|poa\.st|gleasonator|kiwifarms|tankie|pocketnet|baraag|pawoo)/i;
 const errors = [];
+const DENY = JSON.parse(await readFile(new URL('../top/blocklist.json', import.meta.url), 'utf8'));
+const denied = (p) => DENY.hosts.includes(p.server) || DENY.hosts.includes(hostOf(p.url)) || DENY.urls.includes(p.url) || DENY.authors.includes(`${p.author}@${p.server}`);
+// servere mari, cu moderare cunoscută; celelalte vorbesc doar pentru ele și au scorul plafonat
+const TRUSTED = new Set(('mastodon.social mstdn.social mas.to mastodon.online fosstodon.org hachyderm.io chaos.social social.tchncs.de mastodon.nl piaille.fr mastodon.uno masto.es mastodonsweden.se troet.cafe mastodon.cl pixelfed.social lemmy.world feddit.org '
+  + 'framatube.org video.blender.org tilvids.com peertube.tv tube.tchncs.de diode.zone urbanists.video spectra.video makertube.net tube.kockatoo.org video.hardlimit.com peertube.uno').split(' '));
+const MIN_MAU = 20, BIG_MAU = 1000, CAP = 200;
 
 // toate serverele funcționale (văzute de FediDB în ultimele 7 zile)
 async function servers() {
@@ -25,7 +31,12 @@ async function servers() {
       all.push({ host: cleanHost(s.domain), sw: s.software?.slug, mau: num(s.stats?.monthly_active_users, 1e8) });
     }
     url = j.links?.next;
+    await new Promise((r) => setTimeout(r, 700));
   }
+  const cache = new URL('../top/servers.json', import.meta.url);
+  let old = []; try { old = JSON.parse(await readFile(cache, 'utf8')); } catch {}
+  if (url) { const have = new Set(all.map((s) => s.host)); all.push(...old.filter((s) => !have.has(s.host))); }
+  await writeFile(cache, JSON.stringify(all) + '\n');
   return all.filter((s) => s.host && s.sw && !BLOCK.test(s.host)).sort((a, b) => b.mau - a.mau);
 }
 // domenii suspendate public de servere mari (comparate prin amprenta SHA-256)
@@ -62,12 +73,12 @@ const item = (o) => {
 const list = (x) => (Array.isArray(x) ? x : []);
 
 const mastodon = async (h) => list(await getJSON(`https://${h}/api/v1/trends/statuses?limit=40`))
-  .filter((s) => !s.sensitive && !s.spoiler_text).map((s) => item({ url: s.url, date: s.created_at, text: htmlToText(s.content),
+  .filter((s) => !s.sensitive && !s.spoiler_text && !optedOut(s.account)).map((s) => item({ url: s.url, date: s.created_at, text: htmlToText(s.content),
     author: s.account?.display_name || s.account?.username, server: h, lang: s.language, tags: list(s.tags).map((t) => t.name),
     image: s.media_attachments?.[0]?.preview_url || s.card?.image, video: s.media_attachments?.[0]?.type === 'video',
     m: [s.favourites_count, s.reblogs_count, s.replies_count] }));
 const pixelfed = async (h) => list(await getJSON(`https://${h}/api/pixelfed/v2/discover/posts/trending?range=daily`))
-  .filter((s) => !s.sensitive && !s.spoiler_text).map((s) => item({ url: s.url, date: s.created_at, text: s.content_text || htmlToText(s.content),
+  .filter((s) => !s.sensitive && !s.spoiler_text && !optedOut(s.account)).map((s) => item({ url: s.url, date: s.created_at, text: s.content_text || htmlToText(s.content),
     author: s.account?.username, server: h, image: s.media_attachments?.[0]?.preview_url,
     m: [s.favourites_count, s.reblogs_count, s.reply_count] }));
 const misskey = async (h) => list(await postJSON(`https://${h}/api/notes/featured`, { limit: 30 }))
@@ -125,18 +136,23 @@ const posts = [], counts = {};
 const jobs = Object.entries(SRC);
 jobs.push(['WriteFreely', [[], 1, writefreely, ['read.write.as']]]);
 await Promise.all(jobs.map(async ([name, [slugs, n, fn, fallback]]) => {
-  const hosts = [...new Set([...fallback, ...all.filter((s) => slugs.includes(s.sw)).map((s) => s.host)])].slice(0, n);
+  const hosts = [...new Set([...fallback, ...all.filter((s) => slugs.includes(s.sw) && s.mau >= MIN_MAU).map((s) => s.host)])].slice(0, n);
+  const mau = new Map(all.map((s) => [s.host, s.mau]));
+  const vouch = (h, list) => (TRUSTED.has(h) || fallback.includes(h) || mau.get(h) >= BIG_MAU ? list : list.filter((i) => hostOf(i.url) === h).map((i) => ({ ...i, score: Math.min(i.score, CAP) })));
   let ok = 0;
   // se păstrează doar postările recente, ca memoria să rămână mică
-  const res = await pool(hosts, 40, async (h) => { const r = await fn(h); ok++; return r.filter((i) => i && Date.now() - Date.parse(i.date) <= (i.video ? 14 * 864e5 : MAX_AGE) && !isBlocked(blocked, hostOf(i.url))); });
+  const res = await pool(hosts, 40, async (h) => { const r = await fn(h); ok++; return vouch(h, r.filter(Boolean)).filter((i) => i && Date.now() - Date.parse(i.date) <= (i.video ? 14 * 864e5 : MAX_AGE) && !isBlocked(blocked, hostOf(i.url))); });
   const uniq = new Map();
   for (const i of res.flatMap((r) => r || [])) if (!(uniq.get(i.url)?.score >= i.score)) uniq.set(i.url, i);
   const got = [...uniq.values()]
     .map((i) => ({ ...i, platform: name, lang: langOf(`${i.title} ${i.text}`, i.lang) }));
   posts.push(...got); counts[name] = { queried: hosts.length, answered: ok, posts: got.length };
 }));
+const key = (p) => `${p.title} ${p.text}`.toLowerCase().replace(/[^\p{L}]+/gu, '').slice(0, 80);
+const copies = new Map(); for (const p of posts) copies.set(key(p), (copies.get(key(p)) || 0) + 1);
+posts.splice(0, posts.length, ...posts.filter((p) => !denied(p) && (key(p).length < 20 || copies.get(key(p)) < 3)));
 console.log(counts, errors);
-if (posts.length < 50) { console.error('Too little collected; keeping previous top/data.json.'); process.exit(0); }
+if (posts.length < 50 || !all.length) { console.error('Too little collected; keeping previous top/data.json.'); process.exit(0); }
 let software = prev?.software || []; try { software = await stats(); } catch (e) { errors.push('FediDB software: ' + e.message); }
 
 // o listă pentru fiecare limbă; pagina apare doar dacă are destule postări apreciate
@@ -155,7 +171,7 @@ const roTags = ['mastodon.social', 'mastodon.online'].flatMap((h) => ['romania',
 await pool(roTags, 5, async ([h, t]) => {
   try {
     for (const s of await getJSON(`https://${h}/api/v1/timelines/tag/${encodeURIComponent(t)}?limit=40`)) {
-      if (s.sensitive || s.spoiler_text || s.visibility !== 'public' || s.account?.bot || s.language !== 'ro' || Date.now() - Date.parse(s.created_at) > MAX_AGE) continue;
+      if (s.sensitive || s.spoiler_text || s.visibility !== 'public' || s.account?.bot || optedOut(s.account) || s.language !== 'ro' || Date.now() - Date.parse(s.created_at) > MAX_AGE) continue;
       const i = item({ url: s.url, date: s.created_at, text: htmlToText(s.content), author: s.account.display_name || s.account.username, server: hostOf(s.url), image: s.media_attachments?.[0]?.preview_url, tags: (s.tags || []).map((x) => x.name), m: [s.favourites_count, s.reblogs_count, s.replies_count] });
       if (i && !isBlocked(blocked, hostOf(i.url))) (byLang.ro ||= []).push({ ...i, platform: 'Mastodon', lang: 'ro' });
     }
@@ -165,34 +181,39 @@ const newestFirst = (a) => a.sort((x, y) => y.date.localeCompare(x.date));
 const lists = {};
 for (const [l, items] of Object.entries(byLang)) {
   // la limbile cu puține postări apreciate se arată tot ce există
-  let liked = l === 'ro' ? items : items.filter((p) => p.score >= MIN_SCORE);
-  if (liked.length < MIN_ITEMS) liked = items;
+  const liked = (l === 'ro' ? items : items.filter((p) => p.score >= MIN_SCORE)).filter((p) => !denied(p));
   const top = l === 'ro' ? [...new Map(liked.map((p) => [p.url, p])).values()].slice(0, PER_LANG) : rank(liked);
   if (top.length) lists[l] = newestFirst(top);
 }
 let old = (prev?.langs || []).filter(realLang);
 const langs = [...new Set([...Object.keys(lists), ...old])].sort((a, b) => (lists[b]?.length || 0) - (lists[a]?.length || 0));
 const generatedAt = new Date().toISOString();
+// „în creștere”: puncte pe oră față de o referință veche de cel puțin o oră
+const histUrl = new URL('../top/history.json', import.meta.url);
+let hist = {}; try { hist = JSON.parse(await readFile(histUrl, 'utf8')); } catch {}
+const next = {}, now = Date.parse(generatedAt);
+const riseOf = (p) => {
+  const ref = hist[p.url], hours = ref ? (now - ref[1]) / 36e5 : 0;
+  next[p.url] = ref && hours < 5 ? ref : [p.score, now];
+  return hours >= 1 ? Math.max(0, Math.round((p.score - ref[0]) / hours * 10) / 10) : 0;
+};
 const save = async (path, list) => {
   const u = new URL(path, import.meta.url);
-  // „în creștere”: puncte pe oră față de rularea anterioară (sub o oră se păstrează valoarea veche)
-  let before; try { before = JSON.parse(await readFile(u, 'utf8')); } catch {}
-  const hours = before ? (Date.parse(generatedAt) - Date.parse(before.generatedAt)) / 36e5 : 0;
-  const seen = new Map((before?.posts || []).map((p) => [p.url, p]));
-  list = list.map((p) => { const o = seen.get(p.url); return { ...p, rise: !o ? 0 : hours < 1 ? o.rise || 0 : Math.max(0, Math.round((p.score - o.score) / hours * 10) / 10) }; });
+  list = list.map((p) => ({ ...p, rise: riseOf(p) }));
   await writeFile(new URL(u.href + '.tmp'), JSON.stringify({ generatedAt, langs, counts, software, posts: list, errors }) + '\n');
   await rename(new URL(u.href + '.tmp'), u);
 };
 await writePages(langs);
 // limbile rămase sub prag își păstrează lista anterioară
-for (const [l, list] of Object.entries(lists)) await save(`../top/${l}/data.json`, list);
+for (const l of langs) await save(`../top/${l}/data.json`, lists[l] || []);
 await save('../top/data.json', newestFirst(Object.values(lists).flatMap((l) => rank(l).slice(0, 15))));
 await mkdir(new URL('../top/archive/', import.meta.url), { recursive: true });
 const dir = new URL('../top/archive/', import.meta.url), day = generatedAt.slice(0, 10);
 const main = JSON.parse(await readFile(new URL('../top/data.json', import.meta.url), 'utf8'));
-await writeFile(new URL(`${day}.json`, dir), JSON.stringify({ ...main, posts: [...main.posts].sort((a, b) => b.score - a.score).slice(0, 50) }) + '\n');
+await writeFile(new URL(`${day}.json`, dir), JSON.stringify({ ...main, posts: [...main.posts].sort((a, b) => b.score - a.score) }) + '\n');
 const days = (await readdir(dir)).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().reverse();
 for (const f of days.slice(30)) await unlink(new URL(f, dir));
 await writeFile(new URL('index.json', dir), JSON.stringify(days.slice(0, 30).map((f) => f.slice(0, 10))) + '\n');
+await writeFile(histUrl, JSON.stringify(next) + '\n');
 await writeVideoFeed(Object.values(lists).flatMap((l) => rank(l)));
 console.log(Object.fromEntries(Object.entries(lists).map(([l, x]) => [l, x.length])));

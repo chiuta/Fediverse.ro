@@ -13,3 +13,4 @@ jobs:
           node-version: latest
           check-latest: true
       - run: node scripts/check.mjs
+      - run: node scripts/test.mjs

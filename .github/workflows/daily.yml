@@ -9,6 +9,8 @@ on:
     paths:
       - feed.mjs
       - scripts/**
+      - filter.mjs
+      - top/blocklist.json
       - .github/workflows/daily.yml
 
 permissions:
@@ -60,6 +62,8 @@ jobs:
               writeFileSync("data.json", JSON.stringify(prev, null, 1) + "\n");
             }
           '
+      - name: Verifică înainte de publicare
+        run: node scripts/test.mjs && node scripts/check.mjs
       - name: Commit data.json
         id: commit
         run: |

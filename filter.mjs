@@ -27,6 +27,24 @@ const CJK = /ポルノ|セックス|エロ|おっぱい|ちんこ|まんこ|死�
 const HOSTS = /(^|\.)(apolut\.net|samtripoli\.com|theplattform\.net|funfacts\.de|motoreitaliacarlonegri\.it|cif\.su|tankie\.tube|stiride\.top|europesays\.com|pubeurope\.com)$|porn|nsfw|hentai|xxx|casino/i;
 const SPAM = /\b(advertorial|sponsored|buy now|order now|limited offer|free money|crypto signals?|cod de reducere|comanda acum|castiga bani|bani online)\b/;
 
+// ocoliri uzuale: litere chirilice/grecești în cuvinte latine, cifre în loc de litere, litere spațiate
+const ALIKE = { а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', і: 'i', ѕ: 's', ο: 'o', α: 'a', ε: 'e', ρ: 'p' };
+const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's' };
+function disguised(f) {
+  const out = [];
+  for (const t of f.split(/[^\p{L}\p{N}]+/u)) {
+    if (!/[a-z]/.test(t)) continue;
+    const u = t.replace(/[аеорсхуіѕοαερ]/g, (c) => ALIKE[c]).replace(/(?<=[a-z])[01345]|[01345](?=[a-z])/g, (c) => LEET[c]);
+    if (u !== t) out.push(u);
+  }
+  for (const [run] of f.matchAll(/(?<![\p{L}\p{N}])(?:[a-z0-9][ .*_-]){3,}[a-z0-9](?![\p{L}\p{N}])/gu)) out.push(run.replace(/[^a-z0-9]/g, '').replace(/[01345]/g, (c) => LEET[c]));
+  return out;
+}
+const THREAT = /\b(meriti sa mori|du-te si spanzura|sa mori tu|omorati-i|kill yourself|kys|go die|you deserve to die|should be (exterminated|shot|gassed)|exterminate them|bring dich um|va te pendre|matate)\b/;
+const SCAM = /z-?lib(rary)?\b.{0,40}(official|oficial|rasmiy|domain|domen)|z-lib\.[a-z]+|\b(buy|cheap) (real )?(followers|likes|views|accounts)\b|\bcumpara (urmaritori|aprecieri)\b/;
+// autorul a cerut să nu fie indexat (noindex, „nu mă face descoperit”, #nobot)
+export const optedOut = (a) => !!a && (a.noindex === true || a.discoverable === false || /#\s*(<[^>]*>)*no(bot|index)/i.test(a.note || ''));
+
 // motivul respingerii sau '' dacă postarea e acceptată
 export function rejectReason({ title = '', text = '', author = '', url = '', tags = [] }) {
   const all = `${title}\n${text}\n${tags.join(' ')}\n${author}`, f = fold(all);
@@ -34,9 +52,9 @@ export function rejectReason({ title = '', text = '', author = '', url = '', tag
   const links = `${text} ${url}`.match(/https?:\/\/[^\s/]+/g) || [];
   if (HOSTS.test(host) || links.some((l) => HOSTS.test(l.replace(/^https?:\/\//, '')))) return 'sursă';
   const toks = f.replace(/https?:\/\/\S+/g, ' ').split(/[^\p{L}\p{N}]+/u);
-  if (toks.some((t) => EXACT.has(t) || PREFIX.some((p) => t.startsWith(p))) || CJK.test(all)) return 'limbaj sau temă nepotrivită';
+  if ([...toks, ...disguised(f)].some((t) => EXACT.has(t) || PREFIX.some((p) => t.startsWith(p))) || CJK.test(all) || THREAT.test(f)) return 'limbaj sau temă nepotrivită';
   if (/🔞|🍆|🍑|💦/u.test(all)) return 'limbaj sau temă nepotrivită';
-  if (SPAM.test(f)) return 'reclamă';
+  if (SPAM.test(f) || SCAM.test(f)) return 'reclamă';
   const body = `${title} ${text}`.replace(/https?:\/\/\S+|[#@][^\s#@]+|:\w+:/g, ' ');
   const letters = body.match(/\p{L}/gu)?.length || 0, upper = body.match(/\p{Lu}/gu)?.length || 0;
   if (letters < (/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u.test(body) ? 10 : 25)) return 'prea puțin text';

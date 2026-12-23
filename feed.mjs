@@ -1,6 +1,6 @@
 // feed.mjs — Fediverse.ro collector. Finds working Romanian Fediverse instances (any software) and Romanian-language posts.
 // Used both by the 6-hourly GitHub Action (scripts/update.mjs) and, as a live fallback, by the page itself.
-import { isClean } from './filter.mjs';
+import { isClean, optedOut } from './filter.mjs';
 
 // ---- shared helpers (no dependencies; Node >= 24 and modern browsers) ----
 const IS_NODE = typeof window === 'undefined';
@@ -412,7 +412,7 @@ const isRoTag = (l) => typeof l === 'string' && /^ro([-_]|$)/i.test(l);
 function fromMastodon(s, via, platform) {
   if (!s || typeof s !== 'object' || s.reblog || s.in_reply_to_id || s.sensitive || s.spoiler_text) return null;
   if (s.visibility && s.visibility !== 'public') return null;
-  if (s.account?.bot) return null;
+  if (s.account?.bot || optedOut(s.account)) return null;
   const text = htmlToText(s.content);
   if (cleanText(text, 600).length < 12) return null;
   const declared = s.language ? isRoTag(s.language) : null;

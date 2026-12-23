@@ -70,3 +70,5 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 @keyframes late{from{visibility:hidden}}
 .bar{min-height:3.2rem}.mast{min-height:7rem}
 .cat{font-size:.72rem;font-weight:400;color:var(--mute)}
+#videos{transition:opacity .45s,transform .45s}#videos.out{opacity:0;transform:translateY(8px)}
+#rot{display:flex;justify-content:center;gap:.4rem;margin-bottom:.8rem}#rot[hidden]{display:none}#rot button{min-width:2.6rem;min-height:2rem;cursor:pointer}

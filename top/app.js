@@ -119,6 +119,37 @@ function featured(show) {
       onclick: () => { featUrl = p.url; featured(true); translate(); } }, img(p.image)))),
     el('button', { type: 'button', className: 'allv', textContent: `${allVT} (${videos.length}) →`, onclick: () => { platform = 'PeerTube'; page = 0; render(); $('feed').scrollIntoView(); } }));
 }
+// Left column: six videos at a time, from different categories, rotating by itself.
+const ROT = 6;
+let rotList = [], rotAt = 0, rotStop = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mix(list) {
+  const groups = new Map();
+  for (const p of list) { const k = p.category || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+  const out = [], cols = [...groups.values()];
+  for (let i = 0; out.length < list.length; i++) for (const g of cols) if (g[i]) out.push(g[i]);
+  return out;
+}
+function showVideos() {
+  const n = rotList.length;
+  rotAt = n ? ((rotAt % n) + n) % n : 0;
+  $('videos').replaceChildren(...Array.from({ length: Math.min(ROT, n) }, (_, k) => rotList[(rotAt + k) % n]).map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), p.category && el('div', { className: 'cat', textContent: p.category }), report(p))));
+  let nav = $('rot');
+  if (!nav) {
+    const b = (text, label, fn) => el('button', { type: 'button', textContent: text, ariaLabel: label, title: label, onclick: fn });
+    nav = el('div', { id: 'rot' }, b('‹', 'Înapoi / Previous', () => step(-ROT)), b('', 'Pauză / Pause', () => { rotStop = !rotStop; showVideos(); translate(); }), b('›', 'Înainte / Next', () => step(ROT)));
+    $('videos').before(nav);
+  }
+  nav.hidden = n <= ROT;
+  nav.children[1].textContent = rotStop ? '▶' : '❚❚';
+  nav.children[1].ariaPressed = String(rotStop);
+}
+function step(d) { rotAt += d; showVideos(); translate(); }
+setInterval(() => {
+  const box = $('videoBox');
+  if (rotStop || document.hidden || rotList.length <= ROT || box.matches(':hover') || box.contains(document.activeElement)) return;
+  $('videos').classList.add('out');
+  setTimeout(() => { step(ROT); $('videos').classList.remove('out'); }, 450);
+}, 12000);
 function render() {
   const q = $('q').value.trim().toLowerCase();
   const onlySaved = $('saved').ariaPressed === 'true';
@@ -129,7 +160,8 @@ function render() {
   // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
   const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   $('videoBox').hidden = !videos.length;
-  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), p.category && el('div', { className: 'cat', textContent: p.category }), report(p))));
+  rotList = mix(videos);
+  showVideos();
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));

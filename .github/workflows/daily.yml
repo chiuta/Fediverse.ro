@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-26.04   # confirmed working: earlier runs of this workflow used this label
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
@@ -33,7 +33,10 @@ jobs:
         run: node scripts/update.mjs
       - name: Top Fediverse
         continue-on-error: true
-        run: node scripts/top.mjs
+        timeout-minutes: 100
+        # toate serverele: o dată pe zi (prima rulare programată) sau la rulare manuală / push
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$(date -u +%H)" -lt 6 ]; then node scripts/top.mjs; fi
       - name: Protecție împotriva datelor mult mai mici / shrink guard
         if: github.event_name == 'schedule'
         run: |

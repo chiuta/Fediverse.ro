@@ -13,3 +13,4 @@ nav,.tools,#tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
 article{display:flex;gap:1rem;border-top:1px solid var(--line);padding:.8rem 0}article>div{flex:1}article h3{margin:.2rem 0;font-size:1.05rem}article p{margin:.2rem 0}
 article img{width:120px;height:90px;object-fit:cover;border-radius:6px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);text-align:left;padding:.25rem}
 #langs a{border:1px solid var(--line);border-radius:6px;padding:.2rem .6rem;text-decoration:none}#langs [aria-current=page]{background:var(--acc);color:var(--bg)}
+.why{color:var(--mute);font-size:.8rem;border-left:3px solid var(--acc);padding-left:.5rem;margin-top:.25rem}

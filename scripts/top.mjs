@@ -1,30 +1,53 @@
 // Cel mai bun conținut public din Fediverse → top/data.json. Lista de servere: FediDB (https://fedidb.com).
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, rename } from 'node:fs/promises';
-import { getJSON, postJSON, pool, htmlToText, mdToText, cleanText, safeUrl, cleanHost, hostOf, isoDate, num } from '../feed.mjs';
+import { NET, getJSON, postJSON, pool, htmlToText, mdToText, cleanText, safeUrl, cleanHost, hostOf, isoDate, num } from '../feed.mjs';
 import { langOf, writePages } from './pages.mjs';
 
 const OUT = new URL('../top/data.json', import.meta.url);
 const UA = { 'user-agent': 'RO-portal/1.0 (+https://github.com/chiuta)' };
-const PAGES = 25, PER_LANG = 150, MIN_ITEMS = 12, MIN_SCORE = 5, MAX_AGE = 72 * 36e5;
+const PAGES = 2000, PER_LANG = 100, MIN_ITEMS = 12, MIN_SCORE = 5, MAX_AGE = 72 * 36e5;
 // servere excluse: conținut pentru adulți sau ură
 const BLOCK = /(nsfw|porn|hentai|lewd|xxx|sex|spinster|poa\.st|gleasonator|kiwifarms|tankie|pocketnet|baraag|pawoo)/i;
 const errors = [];
 
+// toate serverele funcționale (văzute de FediDB în ultimele 7 zile)
 async function servers() {
   const all = []; let url = 'https://api.fedidb.org/v1/servers?limit=40';
   for (let i = 0; i < PAGES && url; i++) {
-    const j = await getJSON(url);
-    for (const s of j.data || []) all.push({ host: cleanHost(s.domain), sw: s.software?.slug, mau: num(s.stats?.monthly_active_users, 1e8) });
+    let j;
+    try { j = await getJSON(url, 20000, { retries: 5 }); }
+    catch (e) { errors.push(`FediDB page ${i}: ${e.message}`); break; }   // lista parțială e tot utilă
+    for (const s of j.data || []) {
+      if (s.last_seen_at && Date.now() - Date.parse(s.last_seen_at) > 7 * 864e5) continue;
+      all.push({ host: cleanHost(s.domain), sw: s.software?.slug, mau: num(s.stats?.monthly_active_users, 1e8) });
+    }
     url = j.links?.next;
   }
   return all.filter((s) => s.host && s.sw && !BLOCK.test(s.host)).sort((a, b) => b.mau - a.mau);
 }
+// domenii suspendate public de servere mari (comparate prin amprenta SHA-256)
+async function suspended() {
+  const out = new Set();
+  for (const h of ['mastodon.social', 'mstdn.social', 'mas.to']) {
+    try { for (const b of await getJSON(`https://${h}/api/v1/instance/domain_blocks`)) if (b.severity === 'suspend') out.add(b.digest); }
+    catch (e) { errors.push(`blocklist ${h}: ${e.message}`); }
+  }
+  return out;
+}
+const sha = (h) => createHash('sha256').update(h).digest('hex');
+const isBlocked = (set, host) => host.split('.').slice(0, -1).some((_, i, a) => set.has(sha(host.split('.').slice(i).join('.'))));
 async function stats() {
   const j = await getJSON('https://api.fedidb.org/v1/software');
   return j.map((s) => ({ name: cleanText(s.name, 40), servers: num(s.instance_count, 1e7), mau: num(s.monthly_active_users, 1e9) }))
     .filter((s) => s.servers).sort((a, b) => b.mau - a.mau).slice(0, 25);
 }
 
+// m = [aprecieri, redistribuiri, răspunsuri, vizualizări]; scorul se calculează din ele
+const metrics = (m, byViews) => {
+  const [likes, shares, replies, views] = [0, 1, 2, 3].map((i) => num(m?.[i], 1e7));
+  return { m: [likes, shares, replies, views], score: Math.min(byViews ? views + 5 * likes : likes + 2 * shares + replies, 1e7) };
+};
 const item = (o) => {
   const url = safeUrl(o.url, true), date = isoDate(o.date);
   const plain = String(o.text || '').replace(/\$\[[\w.=,-]+ /g, '').replace(/\]{2,}/g, '');
@@ -32,7 +55,7 @@ const item = (o) => {
   if (!url || !date || !(title || text || o.image) || BLOCK.test(hostOf(url))) return null;
   return { url, date, title, text, author: cleanText(o.author, 80), server: o.server, image: safeUrl(o.image, true),
     tags: (o.tags || []).map((t) => cleanText(t, 30).toLowerCase()).filter(Boolean).slice(0, 5),
-    lang: String(o.lang || '').slice(0, 2).toLowerCase(), video: !!o.video, score: num(o.score, 1e7) };
+    lang: String(o.lang || '').slice(0, 2).toLowerCase(), video: !!o.video, ...metrics(o.m, o.video && o.server !== undefined && o.views) };
 };
 const list = (x) => (Array.isArray(x) ? x : []);
 
@@ -40,26 +63,26 @@ const mastodon = async (h) => list(await getJSON(`https://${h}/api/v1/trends/sta
   .filter((s) => !s.sensitive && !s.spoiler_text).map((s) => item({ url: s.url, date: s.created_at, text: htmlToText(s.content),
     author: s.account?.display_name || s.account?.username, server: h, lang: s.language, tags: list(s.tags).map((t) => t.name),
     image: s.media_attachments?.[0]?.preview_url || s.card?.image, video: s.media_attachments?.[0]?.type === 'video',
-    score: num(s.favourites_count) + 2 * num(s.reblogs_count) + num(s.replies_count) }));
+    m: [s.favourites_count, s.reblogs_count, s.replies_count] }));
 const pixelfed = async (h) => list(await getJSON(`https://${h}/api/pixelfed/v2/discover/posts/trending?range=daily`))
   .filter((s) => !s.sensitive && !s.spoiler_text).map((s) => item({ url: s.url, date: s.created_at, text: s.content_text || htmlToText(s.content),
     author: s.account?.username, server: h, image: s.media_attachments?.[0]?.preview_url,
-    score: num(s.favourites_count) + 2 * num(s.reblogs_count) + num(s.reply_count) }));
+    m: [s.favourites_count, s.reblogs_count, s.reply_count] }));
 const misskey = async (h) => list(await postJSON(`https://${h}/api/notes/featured`, { limit: 30 }))
   .filter((n) => !n.cw && !list(n.files).some((f) => f.isSensitive)).map((n) => item({ url: `https://${h}/notes/${n.id}`, date: n.createdAt,
     text: n.text, author: n.user?.name || n.user?.username, server: h, image: n.files?.[0]?.thumbnailUrl, tags: n.tags,
-    score: Object.values(n.reactions || {}).reduce((a, b) => a + num(b), 0) + 2 * num(n.renoteCount) + num(n.repliesCount) }));
+    m: [Object.values(n.reactions || {}).reduce((a, b) => a + num(b), 0), n.renoteCount, n.repliesCount] }));
 const threads = (path) => async (h) => list((await getJSON(`https://${h}${path}`)).posts)
   .filter((p) => !p.post?.nsfw && !p.community?.nsfw && !p.post?.removed && !p.post?.deleted)
   .map((p) => item({ url: p.post.ap_id, date: p.post.published, title: p.post.name || p.post.title, text: mdToText(p.post.body),
-    author: p.community?.name, server: h, image: p.post.thumbnail_url, score: num(p.counts?.score) + num(p.counts?.comments) }));
+    author: p.community?.name, server: h, image: p.post.thumbnail_url, m: [p.counts?.score, 0, p.counts?.comments] }));
 const mbin = async (h) => list((await getJSON(`https://${h}/api/entries?sort=top&time=1d&perPage=30`)).items)
   .filter((e) => !e.isAdult).map((e) => item({ url: e.apId || `https://${h}/m/${e.magazine?.name}/t/${e.entryId}`, date: e.createdAt,
-    title: e.title, text: mdToText(e.body), author: e.magazine?.name, server: h, score: num(e.favourites) + num(e.uv) + num(e.numComments) }));
+    title: e.title, text: mdToText(e.body), author: e.magazine?.name, server: h, m: [num(e.favourites) + num(e.uv), 0, e.numComments] }));
 const peertube = async (h) => list((await getJSON(`https://${h}/api/v1/videos?sort=-publishedAt&count=30&nsfw=false&isLocal=true`)).data)
-  .filter((v) => !v.nsfw).map((v) => item({ url: v.url, date: v.publishedAt, title: v.name, text: v.truncatedDescription,
+  .filter((v) => !v.nsfw && !v.isLive).map((v) => item({ url: v.url, date: v.publishedAt, title: v.name, text: v.truncatedDescription,
     author: v.channel?.displayName, server: h, lang: v.language?.id, tags: v.tags, video: true,
-    image: v.thumbnailPath && `https://${h}${v.thumbnailPath}`, score: num(v.views) + 5 * num(v.likes) }));
+    image: v.thumbnailPath && `https://${h}${v.thumbnailPath}`, views: true, m: [v.likes, 0, v.comments, v.views] }));
 const writefreely = async () => {
   const r = await fetch('https://read.write.as/feed/', { headers: UA, signal: AbortSignal.timeout(20000) });
   const xml = (await r.text()).slice(0, 2e6);
@@ -70,14 +93,13 @@ const writefreely = async () => {
 
 // platformă: [slug-uri FediDB, câte servere, funcție, servere de rezervă]
 const SRC = {
-  Mastodon: [['mastodon', 'hometown'], 150, mastodon, ['mastodon.social']],
-  Pixelfed: [['pixelfed'], 30, pixelfed, ['pixelfed.social']],
-  Lemmy: [['lemmy'], 8, threads('/api/v3/post/list?sort=TopDay&type_=Local&limit=30'), ['lemmy.world']],
-  PieFed: [['piefed'], 4, threads('/api/alpha/post/list?sort=TopDay&type_=Local&limit=30'), ['piefed.social']],
-  Mbin: [['mbin', 'kbin'], 4, mbin, ['fedia.io']],
-  // PeerTube: doar servere alese manual; „trending” de pe servere necunoscute aduce multă propagandă
-  PeerTube: [[], 12, peertube, ['framatube.org', 'video.blender.org', 'tilvids.com', 'peertube.tv', 'tube.tchncs.de', 'diode.zone', 'urbanists.video', 'spectra.video', 'makertube.net', 'tube.kockatoo.org', 'video.hardlimit.com', 'peertube.uno']],
-  Misskey: [['misskey', 'sharkey'], 40, misskey, ['misskey.io']],
+  Mastodon: [['mastodon', 'hometown'], Infinity, mastodon, ['mastodon.social']],
+  Pixelfed: [['pixelfed'], Infinity, pixelfed, ['pixelfed.social']],
+  Lemmy: [['lemmy'], Infinity, threads('/api/v3/post/list?sort=TopDay&type_=Local&limit=30'), ['lemmy.world']],
+  PieFed: [['piefed'], Infinity, threads('/api/alpha/post/list?sort=TopDay&type_=Local&limit=30'), ['piefed.social']],
+  Mbin: [['mbin', 'kbin'], Infinity, mbin, ['fedia.io']],
+    PeerTube: [['peertube'], Infinity, peertube, ['framatube.org']],
+  Misskey: [['misskey', 'sharkey'], Infinity, misskey, ['misskey.io']],
 };
 
 export function rank(items, now = Date.now()) {
@@ -92,14 +114,21 @@ export function rank(items, now = Date.now()) {
 let prev = null; try { prev = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
 let all = [];
 try { all = await servers(); } catch (e) { errors.push('FediDB servers: ' + e.message); }
+const blocked = await suspended();
+all = all.filter((s) => !isBlocked(blocked, s.host));
+console.log(`servers=${all.length} blocklist=${blocked.size}`);
+NET.retries = 0;   // mii de servere: o singură încercare pe fiecare
 const posts = [], counts = {};
 const jobs = Object.entries(SRC);
 jobs.push(['WriteFreely', [[], 1, writefreely, ['read.write.as']]]);
 await Promise.all(jobs.map(async ([name, [slugs, n, fn, fallback]]) => {
   const hosts = [...new Set([...fallback, ...all.filter((s) => slugs.includes(s.sw)).map((s) => s.host)])].slice(0, n);
   let ok = 0;
-  const res = await pool(hosts, 6, async (h) => { const r = await fn(h); ok++; return r; });
-  const got = res.filter(Boolean).flat().filter(Boolean)
+  // se păstrează doar postările recente, ca memoria să rămână mică
+  const res = await pool(hosts, 40, async (h) => { const r = await fn(h); ok++; return r.filter((i) => i && Date.now() - Date.parse(i.date) <= (i.video ? 14 * 864e5 : MAX_AGE) && !isBlocked(blocked, hostOf(i.url))); });
+  const uniq = new Map();
+  for (const i of res.flatMap((r) => r || [])) if (!(uniq.get(i.url)?.score >= i.score)) uniq.set(i.url, i);
+  const got = [...uniq.values()]
     .map((i) => ({ ...i, platform: name, lang: langOf(`${i.title} ${i.text}`, i.lang) }));
   posts.push(...got); counts[name] = { queried: hosts.length, answered: ok, posts: got.length };
 }));
@@ -108,24 +137,27 @@ if (posts.length < 50) { console.error('Too little collected; keeping previous t
 let software = prev?.software || []; try { software = await stats(); } catch (e) { errors.push('FediDB software: ' + e.message); }
 
 // o listă pentru fiecare limbă; pagina apare doar dacă are destule postări apreciate
+const realLang = (l) => /^[a-z]{2}$/.test(l) && new Intl.DisplayNames(['en'], { type: 'language' }).of(l) !== l;
 const byLang = {};
-for (const p of posts) if (p.lang) (byLang[p.lang] ||= []).push(p);
+for (const p of posts) if (realLang(p.lang)) (byLang[p.lang] ||= []).push(p);
 // româna: și postările adunate de pagina principală (fără prag de aprecieri)
 try {
   const ro = JSON.parse(await readFile(new URL('../data.json', import.meta.url), 'utf8'));
   for (const x of [...(ro.popular || []), ...(ro.newest || [])]) {
-    const i = item({ url: x.url, date: x.createdAt, title: x.title, text: x.text, author: x.author?.name, server: x.host, image: x.image?.url, score: num(x.favs) + 2 * num(x.boosts) + num(x.replies) });
+    const i = item({ url: x.url, date: x.createdAt, title: x.title, text: x.text, author: x.author?.name, server: x.host, image: x.image?.url, m: [x.favs, x.boosts, x.replies] });
     if (i) (byLang.ro ||= []).push({ ...i, platform: x.platform, lang: 'ro', date: i.date });
   }
 } catch {}
 const newestFirst = (a) => a.sort((x, y) => y.date.localeCompare(x.date));
 const lists = {};
 for (const [l, items] of Object.entries(byLang)) {
-  const liked = l === 'ro' ? items : items.filter((p) => p.score >= MIN_SCORE);
+  // la limbile cu puține postări apreciate se arată tot ce există
+  let liked = l === 'ro' ? items : items.filter((p) => p.score >= MIN_SCORE);
+  if (liked.length < MIN_ITEMS) liked = items;
   const top = l === 'ro' ? [...new Map(liked.map((p) => [p.url, p])).values()].slice(0, PER_LANG) : rank(liked);
-  if (top.length >= MIN_ITEMS) lists[l] = newestFirst(top);
+  if (top.length) lists[l] = newestFirst(top);
 }
-let old = prev?.langs || [];
+let old = (prev?.langs || []).filter(realLang);
 const langs = [...new Set([...Object.keys(lists), ...old])].sort((a, b) => (lists[b]?.length || 0) - (lists[a]?.length || 0));
 const generatedAt = new Date().toISOString();
 const save = async (path, list) => {
@@ -136,5 +168,5 @@ const save = async (path, list) => {
 await writePages(langs);
 // limbile rămase sub prag își păstrează lista anterioară
 for (const [l, list] of Object.entries(lists)) await save(`../top/${l}/data.json`, list);
-await save('../top/data.json', newestFirst(Object.values(lists).flatMap((l) => rank(l).slice(0, 40))));
+await save('../top/data.json', newestFirst(Object.values(lists).flatMap((l) => rank(l).slice(0, 15))));
 console.log(Object.fromEntries(Object.entries(lists).map(([l, x]) => [l, x.length])));

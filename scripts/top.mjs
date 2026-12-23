@@ -135,7 +135,8 @@ NET.retries = 0;   // mii de servere: o singură încercare pe fiecare
 const posts = [], counts = {};
 const jobs = Object.entries(SRC);
 jobs.push(['WriteFreely', [[], 1, writefreely, ['read.write.as']]]);
-await Promise.all(jobs.map(async ([name, [slugs, n, fn, fallback]]) => {
+// platformele mici întâi, altfel cererile lor cad când rulează mii în paralel
+const job = async ([name, [slugs, n, fn, fallback]]) => {
   const hosts = [...new Set([...fallback, ...all.filter((s) => slugs.includes(s.sw) && (name !== 'Lemmy' || s.mau >= MIN_MAU)).map((s) => s.host)])].slice(0, n);
   const mau = new Map(all.map((s) => [s.host, s.mau]));
   const vouch = (h, list) => (TRUSTED.has(h) || fallback.includes(h) || mau.get(h) >= BIG_MAU ? list : list.filter((i) => hostOf(i.url) === h).map((i) => ({ ...i, score: Math.min(i.score, CAP) })));
@@ -147,7 +148,10 @@ await Promise.all(jobs.map(async ([name, [slugs, n, fn, fallback]]) => {
   const got = [...uniq.values()]
     .map((i) => ({ ...i, platform: name, lang: langOf(`${i.title} ${i.text}`, i.lang) }));
   posts.push(...got); counts[name] = { queried: hosts.length, answered: ok, posts: got.length };
-}));
+};
+const SMALL = ['PieFed', 'Mbin', 'WriteFreely'];
+await Promise.all(jobs.filter(([n]) => SMALL.includes(n)).map(job));
+await Promise.all(jobs.filter(([n]) => !SMALL.includes(n)).map(job));
 const key = (p) => `${p.title} ${p.text}`.toLowerCase().replace(/[^\p{L}]+/gu, '').slice(0, 80);
 const copies = new Map(); for (const p of posts) copies.set(key(p), (copies.get(key(p)) || 0) + 1);
 posts.splice(0, posts.length, ...posts.filter((p) => !denied(p) && (key(p).length < 20 || copies.get(key(p)) < 3)));

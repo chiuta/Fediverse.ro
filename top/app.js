@@ -31,8 +31,14 @@ $('theme').onclick = () => {
 };
 const head = (p) => p.title || (p.text.length > 90 ? p.text.slice(0, 90) + '…' : p.text) || imageT;
 const [savedT, compactT] = ({ ro: ['Salvate', 'Vizualizare compactă'], de: ['Gespeichert', 'Kompakte Ansicht'], fr: ['Enregistrés', 'Vue compacte'], es: ['Guardados', 'Vista compacta'], it: ['Salvati', 'Vista compatta'], pt: ['Guardados', 'Vista compacta'], ja: ['保存済み', 'コンパクト表示'], zh: ['已收藏', '紧凑视图'], ko: ['저장됨', '간단히 보기'] })[code] || ['Saved', 'Compact view'];
+// imagini doar de pe servere cu moderare cunoscută; lista se completează manual
+const TRUSTED = new Set(('mastodon.social mstdn.social mas.to mastodon.online fosstodon.org hachyderm.io chaos.social social.tchncs.de mastodon.nl piaille.fr mastodon.uno masto.es mastodonsweden.se troet.cafe mastodon.cl pixelfed.social lemmy.world feddit.org '
+  + 'framatube.org video.blender.org tilvids.com peertube.tv tube.tchncs.de diode.zone urbanists.video spectra.video makertube.net tube.kockatoo.org video.hardlimit.com peertube.uno').split(' '));
+const safe = (p) => (TRUSTED.has(p.server) ? p : { ...p, image: '' });
+const [reportT, howT] = ({ ro: ['Raportează', 'Cum alegem'], de: ['Melden', 'So wählen wir aus'], fr: ['Signaler', 'Notre sélection'], es: ['Denunciar', 'Cómo elegimos'], it: ['Segnala', 'Come scegliamo'], pt: ['Denunciar', 'Como escolhemos'] })[code] || ['Report', 'How we choose'];
+const report = (p) => el('a', { className: 'report', textContent: `⚑ ${reportT}`, href: `mailto:alexio@trom.tf?subject=${encodeURIComponent('Raportare Fediverse.ro')}&body=${encodeURIComponent(p.url + '\n\n')}` });
 let saved = [];
-try { saved = JSON.parse(store('saved') || '[]').filter((p) => p && /^https:/.test(p.url)).slice(0, 200); } catch {}
+try { saved = JSON.parse(store('saved') || '[]').filter((p) => p && /^https:/.test(p.url)).slice(0, 200).map(safe); } catch {}
 const isSaved = (p) => saved.some((x) => x.url === p.url);
 const ago = (d) => {
   const m = (Date.parse(d) - Date.now()) / 6e4, f = new Intl.RelativeTimeFormat(code, { numeric: 'auto' });
@@ -46,7 +52,7 @@ const meta = (p) => el('div', { className: 'meta' }, el('time', { dateTime: p.da
   el('span', { textContent: [p.author, p.server].filter(Boolean).join(' · ') }));
 const card = (p) => el('article', {}, p.image && el('a', { href: p.url, className: 'cover', target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, img(p.image)),
   el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), save(p)), meta(p), el('h3', {}, link(p, head(p))),
-    p.title && p.text && el('p', { textContent: p.text }), reason(p)));
+    p.title && p.text && el('p', { textContent: p.text }), reason(p), report(p)));
 // 1 … 4 5 6 … 20
 const pager = (pages) => {
   const show = [...new Set([0, page - 1, page, page + 1, pages - 1])].filter((i) => i >= 0 && i < pages).sort((a, b) => a - b);
@@ -62,7 +68,7 @@ function render() {
   found.sort((a, b) => key(b) - key(a));
   const videos = data.posts.filter((p) => p.video && p.image && (!platform || p.platform === platform)).sort((a, b) => b.score - a.score).slice(0, 8);
   $('videoBox').hidden = !videos.length;
-  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p))));
+  $('videos').replaceChildren(...videos.map((p) => el('div', { className: 'video' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(p) }, img(p.image)), link(p, head(p)), meta(p), report(p))));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map(card));
@@ -75,6 +81,7 @@ function render() {
 (async () => {
   try { data = await (await fetch('data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
+  data.posts = data.posts.map(safe);
   $('updated').textContent = `${updated}: ${new Date(data.generatedAt).toLocaleString(code)}`;
   const count = (a) => a.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
   const platforms = count(data.posts.map((p) => p.platform));
@@ -82,6 +89,7 @@ function render() {
     el('button', { value: k, textContent: `${k || all} (${n})`, onclick: () => { platform = k; page = 0; render(); } })));
   const name = (c) => { try { return new Intl.DisplayNames([c], { type: 'language' }).of(c); } catch { return c; } };
   const base = main ? '' : '../';
+  document.querySelector('footer').append(el('p', {}, el('a', { href: `${base}cum-alegem.html`, target: '_blank', rel: 'noopener', textContent: howT })));
   $('langs').replaceChildren(el('a', { href: base || './', textContent: allLangs, ariaCurrent: main ? 'page' : 'false' }),
     ...data.langs.map((c) => el('a', { href: `${base}${c}/`, textContent: name(c), lang: c, ariaCurrent: !main && c === code ? 'page' : 'false' })));
   const tags = [...count(data.posts.flatMap((p) => p.tags || []))].sort((a, b) => b[1] - a[1]).slice(0, 24);

@@ -5,7 +5,7 @@ Un val = un fir din Fediverse. Conectare OAuth (PKCE) la Mastodon sau compatibil
 redare în timp, editare și versiuni, sondaje, actualizare la 15 s, demonstrație fără cont.
 
 Limite: nu se vede textul în timp ce e scris; doar autorul își poate edita mesajul; fără cifrare cap la cap;
-interfață doar RO/EN. Citirea fără cont depinde de ce permite serverul sursă.
+traducerile (în afară de RO/EN) sunt automate, neverificate de vorbitori nativi. Citirea fără cont depinde de ce permite serverul sursă.
 
 ## Faza 2: server propriu (ex. valuri.fediverse.ro, YunoHost sau VPS)
 - Node.js 24+ pe Ubuntu 26, ActivityPub cu Fedify, conturi/grupuri proprii

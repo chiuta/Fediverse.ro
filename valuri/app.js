@@ -1,12 +1,17 @@
 'use strict';
 // Valuri: a Wave-style view over Fediverse threads, using the Mastodon client API. No server of its own.
 const $ = s => document.querySelector(s);
-const T = {
-  ro: { inst: 'Serverul tău (Mastodon sau compatibil)', login: 'Conectare', logout: 'Ieșire', openl: 'Deschide o postare publică ca val', open: 'Deschide', newl: 'Val nou (poți menționa @nume@server)', start: 'Pornește', pollph: 'Sondaj opțional: variante separate prin ;', v_public: 'Public', v_unlisted: 'Nelistat', v_private: 'Doar urmăritorii', v_direct: 'Doar cei menționați', demo: 'Încearcă demonstrația (fără cont)', mine: 'Conversațiile tale', empty: 'Conectează-te, lipește un link sau încearcă demonstrația.', reply: 'Răspunde', edit: 'Editează', send: 'Trimite', cancel: 'Renunță', vote: 'Votează', edited: 'editat', history: 'versiuni', loading: 'Se încarcă…', err: 'Eroare: ', demoOn: 'Demonstrație: date inventate, nimic nu se trimite.', warn: 'Avertisment de conținut', votes: 'voturi', note: 'Mesajele private nu sunt criptate cap la cap: administratorii serverelor le pot citi.' },
-  en: { inst: 'Your server (Mastodon or compatible)', login: 'Sign in', logout: 'Sign out', openl: 'Open a public post as a wave', open: 'Open', newl: 'New wave (you can mention @name@server)', start: 'Start', pollph: 'Optional poll: options separated by ;', v_public: 'Public', v_unlisted: 'Unlisted', v_private: 'Followers only', v_direct: 'Mentioned only', demo: 'Try the demo (no account)', mine: 'Your conversations', empty: 'Sign in, paste a link or try the demo.', reply: 'Reply', edit: 'Edit', send: 'Send', cancel: 'Cancel', vote: 'Vote', edited: 'edited', history: 'versions', loading: 'Loading…', err: 'Error: ', demoOn: 'Demo: made-up data, nothing is sent.', warn: 'Content warning', votes: 'votes', note: 'Private messages are not end-to-end encrypted: server admins can read them.' }
-};
-let lang = localStorage.getItem('v.lang') || 'ro';
-const t = k => T[lang][k];
+const LANGS = ['ro', 'en', 'bg', 'crh', 'cs', 'de', 'el', 'eo', 'es', 'fr', 'hr', 'hu', 'hy', 'it', 'ja', 'ko', 'la', 'mk', 'pl', 'pt', 'rmy', 'ru', 'rue', 'sk', 'sq', 'sr', 'tr', 'uk', 'yi', 'zh'];
+const T = {};
+const pick = [new URLSearchParams(location.search).get('lang'), localStorage.getItem('v.lang'), ...navigator.languages.map(l => l.slice(0, 2))];
+let lang = pick.find(l => LANGS.includes(l)) || 'ro';
+const t = k => T[lang]?.[k] ?? T.en?.[k] ?? '';
+async function useLang(l) {
+  for (const c of ['en', l]) if (!T[c]) T[c] = await (await fetch(`i18n/${c}.json`)).json();
+  lang = l;
+}
+// some codes have no date formatting in the browser
+const locale = () => Intl.DateTimeFormat.supportedLocalesOf(lang).length ? lang : 'ro';
 let auth = JSON.parse(localStorage.getItem('v.auth') || 'null'); // {host, token, me}
 let wave = null; // {host, id, posts, demo}
 let shown = 0, timer = null, playing = null, known = new Set(), drafting = false;
@@ -166,7 +171,7 @@ function blip(p) {
   const link = safeUrl(p.url);
   const body = el('div', { className: 'body' },
     el('div', { className: 'meta' }, avatar(p.account), el('b', {}, p.account.display_name || p.account.acct), el('span', {}, '@' + p.account.acct),
-      el('time', {}, new Date(p.created_at).toLocaleString(lang)),
+      el('time', {}, new Date(p.created_at).toLocaleString(locale())),
       p.edited_at && el('button', { type: 'button', onclick: () => versions(p, content).catch(fail) }, `${t('edited')} · ${t('history')}`),
       link && el('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, '↗')),
     ...(hidden ? [el('details', {}, el('summary', {}, p.spoiler_text || t('warn')), ...main.filter(Boolean))] : main),
@@ -190,7 +195,7 @@ function poll(p) {
 async function versions(p, box) {
   const h = await api(wave.host, `/api/v1/statuses/${p.id}/history`, { token: wave.token });
   drafting = true;
-  box.replaceChildren(...h.map(v => { const d = el('blockquote', {}, el('small', {}, new Date(v.created_at).toLocaleString(lang))); d.append(clean(v.content)); return d; }));
+  box.replaceChildren(...h.map(v => { const d = el('blockquote', {}, el('small', {}, new Date(v.created_at).toLocaleString(locale()))); d.append(clean(v.content)); return d; }));
 }
 async function composer(body, p, editing) {
   if (body.querySelector('.reply')) return;
@@ -267,7 +272,9 @@ function demo() {
 // ---- page ----
 function labels() {
   document.documentElement.lang = lang;
-  $('#lang').textContent = lang === 'ro' ? 'EN' : 'RO';
+  document.documentElement.dir = lang === 'yi' ? 'rtl' : 'ltr';
+  $('#lang').value = lang;
+  if (wave) say(wave.demo ? t('demoOn') : '');
   document.querySelectorAll('[data-i]').forEach(n => { n.textContent = t(n.dataset.i); });
   document.querySelectorAll('[data-i-ph]').forEach(n => { n.placeholder = t(n.dataset.iPh); });
   if (auth) $('#who').replaceChildren(`@${auth.me.acct}@${auth.host} `, el('button', { type: 'button', onclick: logout }, t('logout')));
@@ -278,7 +285,11 @@ async function myList() {
   $('#list').replaceChildren(...posts.slice(0, 30).map(p => el('li', {}, el('button', { type: 'button', onclick: () => openWave(auth.host, p.id).catch(fail) },
     `@${p.account.acct}: ${clean(p.content).textContent.slice(0, 80)}`))));
 }
-$('#lang').onclick = () => { lang = lang === 'ro' ? 'en' : 'ro'; localStorage.setItem('v.lang', lang); labels(); if (wave) render(); };
+const names = c => { try { const n = new Intl.DisplayNames([c], { type: 'language' }).of(c); return n === c ? c : `${n} (${c})`; } catch { return c; } };
+$('#lang').append(...LANGS.map(c => el('option', { value: c }, names(c))));
+$('#lang').onchange = async e => {
+  try { await useLang(e.target.value); localStorage.setItem('v.lang', lang); labels(); if (wave) render(); } catch (err) { fail(err); }
+};
 $('#login').onsubmit = e => { e.preventDefault(); say(t('loading')); login($('#inst').value).catch(fail); };
 $('#open').onsubmit = e => { e.preventDefault(); openUrl($('#url').value).catch(fail); };
 $('#demo').onclick = demo;
@@ -295,6 +306,7 @@ $('#new').onsubmit = async e => {
   btn.disabled = false;
 };
 (async () => {
+  try { await useLang(lang); } catch (e) { fail(e); }
   try { await finishLogin(); } catch (e) { fail(e); }
   labels();
   if (auth) { $('#login').hidden = true; $('#new').hidden = false; myList().catch(fail); }

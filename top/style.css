@@ -1,6 +1,6 @@
-:root{--bg:#e6e6f0;--bg2:#dfe0ea;--card:#f1f0f7;--fg:#1f2845;--mute:#5d6685;--line:#cfd1e0;--acc:#7c3fc4;--on:#fff;color-scheme:light}
+:root{--bg:#e6e6f0;--bg2:#dfe0ea;--card:#f1f0f7;--fg:#1f2845;--mute:#525a78;--line:#cfd1e0;--acc:#7c3fc4;--on:#fff;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#14141d;--bg2:#1b1b28;--card:#1f2030;--fg:#e9e9f4;--mute:#a3a8c3;--line:#32344a;--acc:#b98cf5;--on:#16121f;color-scheme:dark}}
-:root[data-theme=light]{--bg:#e6e6f0;--bg2:#dfe0ea;--card:#f1f0f7;--fg:#1f2845;--mute:#5d6685;--line:#cfd1e0;--acc:#7c3fc4;--on:#fff;color-scheme:light}
+:root[data-theme=light]{--bg:#e6e6f0;--bg2:#dfe0ea;--card:#f1f0f7;--fg:#1f2845;--mute:#525a78;--line:#cfd1e0;--acc:#7c3fc4;--on:#fff;color-scheme:light}
 :root[data-theme=dark]{--bg:#14141d;--bg2:#1b1b28;--card:#1f2030;--fg:#e9e9f4;--mute:#a3a8c3;--line:#32344a;--acc:#b98cf5;--on:#16121f;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
@@ -63,3 +63,8 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 .cats button[aria-pressed=true],.fmain>button[aria-pressed=true]{background:var(--acc);color:#fff}.fmain>button{margin-inline-end:.6rem}
 .allv{display:block;margin:.8rem auto 0;min-height:40px;padding:.4rem 1rem}
 .cats[hidden]{display:none}
+/* loc rezervat cât se încarcă datele (fără salturi în pagină) */
+#feed{min-height:200vh}
+/* ascuns cât se încarcă (apare oricum după 5 s): elementele invizibile nu produc salturi */
+.layout:not(:has(#feed article)),body:not(:has(#feed article))>:is(#cats,footer){animation:late 0s 5s backwards}
+@keyframes late{from{visibility:hidden}}

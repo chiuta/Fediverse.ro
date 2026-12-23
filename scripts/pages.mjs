@@ -27,6 +27,6 @@ export async function writePages(langs) {
       .replace('<html lang="ro">', `<html lang="${l}"${['ar', 'fa', 'he', 'ur'].includes(l) ? ' dir="rtl"' : ''}>`)
       .replace('<title>Top Fediverse', `<title>Top Fediverse (${new Intl.DisplayNames([l], { type: 'language' }).of(l)})`)
       .replace('href="style.css"', 'href="../style.css"').replace('src="i18n.js"', 'src="../i18n.js"').replace('src="i18n2.js"', 'src="../i18n2.js"').replace('src="app.js"', 'src="../app.js"')
-      .replace('href="../">Fediverse.ro', 'href="../../">Fediverse.ro'));
+      .replace('href="../apple-touch-icon.png"', 'href="../../apple-touch-icon.png"').replace('href="../">Fediverse.ro', 'href="../../">Fediverse.ro'));
   }
 }

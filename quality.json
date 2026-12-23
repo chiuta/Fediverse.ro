@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-23",
  "measures": {
   "ro": [
    "Politică de securitate a conținutului (CSP) strictă: default-src „none”, scripturi și stiluri doar cu hash SHA-256 sau de pe acest domeniu, fără „unsafe-inline”",
@@ -20,15 +20,15 @@
    "Metadata: canonical, Open Graph, Twitter Card, JSON-LD, robots.txt, sitemap.xml, manifest and security.txt"
   ]
  },
- "tool": "Lighthouse 12.8.2",
+ "tool": "Lighthouse 13.9.1",
  "scores": {
-  "perf": 75,
+  "perf": 99,
   "a11y": 100,
-  "bp": 93,
+  "bp": 100,
   "seo": 100
  },
  "note": {
-  "ro": "emulare mobil, rețea 4G încetinită, server local fără compresie",
-  "en": "mobile emulation, throttled 4G, local server without compression"
+  "ro": "emulare mobil, rețea 4G încetinită, server local cu compresie gzip",
+  "en": "mobile emulation, throttled 4G, local server with gzip compression"
  }
 }

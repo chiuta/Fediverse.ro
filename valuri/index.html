@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https:">
+<meta name="referrer" content="no-referrer">
+<title>Valuri · conversații vii în Fediverse</title>
+<meta name="description" content="Conversații în arbore, redare în timp și editare, peste contul tău Mastodon.">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Fediverse.ro</a>
+  <strong>≈ Valuri</strong>
+  <span class="sp"></span>
+  <button id="lang" type="button">EN</button>
+  <span id="who"></span>
+</header>
+<main>
+  <aside>
+    <form id="login">
+      <label for="inst" data-i="inst"></label>
+      <div class="row"><input id="inst" placeholder="mstdn.ro" autocomplete="url" required><button class="primary" data-i="login"></button></div>
+    </form>
+    <form id="open">
+      <label for="url" data-i="openl"></label>
+      <div class="row"><input id="url" type="url" placeholder="https://…/@nume/123" required><button data-i="open"></button></div>
+    </form>
+    <form id="new" hidden>
+      <label for="ntext" data-i="newl"></label>
+      <textarea id="ntext" rows="3" required></textarea>
+      <input id="npoll" data-i-ph="pollph">
+      <div class="row"><select id="nvis">
+        <option value="public" data-i="v_public"></option>
+        <option value="unlisted" data-i="v_unlisted"></option>
+        <option value="private" data-i="v_private"></option>
+        <option value="direct" data-i="v_direct"></option>
+      </select><button class="primary" data-i="start"></button></div>
+    </form>
+    <button id="demo" type="button" data-i="demo"></button>
+    <h2 data-i="mine"></h2>
+    <ul id="list"></ul>
+  </aside>
+  <section>
+    <p id="status" role="status"></p>
+    <div id="bar" hidden>
+      <div id="people"></div>
+      <div class="row">
+        <button id="play" type="button">▶</button>
+        <input id="time" type="range" min="1" value="1" aria-label="timeline">
+        <output id="pos"></output>
+      </div>
+    </div>
+    <div id="wave"><p class="empty" data-i="empty"></p></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

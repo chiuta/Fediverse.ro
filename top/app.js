@@ -98,7 +98,7 @@ function featured(show) {
   let box = $('featured');
   if (!box) { box = el('section', { id: 'featured', ariaLabel: featT }); $('feed').before(box); }
   const key = SORTS[featSort][1];
-  const videos = data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image);
+  const videos = data.posts.filter((p) => ok(p) && p.platform === 'PeerTube' && p.video && p.image);
   const counts = new Map();
   for (const p of videos) for (const t of p.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
   const list = videos.filter((p) => (!featTag || (p.tags || []).includes(featTag)) && (!featAuthor || p.author === featAuthor)).sort((a, b) => key(b) - key(a)).slice(0, 5);
@@ -182,19 +182,30 @@ function topics(list) {
   $('topics').replaceChildren(...groups.flatMap((g, i) => (g.length ? [el('h3', { textContent: `${names[i + 1]} (${g.length})` }), ...g.slice(0, 4).map(row),
     g.length > 4 && el('details', {}, el('summary', { textContent: `+${g.length - 4}` }), ...g.slice(4).map(row))].filter(Boolean) : [])));
 }
+// filtru personal: postările care conțin aceste cuvinte nu se afișează (doar în acest browser)
+const T = X[code] || X.en;
+let muted = [];
+const setMuted = (v) => { muted = v.toLowerCase().split(',').map((w) => w.trim()).filter(Boolean); };
+setMuted(store('mute') || '');
+const ok = (p) => { const s = `${p.title} ${p.text} ${p.author} ${(p.tags || []).join(' ')}`.toLowerCase(); return !muted.some((w) => s.includes(w)); };
+function extras() {
+  const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
+    onchange: () => { store('mute', input.value); setMuted(input.value); page = 0; render(); } });
+  $('view').before(el('details', { className: 'mute' }, el('summary', { textContent: `🚫 ${T[0]}` }), input));
+}
 function render() {
   const q = $('q').value.trim().toLowerCase();
   const onlySaved = $('saved').ariaPressed === 'true';
-  const found = (onlySaved ? [...saved] : data.posts).filter((p) => (!platform || p.platform === platform)
+  const found = (onlySaved ? [...saved] : data.posts).filter((p) => ok(p) && (!platform || p.platform === platform)
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
   found.sort((a, b) => key(b) - key(a));
   // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
   const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   $('videoBox').hidden = !videos.length;
-  rotList = mix(videos);
+  rotList = mix(videos.filter(ok));
   showVideos();
-  topics(data.posts.filter((p) => !platform || p.platform === platform));
+  topics(data.posts.filter((p) => ok(p) && (!platform || p.platform === platform)));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));
@@ -255,6 +266,7 @@ function render() {
   document.addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
   $('stats').replaceChildren(el('tr', {}, ...[platformT, serversT, activeT].map((t) => el('th', { textContent: t }))),
     ...data.software.map((s) => el('tr', {}, ...[s.name, s.servers.toLocaleString(code), s.mau.toLocaleString(code)].map((t) => el('td', { textContent: t })))));
+  extras();
   rankOf = new Map([...data.posts].sort((a, b) => b.score - a.score).map((p, i) => [p, i + 1]));
   $('sort').onchange = () => { store('sort', $('sort').value); page = 0; render(); };
   $('q').oninput = () => { page = 0; render(); };

@@ -58,20 +58,20 @@ jobs:
         run: |
           git config user.name "Alexio"
           git config user.email "alexio@trom.tf"
-          git add data.json top/data.json
+          git add data.json top
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nicio schimbare / no change."
             exit 0
           fi
           cp data.json "$RUNNER_TEMP/data.json"
-          cp top/data.json "$RUNNER_TEMP/top.json"
+          cp -r top "$RUNNER_TEMP/top"
           msg="Actualizare automată data.json ($(date -u +%FT%H:%MZ))"
           for i in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main          # keep concurrent user pushes, redo only data.json
             cp "$RUNNER_TEMP/data.json" data.json
-            mkdir -p top && cp "$RUNNER_TEMP/top.json" top/data.json
+            mkdir -p top && cp -r "$RUNNER_TEMP/top/." top/
             git add data.json top/data.json
             git diff --cached --quiet && { echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; }
             git commit -q -m "$msg"

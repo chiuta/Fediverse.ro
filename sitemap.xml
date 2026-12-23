@@ -4,4 +4,8 @@
     <loc>https://fediverse.ro/</loc>
     <changefreq>daily</changefreq>
   </url>
+  <url>
+    <loc>https://fediverse.ro/top/</loc>
+    <changefreq>daily</changefreq>
+  </url>
 </urlset>

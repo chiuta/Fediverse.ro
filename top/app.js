@@ -192,7 +192,29 @@ const visit = (store('visit') || '').split('|').map(Number);
 const since = Date.now() - (visit[0] || 0) > 18e5 ? visit[0] || 0 : visit[1] || 0;
 store('visit', `${Date.now()}|${since}`);
 const isNew = (p) => since > 0 && Date.parse(p.date) > since;
+let listed = [];
+function listen() {
+  if (!('speechSynthesis' in window)) return;
+  let on = false;
+  const b = el('button', { type: 'button', className: 'listen', textContent: `🔊 ${T[4]}`, ariaPressed: 'false' });
+  const set = (v) => { on = v; b.ariaPressed = String(v); b.textContent = v ? `⏹ ${T[5]}` : `🔊 ${T[4]}`; };
+  b.onclick = () => {
+    speechSynthesis.cancel();
+    if (on) return set(false);
+    set(true);
+    const list = listed.slice(0, 10);
+    list.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(head(p).replace(/https?:\/\/\S+/g, ''));
+      u.lang = p.lang || code;
+      if (i === list.length - 1) u.onend = () => set(false);
+      speechSynthesis.speak(u);
+    });
+  };
+  addEventListener('pagehide', () => speechSynthesis.cancel());
+  $('view').before(b);
+}
 function extras() {
+  listen();
   const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
     onchange: () => { store('mute', input.value); setMuted(input.value); page = 0; render(); } });
   $('view').before(el('details', { className: 'mute' }, el('summary', { textContent: `🚫 ${T[0]}` }), input));
@@ -204,6 +226,7 @@ function render() {
     && (!q || `${p.title} ${p.text} ${p.author} ${p.server} ${(p.tags || []).join(' ')}`.toLowerCase().includes(q)));
   const key = SORTS[$('sort').value][1];
   found.sort((a, b) => key(b) - key(a));
+  listed = found.slice(page * PER);
   // coloana din stânga: videoclipuri noi din toate categoriile (videos.json); altfel cele din Top
   const videos = newVideos.length ? newVideos : data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   $('videoBox').hidden = !videos.length;

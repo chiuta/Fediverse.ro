@@ -150,6 +150,38 @@ setInterval(() => {
   $('videos').classList.add('out');
   setTimeout(() => { step(ROT); $('videos').classList.remove('out'); }, 450);
 }, 12000);
+const thumb = (src) => { const i = img(src); if (i) i.onerror = () => i.remove(); return i; };
+// postările din Top pe categorii, după etichete și cuvinte din titlu (ordinea = CATS)
+const CATS_RE = [
+  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament',
+  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia',
+  'science\\w*|știință|wissenschaft|space|astronom\\w*|physics|research|climate|climat\\w*|health|mathematic\\w*',
+  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?',
+  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|design',
+  'music|musique|musik|muzică|música|song|album|concert|band',
+  'film|films|movies?|cinema|tv|television|series|trailer|video\\w*',
+  'gaming|games?|gamedev|indiedev|videogiochi|jocuri|spiele|jeux',
+  'books?|literatur\\w*|reading|culture|cultura|history|istorie|poetry|writing|comics?',
+  'food|cooking|recipes?|cuisine|patisserie|bread|coffee',
+  'travel\\w*|trip|journey|voyage|reisen|călător\\w*',
+  'sports?|football|soccer|cycling|running|yoga|chess',
+  'humou?r|funny|memes?|jokes?|satire|foksuk',
+  'activism|society|education|rights|justice|community|union|family|christmas|crăciun',
+].map((w) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${w})(?![\\p{L}\\p{N}])`, 'iu'));
+const catOf = (p) => {
+  const tags = (p.tags || []).join(' '), title = (p.title || (p.text || '').slice(0, 160)).replace(/https?:\/\/\S+/g, '');
+  const i = [tags, title].flatMap((s) => CATS_RE.map((r) => r.test(s))).indexOf(true);
+  return i < 0 ? CATS_RE.length : i % CATS_RE.length;
+};
+function topics(list) {
+  const names = CATS[code] || CATS.en, groups = names.slice(1).map(() => []);
+  for (const p of [...list].sort((a, b) => b.score - a.score)) groups[catOf(p)].push(p);
+  const row = (p) => el('div', { className: 'topic' }, p.image && el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer nofollow', ariaLabel: head(p) }, thumb(p.image)),
+    el('div', {}, link(p, head(p)), el('small', { textContent: p.server })));
+  $('ch').textContent = names[0];
+  $('topics').replaceChildren(...groups.flatMap((g, i) => (g.length ? [el('h3', { textContent: `${names[i + 1]} (${g.length})` }), ...g.slice(0, 4).map(row),
+    g.length > 4 && el('details', {}, el('summary', { textContent: `+${g.length - 4}` }), ...g.slice(4).map(row))].filter(Boolean) : [])));
+}
 function render() {
   const q = $('q').value.trim().toLowerCase();
   const onlySaved = $('saved').ariaPressed === 'true';
@@ -162,6 +194,7 @@ function render() {
   $('videoBox').hidden = !videos.length;
   rotList = mix(videos);
   showVideos();
+  topics(data.posts.filter((p) => !platform || p.platform === platform));
   const pages = Math.ceil(found.length / PER);
   page = Math.min(page, Math.max(pages - 1, 0));
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));

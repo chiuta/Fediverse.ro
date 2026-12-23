@@ -22,7 +22,7 @@ E data (data.json) keren pe nevo ka sa o 6 ghantye le GitHub Action (.github/wor
 
 ## Licenca
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Versiya: 1.3 · Palutno neveskeripe: 2026-11-30_
 

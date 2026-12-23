@@ -22,7 +22,7 @@ Dane (data.json) są odbudowywane mniej więcej co 6 godzin przez GitHub Action 
 
 ## Licencja
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Wersja: 1.3 · Ostatnia aktualizacja: 2026-11-30_
 

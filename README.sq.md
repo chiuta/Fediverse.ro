@@ -22,7 +22,7 @@ Të dhënat (data.json) rindërtohen afërsisht çdo 6 orë nga një GitHub Acti
 
 ## Licenca
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Versioni: 1.3 · Përditësuar së fundi: 2026-11-30_
 

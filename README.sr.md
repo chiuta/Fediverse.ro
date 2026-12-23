@@ -22,7 +22,7 @@ Fediverse (федерација + универзум) је скуп незави
 
 ## Лиценца
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Верзија: 1.3 · Последње ажурирање: 2026-11-30_
 

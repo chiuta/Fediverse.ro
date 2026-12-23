@@ -22,7 +22,7 @@ La datumoj (data.json) estas rekonstruataj ĉirkaŭ ĉiujn 6 horojn de GitHub Ac
 
 ## Licenco
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Versio: 1.3 · Laste ĝisdatigite: 2026-11-30_
 

@@ -22,6 +22,6 @@ Los datos (data.json) se regeneran aproximadamente cada 6 horas mediante un GitH
 
 ## Licencia
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Versión: 1.3 · Última actualización: 2026-11-30_

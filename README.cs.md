@@ -22,7 +22,7 @@ Data (data.json) se přestavují přibližně každých 6 hodin pomocí GitHub A
 
 ## Licence
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Verze: 1.3 · Poslední aktualizace: 2026-11-30_
 

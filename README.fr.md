@@ -22,6 +22,6 @@ Les données (data.json) sont reconstruites environ toutes les 6 heures par un G
 
 ## Licence
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Version : 1.3 · Dernière mise à jour : 2026-11-30_

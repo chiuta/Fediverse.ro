@@ -22,6 +22,6 @@ Fediverse（联邦 + 宇宙）是一组通过开放协议 ActivityPub 相互通�
 
 ## 许可证
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _版本: 1.3 · 最后更新时间: 2026-11-30_

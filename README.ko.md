@@ -22,6 +22,6 @@ Fediverse(연합 + 우주)는 ActivityPub이라는 개방형 프로토콜로 서
 
 ## 라이선스
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _버전: 1.3 · 마지막 업데이트: 2026-11-30_

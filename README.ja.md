@@ -22,6 +22,6 @@ Fediverse（フェデレーション + ユニバース）は、オープンプ�
 
 ## ライセンス
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _バージョン: 1.3 · 最終更新: 2026-11-30_

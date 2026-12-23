@@ -22,6 +22,6 @@ Os dados (data.json) são reconstruídos cerca de 6 em 6 horas por um GitHub Act
 
 ## Licença
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Versão: 1.3 · Última atualização: 2026-11-30_

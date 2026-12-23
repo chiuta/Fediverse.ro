@@ -22,7 +22,7 @@
 
 ## Άδεια
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Έκδοση: 1.3 · Τελευταία ενημέρωση: 2026-11-30_
 

@@ -22,7 +22,7 @@ Veriler (data.json) yaklaşık 6 saatte bir bir GitHub Action (.github/workflows
 
 ## Lisans
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Sürüm: 1.3 · Son güncelleme: 2026-11-30_
 

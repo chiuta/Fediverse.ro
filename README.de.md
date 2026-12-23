@@ -22,6 +22,6 @@ Die Daten (data.json) werden etwa alle 6 Stunden von einer GitHub Action (.githu
 
 ## Lizenz
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Version: 1.3 · Zuletzt aktualisiert: 2026-11-30_

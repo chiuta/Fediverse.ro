@@ -22,6 +22,6 @@ I dati (data.json) vengono rigenerati circa ogni 6 ore da un GitHub Action (.git
 
 ## Licenza
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Versione: 1.3 · Ultimo aggiornamento: 2026-11-30_

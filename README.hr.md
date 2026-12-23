@@ -22,7 +22,7 @@ Podatke (data.json) otprilike svakih 6 sati iznova gradi GitHub Action (.github/
 
 ## Licenca
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Verzija: 1.3 · Zadnje ažuriranje: 2026-11-30_
 

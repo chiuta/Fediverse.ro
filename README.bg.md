@@ -22,7 +22,7 @@ Fediverse (федерация + вселена) е множество незав
 
 ## Лиценз
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Версия: 1.3 · Последна промяна: 2026-11-30_
 

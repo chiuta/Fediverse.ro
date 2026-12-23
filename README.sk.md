@@ -22,7 +22,7 @@ Neexistuje jediný vlastník, žiadna reklama, ktorá určuje, čo uvidíte, ani
 
 ## Licencia
 
-Apache-2.0 · © Alexandru-Ionuț Chiuță (Alexio) · trade-free
+Apache-2.0 · © Alexio · trade-free
 
 _Verzia: 1.3 · Posledná aktualizácia: 2026-11-30_
 

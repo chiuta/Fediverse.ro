@@ -20,7 +20,7 @@ const why = (p) => {
   const [l = 0, s = 0, r = 0, v = 0] = p.m || [];
   if (!p.score) return `${inTopT}: ${noDataT}`;
   const parts = v ? [`${v} ${viewsT}`, `5×${l} ${likesT}`] : [`${l} ${likesT}`, s && `2×${s} ${sharesT}`, `${r} ${repliesT}`];
-  return `${inTopT} #${rankOf.get(p)} · ${scoreT} ${p.score} = ${parts.filter(Boolean).join(' + ')} · ${Math.round(perHour(p) * 10) / 10} ${hourT.toLowerCase()}`;
+  return `${inTopT} #${rankOf.get(p)} · ${scoreT} ${p.score} = ${parts.filter(Boolean).join(' + ')} · ${Math.round(perHour(p) * 10) / 10} ${hourT}`;
 };
 const reason = (p) => el('div', { className: 'why', textContent: why(p) });
 let data, platform = '', page = 0;

@@ -71,14 +71,16 @@ jobs:
             echo "Nicio schimbare / no change."
             exit 0
           fi
-          cp data.json "$RUNNER_TEMP/data.json"
-          cp -r top "$RUNNER_TEMP/top"
+          # only the files this run actually changed: copying all of top/ reverted code pushed meanwhile
+          git diff --cached --name-only --no-renames --diff-filter=ACM > "$RUNNER_TEMP/changed"
+          git diff --cached --name-only --no-renames --diff-filter=D > "$RUNNER_TEMP/deleted"
+          tar -cf "$RUNNER_TEMP/out.tar" -T "$RUNNER_TEMP/changed"
           msg="Actualizare automată data.json ($(date -u +%FT%H:%MZ))"
           for i in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main          # keep concurrent user pushes, redo only data.json
-            cp "$RUNNER_TEMP/data.json" data.json
-            mkdir -p top && cp -r "$RUNNER_TEMP/top/." top/
+            tar -xf "$RUNNER_TEMP/out.tar"
+            xargs -r -a "$RUNNER_TEMP/deleted" rm -f --
             git add data.json top
             git diff --cached --quiet && { echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; }
             git commit -q -m "$msg"

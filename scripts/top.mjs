@@ -165,6 +165,11 @@ const langs = [...new Set([...Object.keys(lists), ...old])].sort((a, b) => (list
 const generatedAt = new Date().toISOString();
 const save = async (path, list) => {
   const u = new URL(path, import.meta.url);
+  // „în creștere”: puncte pe oră față de rularea anterioară (sub o oră se păstrează valoarea veche)
+  let before; try { before = JSON.parse(await readFile(u, 'utf8')); } catch {}
+  const hours = before ? (Date.parse(generatedAt) - Date.parse(before.generatedAt)) / 36e5 : 0;
+  const seen = new Map((before?.posts || []).map((p) => [p.url, p]));
+  list = list.map((p) => { const o = seen.get(p.url); return { ...p, rise: !o ? 0 : hours < 1 ? o.rise || 0 : Math.max(0, Math.round((p.score - o.score) / hours * 10) / 10) }; });
   await writeFile(new URL(u.href + '.tmp'), JSON.stringify({ generatedAt, langs, counts, software, posts: list, errors }) + '\n');
   await rename(new URL(u.href + '.tmp'), u);
 };

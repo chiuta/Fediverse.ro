@@ -17,6 +17,9 @@ const SORTS = { score: [scoreT, (p) => p.score], date: [newestT, (p) => Date.par
 $('sort').replaceChildren(...Object.entries(SORTS).map(([k, [t]]) => new Option(t, k)));
 if (SORTS[store('sort')]) $('sort').value = store('sort');
 let rankOf = new Map();
+SORTS.rise = [(X[code] || X.en)[7], (p) => p.rise || 0];
+$('sort').add(new Option(SORTS.rise[0], 'rise'));
+if (store('sort') === 'rise') $('sort').value = 'rise';
 const why = (p) => {
   const [l = 0, s = 0, r = 0, v = 0] = p.m || [];
   if (!p.score) return `${inTopT}: ${noDataT}`;

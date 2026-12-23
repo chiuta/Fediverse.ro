@@ -20,6 +20,12 @@ export function langOf(text, declared) {
 
 export async function writePages(langs) {
   const tpl = await readFile(new URL('../top/index.html', import.meta.url), 'utf8');
+  await mkdir(new URL('../top/news/', import.meta.url), { recursive: true });
+  await writeFile(new URL('../top/news/index.html', import.meta.url), tpl
+    .replace("base-uri 'none'", "base-uri 'self'")
+    .replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="../">')
+    .replace('<title>Top Fediverse', '<title>Fediverse News')
+    .replace('href="#feed"', 'href="news/#feed"'));
   for (const l of langs) {
     if (!/^[a-z]{2}$/.test(l)) continue;
     const dir = new URL(`../top/${l}/`, import.meta.url);

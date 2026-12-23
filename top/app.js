@@ -279,9 +279,10 @@ function newspaper() {
   box.append(el('div', { className: 'tools2' }, b('‹', '‹', () => show(-1)), b('›', '›', () => show(1)), b(`🖨 ${T[13]}`, T[13], () => print()), b('✕', '✕', () => box.close())),
     el('header', {}, el('h2', { textContent: 'Fediverse News' }), el('p', { textContent: new Date(data.generatedAt).toLocaleDateString(code, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }), section), sheet);
   box.onkeydown = (e) => { if (e.key === 'ArrowLeft') show(-1); if (e.key === 'ArrowRight') show(1); };
-  box.onclose = () => box.remove();
+  box.onclose = () => { box.remove(); if (newsPage) location.assign(location.pathname.replace(/news\/.*$/, '')); };
   document.body.append(box); box.showModal(); show(0);
 }
+const newsPage = /\/top\/news\/(index\.html)?$/.test(location.pathname);
 function extras() {
   $('view').before(el('button', { type: 'button', className: 'zbtn', textContent: `📰 ${T[12]}`, onclick: newspaper }));
   archive();
@@ -374,4 +375,5 @@ function render() {
   $('sort').onchange = () => { store('sort', $('sort').value); page = 0; render(); };
   $('q').oninput = () => { page = 0; render(); };
   render();
+  if (newsPage) newspaper();
 })();

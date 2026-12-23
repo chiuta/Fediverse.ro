@@ -54,7 +54,7 @@ const threads = (path) => async (h) => list((await getJSON(`https://${h}${path}`
 const mbin = async (h) => list((await getJSON(`https://${h}/api/entries?sort=top&time=1d&perPage=30`)).items)
   .filter((e) => !e.isAdult).map((e) => item({ url: e.apId || `https://${h}/m/${e.magazine?.name}/t/${e.entryId}`, date: e.createdAt,
     title: e.title, text: mdToText(e.body), author: e.magazine?.name, server: h, score: num(e.favourites) + num(e.uv) + num(e.numComments) }));
-const peertube = async (h) => list((await getJSON(`https://${h}/api/v1/videos?sort=-trending&count=15&nsfw=false&isLocal=true`)).data)
+const peertube = async (h) => list((await getJSON(`https://${h}/api/v1/videos?sort=-publishedAt&count=30&nsfw=false&isLocal=true`)).data)
   .filter((v) => !v.nsfw).map((v) => item({ url: v.url, date: v.publishedAt, title: v.name, text: v.truncatedDescription,
     author: v.channel?.displayName, server: h, lang: v.language?.id, tags: v.tags, video: true,
     image: v.thumbnailPath && `https://${h}${v.thumbnailPath}`, score: num(v.views) + 5 * num(v.likes) }));
@@ -80,7 +80,7 @@ const SRC = {
 
 export function rank(items, now = Date.now()) {
   const seen = new Set(), perServer = {}, perAuthor = {};
-  return items.filter((i) => i && now - Date.parse(i.date) <= MAX_AGE).sort((a, b) => b.score - a.score).filter((i) => {
+  return items.filter((i) => i && now - Date.parse(i.date) <= (i.video ? 14 * 864e5 : MAX_AGE)).sort((a, b) => b.score - a.score).filter((i) => {
     const a = `${i.server}|${i.author}`;
     if (seen.has(i.url) || (perAuthor[a] || 0) >= 2 || (perServer[i.server] || 0) >= (i.video ? 5 : 20)) return false;
     seen.add(i.url); perAuthor[a] = (perAuthor[a] || 0) + 1; perServer[i.server] = (perServer[i.server] || 0) + 1; return true;

@@ -2,7 +2,8 @@
 const $ = (id) => document.getElementById(id), PER = 25;
 const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids.filter(Boolean)); return e; };
 const link = (p, text) => el('a', { href: p.url, textContent: text, rel: 'noopener noreferrer nofollow', target: '_blank' });
-const img = (src) => src && el('img', { src, alt: '', loading: 'lazy' });
+const noImg = () => { try { return localStorage.getItem('noimg') === '1'; } catch { return false; } };
+const img = (src) => src && !noImg() && el('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
 const code = document.documentElement.lang, main = !location.pathname.replace(/index\.html$/, '').endsWith(`/top/${code}/`);
 const [tagline, theme, updated, skip, search, all, videosT, loading, none, unavailable, platformsT, platformT, serversT, activeT, statsT, imageT, allLangs] = (I18N[code] || Object.values(I18N)[0]).split('|');
 for (const [id, t] of [['tagline', tagline], ['theme', theme], ['vh', videosT], ['sum', platformsT], ['statsLabel', statsT]]) $(id).textContent = t;
@@ -156,20 +157,20 @@ setInterval(() => {
 const thumb = (src) => { const i = img(src); if (i) i.onerror = () => i.remove(); return i; };
 // postările din Top pe categorii, după etichete și cuvinte din titlu (ordinea = CATS)
 const CATS_RE = [
-  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament|government\\w*|president|minist\\w*|police|war|guerre|krieg|guerra|wahl\\w*|gouvernement|gobierno|governo|regierung|polic\\w*|court|europe\\w*|ukrain\\w*|world|worldnews',
-  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia|technology|apple|google|microsoft|github|gitlab|server|code|app|web|selfhosted|programmerhumor|mastodon|lemmy|peertube|hardware|cyber\\w*|informatique|logiciel\\w*',
+  'news|politi[cq]\\w*|știri|actualit\\w*|nachrichten|election\\w*|government|guvern\\w*|trump|parliament|government\\w*|president|minist\\w*|police|war|guerre|krieg|guerra|wahl\\w*|gouvernement|gobierno|governo|regierung|polic\\w*|europe\\w*|ukrain\\w*|worldnews',
+  'tech\\w*|linux|software|opensource|fediverse|programming|computer\\w*|internet|privacy|datenschutz|android|ai|ki|ia|technology|apple|google|microsoft|github|gitlab|selfhosted|programmerhumor|mastodon|lemmy|peertube|hardware|cyber\\w*|informatique|logiciel\\w*',
   'science\\w*|știință|wissenschaft|space|astronom\\w*|physics|research|climate|climat\\w*|health|mathematic\\w*|scien\\w*|astro\\w*|nasa|univers\\w*|climate\\w*|klima|santé|salud|gesundheit|medicine|biology',
-  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?|tree|forest|mountain|snow|sunset|sunrise|winter|bloomscrolling|chat|chien|katze|hund|gato|perro|aww|birding|naturephotography|natură|pisic\\w*|câine|câini',
-  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|design|kunst|arte|artist\\w*|mastoart|sketch|photography|fotografie|artă|pic|pics|knitting|craft\\w*',
+  'nature|natur|animals?|cats?|dogs?|birds?|squirrels?|garden\\w*|wildlife|plants?|flowers?|caturday|pets?|tree|forest|mountain|snow|sunset|sunrise|winter|bloomscrolling|chien|katze|hund|gato|perro|aww|birding|naturephotography|natură|pisic\\w*|câine|câini',
+  'art|artwork|drawing|painting|illustration|photo\\w*|foto\\w*|desen\\w*|dessin|kunst|arte|artist\\w*|mastoart|sketch|photography|fotografie|artă|knitting|craft\\w*',
   'music|musique|musik|muzică|música|song|album|concert|band|musica|musicsky|vinyl|rock|jazz|metal|nowplaying',
   'film|films|movies?|cinema|tv|television|series|trailer|video\\w*|série|serie|kino|movie\\w*|anime|netflix|documentary|documentaire',
   'gaming|games?|gamedev|indiedev|videogiochi|jocuri|spiele|jeux|steam|nintendo|playstation|xbox|minecraft|pcgaming|games\\w*|rpg|dnd',
   'books?|literatur\\w*|reading|culture|cultura|history|istorie|poetry|writing|comics?|livre\\w*|libro\\w*|buch|bücher|bookstodon|cărți|carte|literature|philosoph\\w*|museum',
   'food|cooking|recipes?|cuisine|patisserie|bread|coffee|foodporn|vegan|kitchen|essen|cocina|mâncare|rețet\\w*',
-  'travel\\w*|trip|journey|voyage|reisen|călător\\w*|vacation|holiday\\w*|train|trains|bahn|vanlife',
+  'travel\\w*|trip|journey|voyage|reisen|călător\\w*|vacation|holiday\\w*|bahn|vanlife',
   'sports?|football|soccer|cycling|running|yoga|chess|hiking|bike|cycliste|fußball|fotbal|olympi\\w*|nba|nfl',
   'humou?r|funny|memes?|jokes?|satire|foksuk|comicstrips|lol|humor\\w*|shitpost\\w*|linuxmemes|lustig|drôle',
-  'activism|society|education|rights|justice|community|union|family|christmas|crăciun|noel|noël|navidad|weihnacht\\w*|xmas|lgbt\\w*|feminis\\w*|work|labor|antiwork|school|solidar\\w*',
+  'activism|society|education|rights|justice|christmas|crăciun|noel|noël|navidad|weihnacht\\w*|xmas|lgbt\\w*|feminis\\w*|antiwork|school|solidar\\w*',
 ].map((w) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${w})(?![\\p{L}\\p{N}])`, 'iu'));
 const catOf = (p) => {
   const tags = [...(p.tags || []), /^(Lemmy|PieFed|Mbin)$/.test(p.platform) ? p.author : ''].join(' '), title = (p.title || (p.text || '').slice(0, 160)).replace(/https?:\/\/\S+/g, '');
@@ -188,9 +189,14 @@ function topics(list) {
 // filtru personal: postările care conțin aceste cuvinte nu se afișează (doar în acest browser)
 const T = X[code] || X.en;
 let muted = [];
-const setMuted = (v) => { muted = v.toLowerCase().split(',').map((w) => w.trim()).filter(Boolean); };
+const setMuted = (v) => {
+  muted = v.toLowerCase().split(',').map((w) => w.trim()).filter(Boolean).map((w) => {
+    const e = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Thai}]/u.test(w) ? e : `(?<![\\p{L}\\p{N}])${e}(?![\\p{L}\\p{N}])`, 'u');
+  });
+};
 setMuted(store('mute') || '');
-const ok = (p) => { const s = `${p.title} ${p.text} ${p.author} ${(p.tags || []).join(' ')}`.toLowerCase(); return !muted.some((w) => s.includes(w)); };
+const ok = (p) => { const s = `${p.title} ${p.text} ${p.author} ${(p.tags || []).join(' ')}`.toLowerCase(); return !muted.some((r) => r.test(s)); };
 const visit = (store('visit') || '').split('|').map(Number);
 const since = Date.now() - (visit[0] || 0) > 18e5 ? visit[0] || 0 : visit[1] || 0;
 store('visit', `${Date.now()}|${since}`);
@@ -324,6 +330,7 @@ function render() {
 (async () => {
   try { data = await (await fetch(/^\d{4}-\d\d-\d\d$/.test(day) ? `${main ? '' : '../'}archive/${day}.json` : 'data.json', { cache: 'no-cache' })).json(); }
   catch { $('feed').textContent = unavailable; return; }
+  if (day && !main) data.posts = data.posts.filter((p) => p.lang === code);
   data.posts = data.posts.map(safe);
   cluster(data.posts);
   fetch(`${main ? '' : '../'}videos.json`, { cache: 'no-cache' }).then((r) => r.json()).then((v) => { newVideos = v.map(safe).filter((p) => p.image && /^https:/.test(p.url)); render(); }).catch(() => {});
@@ -377,6 +384,8 @@ function render() {
   // uneltele rar folosite stau într-un singur meniu, ca bara să rămână scurtă
   const panel = el('div', { className: 'panel' }), more = el('details', { className: 'morebox' }, el('summary', { textContent: '⋯', ariaLabel: '⋯' }), panel);
   document.querySelector('.tools').append(more);
+  const off = el('input', { type: 'checkbox', checked: noImg(), onchange: () => { store('noimg', off.checked ? '1' : ''); location.reload(); } });
+  panel.append(el('label', {}, off, ` 🖼️ ✕ ${imageT}`));
   panel.append(...document.querySelectorAll('.tools > #translate, .tools > select[aria-label]:not(#sort), .tools > .listen, .tools > .mine, .tools > .mute, .tools > #view'));
   document.addEventListener('click', (e) => { if (more.open && e.target.isConnected && !more.contains(e.target)) more.open = false; });
   render();

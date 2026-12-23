@@ -4,6 +4,7 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { NET, getJSON, postJSON, pool, htmlToText, mdToText, cleanText, safeUrl, cleanHost, hostOf, isoDate, num } from '../feed.mjs';
 import { langOf, writePages } from './pages.mjs';
 import { isClean } from '../filter.mjs';
+import { writeVideoFeed } from './rss.mjs';
 
 const OUT = new URL('../top/data.json', import.meta.url);
 const UA = { 'user-agent': 'RO-portal/1.0 (+https://github.com/chiuta)' };
@@ -82,7 +83,7 @@ const mbin = async (h) => list((await getJSON(`https://${h}/api/entries?sort=top
     title: e.title, text: mdToText(e.body), author: e.magazine?.name, server: h, m: [num(e.favourites) + num(e.uv), 0, e.numComments] }));
 const peertube = async (h) => list((await getJSON(`https://${h}/api/v1/videos?sort=-publishedAt&count=30&nsfw=false&isLocal=true`, 45000, { retries: 2 })).data)
   .filter((v) => !v.nsfw && !v.isLive).map((v) => item({ url: v.url, date: v.publishedAt, title: v.name, text: v.truncatedDescription,
-    author: v.channel?.displayName, server: h, lang: v.language?.id, tags: v.tags, video: true,
+    author: v.channel?.displayName, server: h, lang: v.language?.id, tags: [v.category?.id && v.category.label, ...(v.tags || [])].filter(Boolean), video: true,
     image: v.thumbnailPath && `https://${h}${v.thumbnailPath}`, views: true, m: [v.likes, 0, v.comments, v.views] }));
 const writefreely = async () => {
   const r = await fetch('https://read.write.as/feed/', { headers: UA, signal: AbortSignal.timeout(20000) });
@@ -171,4 +172,5 @@ await writePages(langs);
 // limbile rămase sub prag își păstrează lista anterioară
 for (const [l, list] of Object.entries(lists)) await save(`../top/${l}/data.json`, list);
 await save('../top/data.json', newestFirst(Object.values(lists).flatMap((l) => rank(l).slice(0, 15))));
+await writeVideoFeed(Object.values(lists).flatMap((l) => rank(l)));
 console.log(Object.fromEntries(Object.entries(lists).map(([l, x]) => [l, x.length])));

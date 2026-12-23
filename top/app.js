@@ -102,23 +102,33 @@ const pager = (pages) => {
 const [featT, popT, newT, addT] = ({ ro: ['Video recomandate', 'Populare', 'Noi', 'Propune un video'], de: ['Empfohlene Videos', 'Beliebt', 'Neu', 'Video vorschlagen'],
   fr: ['Vidéos à la une', 'Populaires', 'Récentes', 'Proposer une vidéo'], es: ['Vídeos destacados', 'Populares', 'Nuevos', 'Proponer un vídeo'],
   it: ['Video in evidenza', 'Popolari', 'Nuovi', 'Proponi un video'] })[code] || ['Featured videos', 'Popular', 'New', 'Suggest a video'];
-let featSort = 'score', featUrl = '';
+let featSort = 'score', featUrl = '', featTag = '', featAuthor = '';
+const [allVT, anyT] = ({ ro: ['Toate videoclipurile', 'Toate'], de: ['Alle Videos', 'Alle'], fr: ['Toutes les vidéos', 'Toutes'], es: ['Todos los vídeos', 'Todos'], it: ['Tutti i video', 'Tutti'] })[code] || ['All videos', 'All'];
+const again = () => { featUrl = ''; featured(true); translate(); };
 function featured(show) {
   let box = $('featured');
   if (!box) { box = el('section', { id: 'featured', ariaLabel: featT }); $('feed').before(box); }
   const key = SORTS[featSort][1];
-  const list = data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image).sort((a, b) => key(b) - key(a)).slice(0, 5);
+  const videos = data.posts.filter((p) => p.platform === 'PeerTube' && p.video && p.image);
+  const counts = new Map();
+  for (const p of videos) for (const t of p.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
+  const list = videos.filter((p) => (!featTag || (p.tags || []).includes(featTag)) && (!featAuthor || p.author === featAuthor)).sort((a, b) => key(b) - key(a)).slice(0, 5);
   box.hidden = !show || !list.length;
   if (box.hidden) return;
   const cur = list.find((p) => p.url === featUrl) || list[0];
-  const tab = (k, text) => el('button', { type: 'button', textContent: text, ariaPressed: String(featSort === k), onclick: () => { featSort = k; featUrl = ''; featured(true); translate(); } });
+  const tab = (k, text) => el('button', { type: 'button', textContent: text, ariaPressed: String(featSort === k), onclick: () => { featSort = k; again(); } });
+  const chip = (text, on, click) => el('button', { type: 'button', textContent: text, ariaPressed: String(on), onclick: () => { click(); again(); } });
   box.replaceChildren(
     el('div', { className: 'fhead' }, el('h2', { textContent: featT }), tab('score', popT), tab('date', newT),
-      el('a', { textContent: `＋ ${addT}`, href: `mailto:alexio@trom.tf?subject=${encodeURIComponent('Video pentru Fediverse.ro')}` })),
+      el('a', { textContent: `＋ ${addT}`, href: `mailto:alexio@trom.tf?subject=${encodeURIComponent('Video pentru Fediverse.ro')}` }),
+      el('a', { textContent: 'RSS', href: `${main ? '' : '../'}video.xml`, target: '_blank', rel: 'noopener' })),
+    el('div', { className: 'cats', hidden: !counts.size }, chip(anyT, !featTag && !featAuthor, () => { featTag = ''; featAuthor = ''; }),
+      ...[...counts].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t]) => chip(`#${t}`, featTag === t, () => { featTag = t; featAuthor = ''; }))),
     from(cur, el('div', { className: 'fmain' }, el('a', { href: cur.url, target: '_blank', rel: 'noopener noreferrer nofollow', className: 'play', ariaLabel: head(cur) }, img(cur.image)),
-      el('div', { className: 'words', lang: cur.lang || code }, el('h3', {}, tx(link(cur, head(cur))))), meta(cur), report(cur))),
+      el('div', { className: 'words', lang: cur.lang || code }, el('h3', {}, tx(link(cur, head(cur))))), meta(cur), cur.author && chip(`▶ ${cur.author}`, featAuthor === cur.author, () => { featAuthor = featAuthor ? '' : cur.author; featTag = ''; }), report(cur))),
     el('div', { className: 'flist' }, ...list.map((p) => el('button', { type: 'button', ariaPressed: String(p === cur), title: head(p), ariaLabel: head(p),
-      onclick: () => { featUrl = p.url; featured(true); translate(); } }, img(p.image)))));
+      onclick: () => { featUrl = p.url; featured(true); translate(); } }, img(p.image)))),
+    el('button', { type: 'button', className: 'allv', textContent: `${allVT} (${videos.length}) →`, onclick: () => { platform = 'PeerTube'; page = 0; render(); $('feed').scrollIntoView(); } }));
 }
 function render() {
   const q = $('q').value.trim().toLowerCase();

@@ -59,3 +59,7 @@ table{margin:1rem auto;border-collapse:collapse}td,th{border-bottom:1px solid va
 .flist{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.8rem}
 .flist button{padding:0;border:3px solid transparent;border-radius:8px;background:none;cursor:pointer}.flist button[aria-pressed=true]{border-color:var(--acc)}
 .flist img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.cats{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}.cats button,.fmain>button{font-size:.8rem;min-height:32px;padding:.2rem .7rem}
+.cats button[aria-pressed=true],.fmain>button[aria-pressed=true]{background:var(--acc);color:#fff}.fmain>button{margin-inline-end:.6rem}
+.allv{display:block;margin:.8rem auto 0;min-height:40px;padding:.4rem 1rem}
+.cats[hidden]{display:none}

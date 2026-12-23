@@ -377,3 +377,5 @@ function render() {
   render();
   if (newsPage) newspaper();
 })();
+// link spre Fediverse TV
+document.querySelector('.bar .grow')?.after(Object.assign(document.createElement('a'), { href: main ? 'tv/' : '../tv/', textContent: '📺 TV' }));

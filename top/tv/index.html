@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: 'self'; connect-src 'self' https:; frame-src https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fediverse TV · Fediverse.ro</title>
+<meta name="description" content="Videoclipuri noi din Fediverse (PeerTube), unul după altul, ca la televizor.">
+<link rel="canonical" href="https://fediverse.ro/top/tv/">
+<link rel="icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<header><h1><a href="../">Fediverse.ro</a> <em>TV</em></h1><nav id="cats" aria-label="Categorii / Categories"></nav></header>
+<main>
+<div id="screen"><button id="start" type="button">▶</button></div>
+<h2 id="title" aria-live="polite"></h2><p id="meta"></p>
+<div id="ctl"><button id="prev" type="button" aria-label="Înapoi / Previous">⏮</button><button id="next" type="button" aria-label="Următorul / Next">⏭</button><button id="auto" type="button" aria-pressed="true"></button><button id="full" type="button" aria-label="Ecran complet / Full screen">⛶</button></div>
+<p id="note"></p>
+<ol id="queue"></ol>
+</main>
+<script src="tv.js" defer></script>
+</body>
+</html>

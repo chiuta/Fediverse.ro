@@ -81,7 +81,7 @@ async function translate() {
 }
 const tx = (node) => (node.classList.add('tx'), node);
 const card = (p) => el('article', {}, p.image && el('a', { href: p.url, className: 'cover', target: '_blank', rel: 'noopener noreferrer nofollow', tabIndex: -1, ariaHidden: 'true' }, img(p.image)),
-  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), save(p)), meta(p),
+  el('div', { className: 'body' }, el('div', { className: 'row' }, badge(p), isNew(p) && el('span', { className: 'isnew', textContent: T[2] }), save(p)), meta(p),
     el('div', { className: 'words', lang: p.lang || code, dir: 'auto' }, el('h3', {}, tx(link(p, head(p)))), p.title && p.text && tx(el('p', { textContent: p.text }))), reason(p), report(p)));
 // cardul cu limba textului, pentru traducere
 const from = (p, node) => { if (p.lang) node.dataset.from = p.lang; return node; };
@@ -188,6 +188,10 @@ let muted = [];
 const setMuted = (v) => { muted = v.toLowerCase().split(',').map((w) => w.trim()).filter(Boolean); };
 setMuted(store('mute') || '');
 const ok = (p) => { const s = `${p.title} ${p.text} ${p.author} ${(p.tags || []).join(' ')}`.toLowerCase(); return !muted.some((w) => s.includes(w)); };
+const visit = (store('visit') || '').split('|').map(Number);
+const since = Date.now() - (visit[0] || 0) > 18e5 ? visit[0] || 0 : visit[1] || 0;
+store('visit', `${Date.now()}|${since}`);
+const isNew = (p) => since > 0 && Date.parse(p.date) > since;
 function extras() {
   const input = el('input', { type: 'search', value: store('mute') || '', placeholder: T[1], ariaLabel: T[0], title: T[1],
     onchange: () => { store('mute', input.value); setMuted(input.value); page = 0; render(); } });
@@ -211,6 +215,8 @@ function render() {
   $('feed').replaceChildren(...found.slice(page * PER, (page + 1) * PER).map((p) => from(p, card(p))));
   if (!found.length) $('feed').append(el('p', { textContent: none }));
   $('pages').replaceChildren(...(pages > 1 ? pager(pages) : []));
+  const fresh = found.filter(isNew).length;
+  $('rules').textContent = (fresh ? `✨ ${T[3].replace('{n}', fresh)}. ` : '') + rulesT;
   for (const box of document.querySelectorAll('.translated')) box.classList.remove('translated');
   featured(!platform || platform === 'PeerTube' ? !q && !onlySaved && !page : false);
   translate();

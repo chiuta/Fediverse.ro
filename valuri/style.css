@@ -36,3 +36,4 @@ h2{font-size:1rem;color:var(--muted)}
 .reply{margin-top:8px}
 .empty{color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){.blip{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+span.av{display:inline-grid;place-items:center;font-weight:700;color:var(--accent)}

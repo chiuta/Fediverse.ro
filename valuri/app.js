@@ -150,7 +150,10 @@ function render() {
   $('#time').max = all.length; $('#time').value = shown;
   $('#pos').textContent = `${shown}/${all.length}`;
 }
-const avatar = a => el('img', { className: 'av', src: safeUrl(a.avatar_static) || 'data:,', alt: '@' + a.acct, title: '@' + a.acct });
+const avatar = a => {
+  const src = safeUrl(a.avatar_static), o = { className: 'av', title: '@' + a.acct };
+  return src ? el('img', { ...o, src, alt: '@' + a.acct }) : el('span', o, a.acct[0].toUpperCase());
+};
 function blip(p) {
   const content = el('div'); content.append(clean(p.content));
   const hidden = p.spoiler_text || p.sensitive;
